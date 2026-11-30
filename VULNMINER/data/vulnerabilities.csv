@@ -281977,17 +281977,17 @@ USER newuser
 RUN sudo apt-get install -y curl
 
 CMD [""echo"", ""Hello, Docker!""]",Configuration,vulnerable,250,A02:2025,API8:2023,Semgrep Community Rules,semgrep:dockerfile/security/no-sudo-in-dockerfile.dockerfile:L18,semgrep:dockerfile/security/no-sudo-in-dockerfile.yaml,False
-e6306aa30fde2fcf,"const HEROKU_KEY = ""12345678-ABCD-ABCD-ABCD-1234567890AB""",JavaScript,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:generic/secrets/gitleaks/heroku-api-key.js:L1,semgrep:generic/secrets/gitleaks/heroku-api-key.yaml,False
-a477ed8017fc1f77,"const hubspotKey = ""12345678-ABCD-ABCD-ABCD-1234567890AB""",JavaScript,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:generic/secrets/gitleaks/hubspot-api-key.js:L1,semgrep:generic/secrets/gitleaks/hubspot-api-key.yaml,False
-d51af60cd43cdc9a,"const MessageBirdClientID = ""12345678-ABCD-ABCD-ABCD-1234567890AB""",JavaScript,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:generic/secrets/gitleaks/messagebird-client-id.js:L1,semgrep:generic/secrets/gitleaks/messagebird-client-id.yaml,False
+e6306aa30fde2fcf,"EXAMPLE_SECRET = ""REDACTED_e6306aa30fde2fcf""",JavaScript,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:generic/secrets/gitleaks/heroku-api-key.js:L1,semgrep:generic/secrets/gitleaks/heroku-api-key.yaml,False
+a477ed8017fc1f77,"EXAMPLE_SECRET = ""REDACTED_a477ed8017fc1f77""",JavaScript,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:generic/secrets/gitleaks/hubspot-api-key.js:L1,semgrep:generic/secrets/gitleaks/hubspot-api-key.yaml,False
+d51af60cd43cdc9a,"EXAMPLE_SECRET = ""REDACTED_d51af60cd43cdc9a""",JavaScript,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:generic/secrets/gitleaks/messagebird-client-id.js:L1,semgrep:generic/secrets/gitleaks/messagebird-client-id.yaml,False
 c9584b4823ba7c0a,"<DialogTextInput
         open
         title=""Enter Picatic API Key""
         value={
-          user.apiKey ? user.apiKey : 'EXAMPLE_SECRET_KEY_PLACEHOLDER_0000'
+          user.apiKey ? user.apiKey : 'REDACTED'
         }
         errorMessage={user.errorMessage}",JavaScript,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:generic/secrets/security/detected-picatic-api-key.jsx:L11,semgrep:generic/secrets/security/detected-picatic-api-key.yaml,False
-2b1c097d9a119a97,"user.apiKey ? user.apiKey : 'EXAMPLE_SECRET_KEY_PLACEHOLDER_0000'
+2b1c097d9a119a97,"user.apiKey ? user.apiKey : 'REDACTED'
         }
         errorMessage={user.errorMessage}
         placeholder=""EXAMPLE_SECRET_KEY_PLACEHOLDER_0000""
@@ -282036,7 +282036,7 @@ af63534ca7acc023,"ResultSet resultSet = statement.executeQuery(query);
       context.getLogger().log(""error : "" + e);
     }
     if (s == """") {",Java,safe,89,,,Semgrep Community Rules,semgrep:java/aws-lambda/security/tainted-sqli.java:L56,semgrep:java/aws-lambda/security/tainted-sqli.yaml,False
-03f951b876b22a90,"String token = JWT.create()
+03f951b876b22a90,"String token = REDACTED
                 .withIssuer(""auth0"")
                 .sign(algorithm);
             DecodedJWT jwt = JWT.decode(token);
@@ -282046,12 +282046,12 @@ af63534ca7acc023,"ResultSet resultSet = statement.executeQuery(query);
         }
 
     }",Java,vulnerable,345,A08:2025,API10:2023,Semgrep Community Rules,semgrep:java/java-jwt/security/audit/jwt-decode-without-verify.java:L53,semgrep:java/java-jwt/security/audit/jwt-decode-without-verify.yaml,False
-fe3b23e466860520,"static String secret = ""secret"";
+fe3b23e466860520,"static String secret = ""REDACTED"";
 
     private static void bad1() {
         try {
             Algorithm algorithm = Algorithm.HMAC256(""secret"");
-            String token = JWT.create()
+            String token = REDACTED
                 .withIssuer(""auth0"")
                 .sign(algorithm);
         } catch (JWTCreationException exception){
@@ -282062,7 +282062,7 @@ dfd1b398fc52c6bf,"}
     private static void ok1(String secretKey) {
         try {
             Algorithm algorithm = Algorithm.HMAC256(secretKey);
-            String token = JWT.create()
+            String token = REDACTED
                 .withIssuer(""auth0"")
                 .sign(algorithm);
         } catch (JWTCreationException exception){
@@ -282072,19 +282072,19 @@ dfd1b398fc52c6bf,"}
 
 abstract class App2
 {
-    static String secret = ""secret"";
+    static String secret = ""REDACTED"";
 
     public void bad2() {
         try {
             Algorithm algorithm = Algorithm.HMAC256(secret);
-            String token = JWT.create()
+            String token = REDACTED
                 .withIssuer(""auth0"")",Java,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:java/java-jwt/security/jwt-hardcode.java:L45,semgrep:java/java-jwt/security/jwt-hardcode.yaml,False
 34f9b905fb45f0c8,"{
 
     private static void bad1() {
         try {
             Algorithm algorithm = Algorithm.none();
-            String token = JWT.create()
+            String token = REDACTED
                 .withIssuer(""auth0"")
                 .sign(algorithm);
         } catch (JWTCreationException exception){
@@ -282094,7 +282094,7 @@ b6e06e1befd6bc26,"}
 
     private static void bad2() {
         try {
-            String token = JWT.create()
+            String token = REDACTED
                 .withIssuer(""auth0"")
                 .sign(Algorithm.none());
         } catch (JWTCreationException exception){
@@ -282106,7 +282106,7 @@ b6e06e1befd6bc26,"}
     private static void ok1(String secretKey) {
         try {
             Algorithm algorithm = Algorithm.HMAC256(secretKey);
-            String token = JWT.create()
+            String token = REDACTED
                 .withIssuer(""auth0"")
                 .sign(algorithm);
         } catch (JWTCreationException exception){
@@ -288246,17 +288246,17 @@ function okTest() {
 b65d1bad62bf1d8c,"var jwt = require('express-jwt');
 var blacklist = require('express-jwt-blacklist');
 
-app.get('/ok-protected', jwt({ secret: process.env.SECRET }), function(req, res) {
+app.get('/ok-protected', jwt({ secret: REDACTED }), function(req, res) {
     if (!req.user.admin) return res.sendStatus(401);
     res.sendStatus(200);
 });
 
-let configSecret = config.get('secret')
-const opts = Object.assign({issuer: 'http://issuer'}, {secret: configSecret})",JavaScript,vulnerable,522,A07:2025,API2:2023,Semgrep Community Rules,semgrep:javascript/express/security/audit/express-jwt-not-revoked.js:L4,semgrep:javascript/express/security/audit/express-jwt-not-revoked.yaml,False
+let configSecret = REDACTED'secret')
+const opts = Object.assign({issuer: 'http://issuer'}, {secret: REDACTED",JavaScript,vulnerable,522,A07:2025,API2:2023,Semgrep Community Rules,semgrep:javascript/express/security/audit/express-jwt-not-revoked.js:L4,semgrep:javascript/express/security/audit/express-jwt-not-revoked.yaml,False
 91bf56422cf81757,"});
 
-let configSecret = config.get('secret')
-const opts = Object.assign({issuer: 'http://issuer'}, {secret: configSecret})
+let configSecret = REDACTED'secret')
+const opts = Object.assign({issuer: 'http://issuer'}, {secret: REDACTED
 app.get('/ok-protected', jwt(opts), function(req, res) {
     if (!req.user.admin) return res.sendStatus(401);
     res.sendStatus(200);
@@ -288265,7 +288265,7 @@ app.get('/ok-protected', jwt(opts), function(req, res) {
     res.sendStatus(200);
 });
 
-app.get('/ok-protected', jwt({ secret: process.env.SECRET, isRevoked: blacklist.isRevoked }), function(req, res) {
+app.get('/ok-protected', jwt({ secret: REDACTED, isRevoked: blacklist.isRevoked }), function(req, res) {
     if (!req.user.admin) return res.sendStatus(401);
     res.sendStatus(200);
 });",JavaScript,safe,522,,,Semgrep Community Rules,semgrep:javascript/express/security/audit/express-jwt-not-revoked.js:L18,semgrep:javascript/express/security/audit/express-jwt-not-revoked.yaml,False
@@ -288273,7 +288273,7 @@ app.get('/ok-protected', jwt({ secret: process.env.SECRET, isRevoked: blacklist.
     res.sendStatus(200);
 });
 
-let configSecret = config.get('secret')
+let configSecret = REDACTED'secret')
 const opts = Object.assign({issuer: 'http://issuer'}, {isRevoked: blacklist.isRevoked})
 
 app.get('/ok-protected', jwt(opts), function(req, res) {
@@ -288506,7 +288506,7 @@ b39e60ed04f7fa43,"saveUninitialized: false,
 }
 
 let config1 = {
-  secret: config.secret,
+  secret: REDACTED,
   resave: false,
   saveUninitialized: false,
 }
@@ -288534,7 +288534,7 @@ app.use(session({",TypeScript,vulnerable,798,A07:2025,API2:2023,Semgrep Communit
 021e67dcda2a7d91,"app.use(session(secret2));
 
 app.use(session({
-  secret: config.secret,
+  secret: REDACTED,
   resave: false,
   saveUninitialized: false,
 }));",TypeScript,safe,798,,,Semgrep Community Rules,semgrep:javascript/express/security/audit/express-session-hardcoded-secret.ts:L43,semgrep:javascript/express/security/audit/express-session-hardcoded-secret.yaml,False
@@ -289046,7 +289046,7 @@ a03afad9a6c8d7e5,"mustache.render(req.body._);
 });",JavaScript,vulnerable,1336,A05:2025,,Semgrep Community Rules,semgrep:javascript/express/security/express-insecure-template-usage.jsx:L44,semgrep:javascript/express/security/express-insecure-template-usage.yaml,False
 aad4e3700c3674bd,"var jwt = require('express-jwt');
 
-app.get('/protected', jwt({ secret: 'shhhhhhared-secret' }), function(req, res) {
+app.get('/protected', jwt({ secret: 'REDACTED' }), function(req, res) {
     if (!req.user.admin) return res.sendStatus(401);
     res.sendStatus(200);
 });",JavaScript,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:javascript/express/security/express-jwt-hardcoded-secret.js:L3,semgrep:javascript/express/security/express-jwt-hardcoded-secret.yaml,False
@@ -289054,9 +289054,9 @@ e7cbf4fbba3eb2cd,"if (!req.user.admin) return res.sendStatus(401);
     res.sendStatus(200);
 });
 
-let hardcodedSecret = 'shhhhhhared-secret'
+let hardcodedSecret = 'REDACTED'
 
-app.get('/protected2', jwt({ secret: hardcodedSecret }), function(req, res) {
+app.get('/protected2', jwt({ secret: REDACTED }), function(req, res) {
     
     if (!req.user.admin) return res.sendStatus(401);
     res.sendStatus(200);
@@ -289065,14 +289065,14 @@ app.get('/protected2', jwt({ secret: hardcodedSecret }), function(req, res) {
     res.sendStatus(200);
 });
 
-app.get('/ok-protected', jwt({ secret: process.env.SECRET }), function(req, res) {
+app.get('/ok-protected', jwt({ secret: REDACTED }), function(req, res) {
     if (!req.user.admin) return res.sendStatus(401);
     res.sendStatus(200);
 });
 
-let configSecret = config.get('secret')",JavaScript,safe,798,,,Semgrep Community Rules,semgrep:javascript/express/security/express-jwt-hardcoded-secret.js:L27,semgrep:javascript/express/security/express-jwt-hardcoded-secret.yaml,False
-9a259c8c8767dcf7,"let configSecret = config.get('secret')
-const opts = Object.assign({issuer: 'http://issuer'}, {secret: configSecret})
+let configSecret = REDACTED'secret')",JavaScript,safe,798,,,Semgrep Community Rules,semgrep:javascript/express/security/express-jwt-hardcoded-secret.js:L27,semgrep:javascript/express/security/express-jwt-hardcoded-secret.yaml,False
+9a259c8c8767dcf7,"let configSecret = REDACTED'secret')
+const opts = Object.assign({issuer: 'http://issuer'}, {secret: REDACTED
 
 app.get('/ok-protected', jwt(opts), function(req, res) {
     if (!req.user.admin) return res.sendStatus(401);
@@ -289899,7 +289899,7 @@ e0152c6daac5a835,"const config = require('./config')
 const {JWT} = require('jose')
 
 function example(user) {
-    const token = JWT.sign(user, secret)
+    const token = REDACTED, secret)
     return token;
 }
 
@@ -289908,7 +289908,7 @@ function example2(user) {",JavaScript,vulnerable,522,A07:2025,API2:2023,Semgrep 
 }
 
 function example2(user) {
-    const token = JWT.sign({name: user.name}, secret)
+    const token = REDACTED user.name}, secret)
     return token;
 }
 
@@ -289920,7 +289920,7 @@ function example3(user) {
     const obj = {
         name: user.name
     }
-    const token = JWT.sign(obj, secret)
+    const token = REDACTED, secret)
     return token;
 }",JavaScript,safe,522,,,Semgrep Community Rules,semgrep:javascript/jose/security/audit/jose-exposed-data.js:L17,semgrep:javascript/jose/security/audit/jose-exposed-data.yaml,False
 ca751dc32baf780d,"function example1() {
@@ -289938,7 +289938,7 @@ faf52ff3c90bf78c,"function example2() {
   const jose = require('jose')
   const { JWT } = jose
   const payload = {foo: 'bar'}
-  const token2 = JWT.sign(payload, 'shhhhh')
+  const token2 = REDACTED, 'shhhhh')
 }
 
 function example3() {
@@ -289949,7 +289949,7 @@ function example3() {
   const jose = require('jose')
   const { JWT } = jose
   const payload = {foo: 'bar'}
-  const token3 = JWT.verify(payload, 'shhhhh')
+  const token3 = REDACTED, 'shhhhh')
 }
 
 function example4() {
@@ -289971,7 +289971,7 @@ function example5() {
   const jose = require('jose')
   const { JWK, JWT } = jose
   const payload = {foo: 'bar'}
-  const token5 = JWT.sign(payload, JWK.asKey('raz-dva-tri'))
+  const token5 = REDACTED, JWK.asKey('raz-dva-tri'))
 }
 
 function example6() {
@@ -289982,7 +289982,7 @@ function example6() {
   const jose = require('jose')
   const { JWK, JWT } = jose
   const payload = {foo: 'bar'}
-  const token6 = JWT.verify(payload, JWK.asKey('raz-dva-tri'))
+  const token6 = REDACTED, JWK.asKey('raz-dva-tri'))
 }
 
 function example7() {
@@ -290004,7 +290004,7 @@ b2b78bf8ce883cd7,"const jose = require('jose')
   const { JWK, JWT } = jose
   const payload = {foo: 'bar'}
   const key8 = JWK.asKey('raz-dva-tri')
-  const token8 = JWT.sign(payload, key8)
+  const token8 = REDACTED, key8)
 }
 
 function example9() {
@@ -290015,7 +290015,7 @@ function example9() {
   const { JWK, JWT } = jose
   const payload = {foo: 'bar'}
   const key9 = JWK.asKey('raz-dva-tri')
-  const token9 = JWT.verify(payload, key9)
+  const token9 = REDACTED, key9)
 }
 
 function example10() {
@@ -290025,7 +290025,7 @@ function example10() {
 fe679ac226331ad6,"const jose = require('jose')
   const { JWK, JWT } = jose
   const payload = {foo: 'bar'}
-  const secret10 = 'shhhhh'
+  const secret10 = 'REDACTED'
   JWT.verify(payload, secret10)
 }
 
@@ -290036,8 +290036,8 @@ function example11() {
 7062090966a80805,"const jose = require('jose')
   const { JWK, JWT } = jose
   const payload = {foo: 'bar'}
-  const secret11 = 'shhhhh'
-  const token11 = JWT.sign(payload, secret11)
+  const secret11 = 'REDACTED'
+  const token11 = REDACTED, secret11)
 }
 
 function example12() {
@@ -290047,8 +290047,8 @@ function example12() {
 852af0e98bf28f22,"const jose = require('jose')
   const { JWK, JWT } = jose
   const payload = {foo: 'bar'}
-  const secret12 = 'shhhhh'
-  const token3 = JWT.verify(payload, secret12)
+  const secret12 = 'REDACTED'
+  const token3 = REDACTED, secret12)
 }
 
 function example13() {
@@ -290058,7 +290058,7 @@ function example13() {
 5f17da9c18a995fc,"const jose = require('jose')
   const { JWK, JWT } = jose
   const payload = {foo: 'bar'}
-  const secret13 = 'shhhhh'
+  const secret13 = 'REDACTED'
   JWT.verify(payload, JWK.asKey(secret13))
 }
  
@@ -290069,8 +290069,8 @@ function example14() {
 e2cadb079152640a,"const jose = require('jose')
   const { JWK, JWT } = jose
   const payload = {foo: 'bar'}
-  const secret14 = 'shhhhh'
-  const token5 = JWT.sign(payload, JWK.asKey(secret14))
+  const secret14 = 'REDACTED'
+  const token5 = REDACTED, JWK.asKey(secret14))
 }
 
 function example15() {
@@ -290080,8 +290080,8 @@ function example15() {
 8169218b48a34a9b,"const jose = require('jose')
   const { JWK, JWT } = jose
   const payload = {foo: 'bar'}
-  const secret15 = 'shhhhh'
-  const token6 = JWT.verify(payload, JWK.asKey(secret15))
+  const secret15 = 'REDACTED'
+  const token6 = REDACTED, JWK.asKey(secret15))
 }
 
 function example16() {
@@ -290090,7 +290090,7 @@ function example16() {
   const payload = {foo: 'bar'}",JavaScript,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:javascript/jose/security/jwt-hardcode.js:L128,semgrep:javascript/jose/security/jwt-hardcode.yaml,False
 b8022c38dbc22098,"const { JWK, JWT } = jose
   const payload = {foo: 'bar'}
-  const secret16 = 'shhhhh'
+  const secret16 = 'REDACTED'
   const key16 = JWK.asKey(secret16)
   JWT.verify(payload, key16)
 }
@@ -290101,9 +290101,9 @@ function example17() {
   const payload = {foo: 'bar'}",JavaScript,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:javascript/jose/security/jwt-hardcode.js:L138,semgrep:javascript/jose/security/jwt-hardcode.yaml,False
 3b1c252b77c1cfde,"const { JWK, JWT } = jose
   const payload = {foo: 'bar'}
-  const secret17 = 'shhhhh'
+  const secret17 = 'REDACTED'
   const key17 = JWK.asKey(secret17)
-  const token8 = JWT.sign(payload, key17)
+  const token8 = REDACTED, key17)
 }
 
 function example18() {
@@ -290112,9 +290112,9 @@ function example18() {
   const payload = {foo: 'bar'}",JavaScript,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:javascript/jose/security/jwt-hardcode.js:L148,semgrep:javascript/jose/security/jwt-hardcode.yaml,False
 aa06be58899c9322,"const { JWK, JWT } = jose
   const payload = {foo: 'bar'}
-  const secret18 = 'shhhhh'
+  const secret18 = 'REDACTED'
   const key18 = JWK.asKey(secret18)
-  const token9 = JWT.verify(payload, key18)
+  const token9 = REDACTED, key18)
 }
 
 function example10() {
@@ -290124,8 +290124,8 @@ function example10() {
 e4ee179b5a8bd69a,"const jose = require('jose')
   const { JWK, JWT } = jose
   const payload = {foo: 'bar'}
-  const secret2 = config.secret
-  const token11 = JWT.sign(payload, JWK.asKey(secret2))
+  const secret2 = REDACTED
+  const token11 = REDACTED, JWK.asKey(secret2))
 }
 
 function example11() {
@@ -290135,12 +290135,12 @@ function example11() {
 18148b7cb459fca6,"const jose = require('jose')
   const { JWK, JWT } = jose
   const payload = {foo: 'bar'}
-  const secret2 = config.secret
-  const token12 = JWT.sign(payload, secret2)
+  const secret2 = REDACTED
+  const token12 = REDACTED, secret2)
 }",JavaScript,safe,798,,,Semgrep Community Rules,semgrep:javascript/jose/security/jwt-hardcode.js:L176,semgrep:javascript/jose/security/jwt-hardcode.yaml,False
 7f4d88158cc4e7b5,"const jose = require(""jose"");
 const { JWK, JWT } = jose;
-const token = JWT.verify('token-here', JWK.None);",JavaScript,vulnerable,327,A04:2025,,Semgrep Community Rules,semgrep:javascript/jose/security/jwt-none-alg.js:L1,semgrep:javascript/jose/security/jwt-none-alg.yaml,False
+const token = REDACTED'token-here', JWK.None);",JavaScript,vulnerable,327,A04:2025,,Semgrep Community Rules,semgrep:javascript/jose/security/jwt-none-alg.js:L1,semgrep:javascript/jose/security/jwt-none-alg.yaml,False
 79acebbc64bd0845,"(function ($) {
 
   function bad1() {
@@ -290430,7 +290430,7 @@ const ok = (token, key) => {
 f2f26fea9359b25f,"const jwt = require('jsonwebtoken')
 
 User.findOne({name: req.body.name}, function(err, user){
-    var token = jwt.sign(user, key, {expiresIn: 60*60*10});
+    var token = REDACTED, key, {expiresIn: 60*60*10});
     res.json({
         success: true,
         message: 'Enjoy your token!',
@@ -290442,7 +290442,7 @@ c60465ea989e585a,"});
 
 User.findOne({name: req.body.name}, function(err, user){
     const {name, email} = user
-    var token = jwt.sign({name, email}, key, {expiresIn: 60*60*10});
+    var token = REDACTED, email}, key, {expiresIn: 60*60*10});
     return token;
 });
 
@@ -290452,13 +290452,13 @@ fdde9f85d563bdba,"return token;
 
 User.findOne({name: req.body.name}, function(err, user){
     const {name, email} = user
-    var token = jwt.sign({name, email}, key, {expiresIn: 60*60*10});
+    var token = REDACTED, email}, key, {expiresIn: 60*60*10});
     return token;
 });",JavaScript,safe,522,,,Semgrep Community Rules,semgrep:javascript/jsonwebtoken/security/audit/jwt-exposed-data.js:L21,semgrep:javascript/jsonwebtoken/security/audit/jwt-exposed-data.yaml,False
 1fa5b4e53ecb0a9e,"function example1() {
   const payload = {foo: 'bar'}
-  const secret = 'shhhhh'
-  const token1 = jsonwt.sign(payload, secret)
+  const secret = 'REDACTED'
+  const token1 = REDACTED, secret)
 }
 
 function example2() {
@@ -290467,42 +290467,42 @@ e9f3bf1e6c492553,"}
 
 function example2() {
   const payload = {foo: 'bar'}
-  const token2 = jsonwt.sign(payload, 'some-secret')
+  const token2 = REDACTED, 'some-secret')
 }
 
 function example3() {",JavaScript,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:javascript/jsonwebtoken/security/jwt-hardcode.js:L15,semgrep:javascript/jsonwebtoken/security/jwt-hardcode.yaml,False
-6b2caca9338b0842,"const token2 = jsonwt.sign(payload, 'some-secret')
+6b2caca9338b0842,"const token2 = REDACTED, 'some-secret')
 }
 
 function example3() {
   const payload = {foo: 'bar'}
-  const token3 = jsonwt.sign(payload, config.secret)
+  const token3 = REDACTED, config.secret)
 }
 
 function example4() {",JavaScript,safe,798,,,Semgrep Community Rules,semgrep:javascript/jsonwebtoken/security/jwt-hardcode.js:L20,semgrep:javascript/jsonwebtoken/security/jwt-hardcode.yaml,False
-ce6d57c1145877d0,"const token3 = jsonwt.sign(payload, config.secret)
+ce6d57c1145877d0,"const token3 = REDACTED, config.secret)
 }
 
 function example4() {
   const payload = {foo: 'bar'}
-  const secret2 = config.secret
-  const token4 = jsonwt.sign(payload, secret2)
+  const secret2 = REDACTED
+  const token4 = REDACTED, secret2)
 }
 
 function example5() {",JavaScript,safe,798,,,Semgrep Community Rules,semgrep:javascript/jsonwebtoken/security/jwt-hardcode.js:L26,semgrep:javascript/jsonwebtoken/security/jwt-hardcode.yaml,False
-a309e9c32e947bf3,"const token4 = jsonwt.sign(payload, secret2)
+a309e9c32e947bf3,"const token4 = REDACTED, secret2)
 }
 
 function example5() {
   const payload = {foo: 'bar'}
-  const secret3 = process.env.SECRET 
-  const token5 = jsonwt.sign(payload, secret3)
+  const secret3 = REDACTED 
+  const token5 = REDACTED, secret3)
 }
 
 const Promise = require(""bluebird"");
-const secret = ""hardcoded-secret""",JavaScript,safe,798,,,Semgrep Community Rules,semgrep:javascript/jsonwebtoken/security/jwt-hardcode.js:L33,semgrep:javascript/jsonwebtoken/security/jwt-hardcode.yaml,False
+const secret = ""REDACTED""",JavaScript,safe,798,,,Semgrep Community Rules,semgrep:javascript/jsonwebtoken/security/jwt-hardcode.js:L33,semgrep:javascript/jsonwebtoken/security/jwt-hardcode.yaml,False
 62895a611db84824,"const Promise = require(""bluebird"");
-const secret = ""hardcoded-secret""
+const secret = ""REDACTED""
 class Authentication {
     static sign(obj){
         return jsonwt.sign(obj, secret, {});
@@ -290512,7 +290512,7 @@ class Authentication {
 module.exports = Authentication;",JavaScript,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:javascript/jsonwebtoken/security/jwt-hardcode.js:L43,semgrep:javascript/jsonwebtoken/security/jwt-hardcode.yaml,False
 ed4344ed05774610,"function verifyJwt() {
     let jwt = require(""jsonwebtoken"");
-    let secret = 'some-secret';
+    let secret = 'REDACTED';
     jwt.verify('token-here', secret, { algorithms: ['RS256', 'none'] }, function(err, payload) {
         console.log(payload);
     });
@@ -290522,7 +290522,7 @@ ed4344ed05774610,"function verifyJwt() {
 }
 
 const jwt = require(""jsonwebtoken"");
-const secret = 'some-secret';
+const secret = 'REDACTED';
 const payload = jwt.verify('token-here', secret, { algorithms: ['RS256', 'HS256'] });",JavaScript,safe,327,,,Semgrep Community Rules,semgrep:javascript/jsonwebtoken/security/jwt-none-alg.js:L10,semgrep:javascript/jsonwebtoken/security/jwt-none-alg.yaml,False
 ad6ec0835c1b161b,"return res.status(401).json({ error: 'Unauthorized. Token missing.' });
   }
@@ -290793,10 +290793,10 @@ exports.hmac = data => crypto.createHmac('sha256', 'pa4qacea4VK9t9nGv7yZtwmj').u
 
 const rsa_key = '-----BEGIN EXAMPLE KEY-----\r\nMIICXAIBAAKBgQDNwqLEe9wgTXCbC7+RPdDbBbeqjdbs4kOPOIGzqLpXvJXlxxW8iMz0EaM4BKUqYsIa+ndv3NAn2RxCd5ubVdJJcX43zO6Ko0TFEZx/65gY3BE0O6syCEmUP4qbSd6exou/F+WTISzbQ5FBVPVmhnYhG/kpwt/cIxK5iUn5hm+4tQIDAQABAoGBAI+8xiPoOrA+KMnG/T4jJsG6TsHQcDHvJi7o1IKC/hnIXha0atTX5AUkRRce95qSfvKFweXdJXSQ0JMGJyfuXgU6dI0TcseFRfewXAa/ssxAC+iUVR6KUMh1PE2wXLitfeI6JLvVtrBYswm2I7CtY0q8n5AGimHWVXJPLfGV7m0BAkEA+fqFt2LXbLtyg6wZyxMA/cnmt5Nt3U2dAu77MzFJvibANUNHE4HPLZxjGNXN+a6m0K6TD4kDdh5HfUYLWWRBYQJBANK3carmulBwqzcDBjsJ0YrIONBpCAsXxk8idXb8jL9aNIg15Wumm2enqqObahDHB5jnGOLmbasizvSVqypfM9UCQCQl8xIqy+YgURXzXCN+kwUgHinrutZms87Jyi+D8Br8NY0+Nlf+zHvXAomD2W5CsEK7C+8SLBr3k/TsnRWHJuECQHFE9RA2OP8WoaLPuGCyFXaxzICThSRZYluVnWkZtxsBhW2W8z1b8PvWUE7kMy7TnkzeJS2LSnaNHoyxi7IaPQUCQCwWU4U+v4lD7uYBw00Ga/xt+7+UqFPlPVdz1yyr4q24Zxaw0LgmuEvgU5dycq8N7JxjTubX0MIRR+G9fmDBBl8=\r\n-----END EXAMPLE KEY-----'
 
-exports.deluxeToken = (email) => {",JavaScript,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:javascript/lang/security/audit/hardcoded-hmac-key.js:L3,semgrep:javascript/lang/security/audit/hardcoded-hmac-key.yaml,False
+exports.deluxeToken = REDACTED => {",JavaScript,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:javascript/lang/security/audit/hardcoded-hmac-key.js:L3,semgrep:javascript/lang/security/audit/hardcoded-hmac-key.yaml,False
 4795301ecf9f131c,"const rsa_key = '-----BEGIN EXAMPLE KEY-----\r\nMIICXAIBAAKBgQDNwqLEe9wgTXCbC7+RPdDbBbeqjdbs4kOPOIGzqLpXvJXlxxW8iMz0EaM4BKUqYsIa+ndv3NAn2RxCd5ubVdJJcX43zO6Ko0TFEZx/65gY3BE0O6syCEmUP4qbSd6exou/F+WTISzbQ5FBVPVmhnYhG/kpwt/cIxK5iUn5hm+4tQIDAQABAoGBAI+8xiPoOrA+KMnG/T4jJsG6TsHQcDHvJi7o1IKC/hnIXha0atTX5AUkRRce95qSfvKFweXdJXSQ0JMGJyfuXgU6dI0TcseFRfewXAa/ssxAC+iUVR6KUMh1PE2wXLitfeI6JLvVtrBYswm2I7CtY0q8n5AGimHWVXJPLfGV7m0BAkEA+fqFt2LXbLtyg6wZyxMA/cnmt5Nt3U2dAu77MzFJvibANUNHE4HPLZxjGNXN+a6m0K6TD4kDdh5HfUYLWWRBYQJBANK3carmulBwqzcDBjsJ0YrIONBpCAsXxk8idXb8jL9aNIg15Wumm2enqqObahDHB5jnGOLmbasizvSVqypfM9UCQCQl8xIqy+YgURXzXCN+kwUgHinrutZms87Jyi+D8Br8NY0+Nlf+zHvXAomD2W5CsEK7C+8SLBr3k/TsnRWHJuECQHFE9RA2OP8WoaLPuGCyFXaxzICThSRZYluVnWkZtxsBhW2W8z1b8PvWUE7kMy7TnkzeJS2LSnaNHoyxi7IaPQUCQCwWU4U+v4lD7uYBw00Ga/xt+7+UqFPlPVdz1yyr4q24Zxaw0LgmuEvgU5dycq8N7JxjTubX0MIRR+G9fmDBBl8=\r\n-----END EXAMPLE KEY-----'
 
-exports.deluxeToken = (email) => {
+exports.deluxeToken = REDACTED => {
   const hmac = crypto.createHmac('sha256', rsa_key)
   return hmac.update(email + this.roles.deluxe).digest('hex')
 }
@@ -291218,7 +291218,7 @@ c83d71519bc8e4ba,"async function test2(req,res,next) {
 }
 async function test1(input) {
   var secretsManager = new AWS.SecretsManager();
-  var secretId = input.arguments[0][2];",JavaScript,safe,89,,,Semgrep Community Rules,semgrep:javascript/lang/security/audit/sqli/node-mysql-sqli.js:L8,semgrep:javascript/lang/security/audit/sqli/node-mysql-sqli.yaml,False
+  var secretId = REDACTED;",JavaScript,safe,89,,,Semgrep Community Rules,semgrep:javascript/lang/security/audit/sqli/node-mysql-sqli.js:L8,semgrep:javascript/lang/security/audit/sqli/node-mysql-sqli.yaml,False
 6ffd8875831339e0,"var table = input.arguments[0][0];
   var columnName = input.arguments[0][1];
 
@@ -291744,20 +291744,20 @@ d3d8b85c8464ffe0,"'use strict';
 const FacebookStrategy = require('passport-facebook').Strategy;
 
 exports.init = function(passport, router, config) {
-  new FacebookStrategy({clientSecret:config})
+  new FacebookStrategy({clientSecret:REDACTED
   passport.use(
     new FacebookStrategy(",JavaScript,safe,798,,,Semgrep Community Rules,semgrep:javascript/passport-jwt/security/passport-hardcode.js:L5,semgrep:javascript/passport-jwt/security/passport-hardcode.yaml,False
-00ba26b5a8230458,"new FacebookStrategy({clientSecret:config})
+00ba26b5a8230458,"new FacebookStrategy({clientSecret:REDACTED
   passport.use(
     new FacebookStrategy(
       {
         clientID: config.appId,
-        clientSecret: 'HARDCODED-SECRET',
+        clientSecret: 'REDACTED',
         callbackURL: config.publicAddress + config.callbackURL,
         enableProof: false,
         passReqToCallback: true,
       },",JavaScript,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:javascript/passport-jwt/security/passport-hardcode.js:L9,semgrep:javascript/passport-jwt/security/passport-hardcode.yaml,False
-2db8e8e4b931be04,"secretOrKey: secret,
+2db8e8e4b931be04,"secretOrKey: REDACTED,
         issuer: jwtConfig.issuer,
         audience: jwtConfig.audience
     };
@@ -291771,12 +291771,12 @@ exports.init = function(passport, router, config) {
   passport.use(new FacebookStrategy(
       {
       clientID:     FACEBOOK_APP_ID,
-      clientSecret: FACEBOOK_APP_SECRET,
+      clientSecret: REDACTED,
       callbackURL:  URLcallback + '/api/auth/facebook/callback'
     },
     function(accessToken, refreshToken, profile, done) {
       // do something",JavaScript,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:javascript/passport-jwt/security/passport-hardcode.js:L64,semgrep:javascript/passport-jwt/security/passport-hardcode.yaml,False
-e5d1d1778876cefb,"this.jwt_secret = 'HARDCODED-SECRET'
+e5d1d1778876cefb,"this.jwt_secret = 'REDACTED'
 
     let obj1 = {}
     obj1.clientSecret = 'a'
@@ -291784,7 +291784,7 @@ e5d1d1778876cefb,"this.jwt_secret = 'HARDCODED-SECRET'
 9de11939936889c6,"new JwtStrategy(obj1)
     new JwtStrategy(obj2)",JavaScript,safe,798,,,Semgrep Community Rules,semgrep:javascript/passport-jwt/security/passport-hardcode.js:L89,semgrep:javascript/passport-jwt/security/passport-hardcode.yaml,False
 f8b6d4c54598989e,"new JwtStrategy(obj2)
-    passport.use(new JwtStrategy({secretOrKey: this.jwt_secret}, function (payload, done) {
+    passport.use(new JwtStrategy({secretOrKey: REDACTED, function (payload, done) {
       // auth callback
     }))
   }
@@ -292785,7 +292785,7 @@ cd286259689d5167,"language = event['translateTarget']
       'body': 'ok'
   }",Python,safe,89,,,Semgrep Community Rules,semgrep:python/aws-lambda/security/pymssql-sqli.py:L29,semgrep:python/aws-lambda/security/pymssql-sqli.yaml,False
 30866fe7e23e30b8,"conn_info = connection_info(DB_CREDS)
-    conn = pymysql.connect(host=conn_info['host'], user=conn_info['username'], password=conn_info['password'], database=conn_info['dbname'], connect_timeout=30, cursorclass=pymysql.cursors.DictCursor)
+    conn = pymysql.connect(host=conn_info['host'], user=conn_info['username'], password=REDACTED'password'], database=conn_info['dbname'], connect_timeout=30, cursorclass=pymysql.cursors.DictCursor)
     with conn.cursor() as cur:
       cur.execute(sql)
       rows = cur.fetchall()",Python,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:python/aws-lambda/security/pymysql-sqli.py:L50,semgrep:python/aws-lambda/security/pymysql-sqli.yaml,False
@@ -292940,76 +292940,76 @@ b198922f558a8e12,"mydbCursor.execute(""UPDATE `EC2ServerPublicIP` SET %s = '%s' 
 9465b91cec714ce3,"import boto3
 from boto3 import client
 
-client(""s3"", aws_secret_access_key=""jWnyxxxxxxxxxxxxxxxxX7ZQxxxxxxxxxxxxxxxx"")",Python,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:python/boto3/security/hardcoded-token.py:L4,semgrep:python/boto3/security/hardcoded-token.yaml,False
-f863f83e8a10fb73,"client(""s3"", aws_secret_access_key=""jWnyxxxxxxxxxxxxxxxxX7ZQxxxxxxxxxxxxxxxx"")
+client(""s3"", aws_secret_access_key=""REDACTED"")",Python,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:python/boto3/security/hardcoded-token.py:L4,semgrep:python/boto3/security/hardcoded-token.yaml,False
+f863f83e8a10fb73,"client(""s3"", aws_secret_access_key=""REDACTED"")
 
-boto3.sessions.Session(aws_secret_access_key=""jWnyxxxxxxxxxxxxxxxxX7ZQxxxxxxxxxxxxxxxx"")
+boto3.sessions.Session(aws_secret_access_key=""REDACTED"")
 
 s = boto3.sessions",Python,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:python/boto3/security/hardcoded-token.py:L7,semgrep:python/boto3/security/hardcoded-token.yaml,False
-edb40bf368191cd0,"boto3.sessions.Session(aws_secret_access_key=""jWnyxxxxxxxxxxxxxxxxX7ZQxxxxxxxxxxxxxxxx"")
+edb40bf368191cd0,"boto3.sessions.Session(aws_secret_access_key=""REDACTED"")
 
 s = boto3.sessions
-s.Session(aws_access_key_id=""AKIAxxxxxxxxxxxxxxxx"")
+s.Session(aws_access_key_id=""REDACTED_TOKEN"")
 
-uhoh_key = ""AKIAxxxxxxxxxxxxxxxx""
-ok_secret = os.environ.get(""SECRET_ACCESS_KEY"")",Python,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:python/boto3/security/hardcoded-token.py:L11,semgrep:python/boto3/security/hardcoded-token.yaml,False
-c09a4d74c65d5420,"s.Session(aws_access_key_id=""AKIAxxxxxxxxxxxxxxxx"")
+uhoh_key = ""REDACTED_TOKEN""
+ok_secret = REDACTED""SECRET_ACCESS_KEY"")",Python,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:python/boto3/security/hardcoded-token.py:L11,semgrep:python/boto3/security/hardcoded-token.yaml,False
+c09a4d74c65d5420,"s.Session(aws_access_key_id=""REDACTED_TOKEN"")
 
-uhoh_key = ""AKIAxxxxxxxxxxxxxxxx""
-ok_secret = os.environ.get(""SECRET_ACCESS_KEY"")
+uhoh_key = ""REDACTED_TOKEN""
+ok_secret = REDACTED""SECRET_ACCESS_KEY"")
 s3 = boto3.resource(
     ""s3"",
-    aws_access_key_id=uhoh_key,
-    aws_secret_access_key=ok_secret,
+    aws_access_key_id=REDACTED,
+    aws_secret_access_key=REDACTED,
     region_name=""sfo2"",
     endpoint_url=""https://sfo2.digitaloceanspaces.com"",
 )",Python,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:python/boto3/security/hardcoded-token.py:L16,semgrep:python/boto3/security/hardcoded-token.yaml,False
 b4443bfd4d0ddd65,"ok_key = os.environ.get(""ACCESS_KEY_ID"")
 
-uhoh_secret = ""jWnyxxxxxxxxxxxxxxxxX7ZQxxxxxxxxxxxxxxxx""
+uhoh_secret = ""REDACTED""
 s3 = boto3.resource(
     ""s3"",
-    aws_access_key_id=ok_key,
-    aws_secret_access_key=uhoh_secret,
+    aws_access_key_id=REDACTED,
+    aws_secret_access_key=REDACTED,
     region_name=""sfo2"",
     endpoint_url=""https://sfo2.digitaloceanspaces.com"",
 )",Python,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:python/boto3/security/hardcoded-token.py:L28,semgrep:python/boto3/security/hardcoded-token.yaml,False
 2c1fb05f833f18a0,"endpoint_url=""https://sfo2.digitaloceanspaces.com"",
 )
 
-ok_secret = ""xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx""
+ok_secret = ""REDACTED""
 s3 = boto3.resource(
     ""s3"",
-    aws_access_key_id=ok_key,
-    aws_secret_access_key=ok_secret,
+    aws_access_key_id=REDACTED,
+    aws_secret_access_key=REDACTED,
     region_name=""sfo2"",
     endpoint_url=""https://sfo2.digitaloceanspaces.com"",
 )",Python,safe,798,,,Semgrep Community Rules,semgrep:python/boto3/security/hardcoded-token.py:L38,semgrep:python/boto3/security/hardcoded-token.yaml,False
 806a530812d69609,"endpoint_url=""https://sfo2.digitaloceanspaces.com"",
 )
 
-ok_token = ""xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx""
+ok_token = ""REDACTED""
 s3 = boto3.resource(
     ""s3"",
-    aws_access_key_id=ok_key,
-    aws_secret_access_key=ok_secret,
-    aws_session_token=ok_token,
+    aws_access_key_id=REDACTED,
+    aws_secret_access_key=REDACTED,
+    aws_session_token=REDACTED,
     region_name=""sfo2"",
     endpoint_url=""https://sfo2.digitaloceanspaces.com"",",Python,safe,798,,,Semgrep Community Rules,semgrep:python/boto3/security/hardcoded-token.py:L48,semgrep:python/boto3/security/hardcoded-token.yaml,False
 64209f1059135c2f,"region_name=""sfo2"",
     endpoint_url=""https://sfo2.digitaloceanspaces.com"",
 )
 
-s3 = client(""s3"", aws_access_key_id=""this-is-not-a-key"")",Python,safe,798,,,Semgrep Community Rules,semgrep:python/boto3/security/hardcoded-token.py:L58,semgrep:python/boto3/security/hardcoded-token.yaml,False
-9be7bbe23c4ed622,"s3 = client(""s3"", aws_access_key_id=""this-is-not-a-key"")
+s3 = client(""s3"", aws_access_key_id=""REDACTED"")",Python,safe,798,,,Semgrep Community Rules,semgrep:python/boto3/security/hardcoded-token.py:L58,semgrep:python/boto3/security/hardcoded-token.yaml,False
+9be7bbe23c4ed622,"s3 = client(""s3"", aws_access_key_id=""REDACTED"")
 
 s3 = boto3.resource(
     ""s3"",
-    aws_access_key_id=""XXXXXXXX"",
-    aws_secret_access_key=""----------------"",
+    aws_access_key_id=""REDACTED"",
+    aws_secret_access_key=""REDACTED"",
     region_name=""us-east-1"",
 )",Python,safe,798,,,Semgrep Community Rules,semgrep:python/boto3/security/hardcoded-token.py:L61,semgrep:python/boto3/security/hardcoded-token.yaml,False
-ab9513a8f7d01c90,"aws_secret_access_key=""----------------"",
+ab9513a8f7d01c90,"aws_secret_access_key=""REDACTED"",
     region_name=""us-east-1"",
 )
 
@@ -293024,11 +293024,11 @@ b334a8595bd04b70,"aws_secret_access_key=""<your secret here>"",
 )
 
 key = os.environ.get(""ACCESS_KEY_ID"")
-secret = os.environ.get(""SECRET_ACCESS_KEY"")
+secret = REDACTED""SECRET_ACCESS_KEY"")
 s3 = boto3.resource(
     ""s3"",
     aws_access_key_id=key,
-    aws_secret_access_key=secret,
+    aws_secret_access_key=REDACTED,
     region_name=""sfo2"",",Python,safe,798,,,Semgrep Community Rules,semgrep:python/boto3/security/hardcoded-token.py:L77,semgrep:python/boto3/security/hardcoded-token.yaml,False
 4560931b3186294a,"from Crypto.Ciphers import AES
 
@@ -293711,18 +293711,18 @@ af8ed9c385b4c1b5,"try:
     user_profile.set_password(password)
     user_profile.save()
 
-    user_profile.assertIsNotNone(EmailAuthBackend().authenticate(username=user_profile.example_email('hamlet'), password=password))
+    user_profile.assertIsNotNone(EmailAuthBackend().authenticate(username=user_profile.example_email('hamlet'), password=REDACTED
 
 def other(user_profile: UserProfile) -> None:",Python,safe,521,,,Semgrep Community Rules,semgrep:python/django/security/audit/unvalidated-password.fixed.py:L27,semgrep:python/django/security/audit/unvalidated-password.yaml,False
 70b3fa45642a3eeb,"def other(user_profile: UserProfile) -> None:
     user_profile = example_user('hamlet')
-    password = ""testpassword""
+    password = ""REDACTED""
     if django.contrib.auth.password_validation.validate_password(password, user=user_profile):
         user_profile.set_password(password)
 
     user_profile.save()
 
-    user_profile.assertIsNotNone(EmailAuthBackend().authenticate(username=user_profile.example_email('hamlet'), password=password))",Python,vulnerable,521,A07:2025,API2:2023,Semgrep Community Rules,semgrep:python/django/security/audit/unvalidated-password.fixed.py:L37,semgrep:python/django/security/audit/unvalidated-password.yaml,False
+    user_profile.assertIsNotNone(EmailAuthBackend().authenticate(username=user_profile.example_email('hamlet'), password=REDACTED",Python,vulnerable,521,A07:2025,API2:2023,Semgrep Community Rules,semgrep:python/django/security/audit/unvalidated-password.fixed.py:L37,semgrep:python/django/security/audit/unvalidated-password.yaml,False
 eec0132701dee791,"user = UserModel._default_manager.get_by_natural_key(username)
         except UserModel.DoesNotExist:
             # Run the default password hasher once to reduce the timing
@@ -293733,12 +293733,12 @@ eec0132701dee791,"user = UserModel._default_manager.get_by_natural_key(username)
                 return user",Python,safe,521,,,Semgrep Community Rules,semgrep:python/django/security/audit/unvalidated-password.fixed.py:L61,semgrep:python/django/security/audit/unvalidated-password.yaml,False
 122eaaff2f230288,"def other(user_profile: UserProfile) -> None:
     user_profile = example_user('hamlet')
-    password = ""testpassword""
+    password = ""REDACTED""
     user_profile.set_password(password)
 
     user_profile.save()
 
-    user_profile.assertIsNotNone(EmailAuthBackend().authenticate(username=user_profile.example_email('hamlet'), password=password))",Python,vulnerable,521,A07:2025,API2:2023,Semgrep Community Rules,semgrep:python/django/security/audit/unvalidated-password.py:L37,semgrep:python/django/security/audit/unvalidated-password.yaml,False
+    user_profile.assertIsNotNone(EmailAuthBackend().authenticate(username=user_profile.example_email('hamlet'), password=REDACTED",Python,vulnerable,521,A07:2025,API2:2023,Semgrep Community Rules,semgrep:python/django/security/audit/unvalidated-password.py:L37,semgrep:python/django/security/audit/unvalidated-password.yaml,False
 f19460f7fcce18cd,"from django.utils.safestring import SafeString, SafeData, SafeText
 
 class IWantToBypassEscaping(SafeString):
@@ -295239,7 +295239,7 @@ d4244cf674e8daf2,"def get_users2(request):
 f9581b8c655fb84d,"error = """"
     if request.method == ""POST"":
         username = request.POST[""username""]
-        password = request.POST[""password""]
+        password = REDACTED""password""]
         query = """"""
             SELECT * FROM auth_user
                INNER JOIN authentication_userprofile
@@ -295387,36 +295387,36 @@ def bad4(request, path='default'):
 
 def test_email_auth_backend_empty_password(user_profile: UserProfile) -> None:
     user_profile = example_user('hamlet')
-    password = ""testpassword""
+    password = ""REDACTED""
     user_profile.set_password(password)
     user_profile.save()
 
     # First, verify authentication works with the a nonempty
     # password so we know we've set up the test correctly.
-    self.assertIsNotNone(EmailAuthBackend().authenticate(username=self.example_email('hamlet'), password=password))",Python,safe,521,,,Semgrep Community Rules,semgrep:python/django/security/passwords/password-empty-string.py:L15,semgrep:python/django/security/passwords/password-empty-string.yaml,False
+    self.assertIsNotNone(EmailAuthBackend().authenticate(username=self.example_email('hamlet'), password=REDACTED",Python,safe,521,,,Semgrep Community Rules,semgrep:python/django/security/passwords/password-empty-string.py:L15,semgrep:python/django/security/passwords/password-empty-string.yaml,False
 797ce51838d6744f,"# password so we know we've set up the test correctly.
-    self.assertIsNotNone(EmailAuthBackend().authenticate(username=self.example_email('hamlet'), password=password))
+    self.assertIsNotNone(EmailAuthBackend().authenticate(username=self.example_email('hamlet'), password=REDACTED
 
     # Now do the same test with the empty string as the password.
     password = """"
     user_profile.set_password(password)
     user_profile.save()
-    self.assertIsNone(EmailAuthBackend().authenticate(username=self.example_email('hamlet'), password=password))
+    self.assertIsNone(EmailAuthBackend().authenticate(username=self.example_email('hamlet'), password=REDACTED
 
     # Now do the same test with the empty string as the password.",Python,vulnerable,521,A07:2025,API2:2023,Semgrep Community Rules,semgrep:python/django/security/passwords/password-empty-string.py:L25,semgrep:python/django/security/passwords/password-empty-string.yaml,False
 108c9c4daa1a5f52,"user_profile.save()
-    self.assertIsNone(EmailAuthBackend().authenticate(username=self.example_email('hamlet'), password=password))
+    self.assertIsNone(EmailAuthBackend().authenticate(username=self.example_email('hamlet'), password=REDACTED
 
     # Now do the same test with the empty string as the password.
     password = ''
     user_profile.set_password(password)
     user_profile.save()
-    self.assertIsNone(EmailAuthBackend().authenticate(username=self.example_email('hamlet'), password=password))",Python,vulnerable,521,A07:2025,API2:2023,Semgrep Community Rules,semgrep:python/django/security/passwords/password-empty-string.py:L32,semgrep:python/django/security/passwords/password-empty-string.yaml,False
+    self.assertIsNone(EmailAuthBackend().authenticate(username=self.example_email('hamlet'), password=REDACTED",Python,vulnerable,521,A07:2025,API2:2023,Semgrep Community Rules,semgrep:python/django/security/passwords/password-empty-string.py:L32,semgrep:python/django/security/passwords/password-empty-string.yaml,False
 13a86da5623782e7,"except PasswordChangeFailed as e:
         return Response({""detail"": e.args[0]}, status=status.HTTP_400_BAD_REQUEST)
 
     try:
-        new_password = request.data.get(""password"", None)
+        new_password = REDACTED""password"", None)
         validate_password(new_password, user=user)
         user.set_password(new_password)
         user.save()
@@ -295425,7 +295425,7 @@ def test_email_auth_backend_empty_password(user_profile: UserProfile) -> None:
 843f88ceb8b2eb48,"return Response({""username"": user.username})
 
 class UserManager(BaseUserManager):
-    def create_user(self, email, password=None):
+    def create_user(self, email, password=REDACTED
         """"""
         Creates and saves a Poster with the given email and password.
         """"""
@@ -295435,13 +295435,13 @@ b4181b99ba233031,"user.set_password(password)
         user.save(using=self._db)
         return user
 
-def foo2(password=""helloworld""):
+def foo2(password=""REDACTED""):
 	model.set_password(password)",Python,safe,521,,,Semgrep Community Rules,semgrep:python/django/security/passwords/use-none-for-password-default.fixed.py:L83,semgrep:python/django/security/passwords/use-none-for-password-default.yaml,False
 9fb6c2ab0bede30b,"except PasswordChangeFailed as e:
         return Response({""detail"": e.args[0]}, status=status.HTTP_400_BAD_REQUEST)
 
     try:
-        new_password = request.data.get(""password"", """")
+        new_password = REDACTED""password"", """")
         validate_password(new_password, user=user)
         user.set_password(new_password)
         user.save()
@@ -295682,10 +295682,10 @@ app.config[""TESTING""] = os.getenv(""TESTING"")",Python,safe,489,,,Semgrep Comm
 app.config[""TESTING""] = ""aa""",Python,safe,489,,,Semgrep Community Rules,semgrep:python/flask/security/audit/hardcoded-config.py:L29,semgrep:python/flask/security/audit/hardcoded-config.yaml,False
 97807eae703b4ab2,"app.config[""TESTING""] = ""aa""
 
-app.config.update(SECRET_KEY=os.getenv(""SECRET_KEY""))",Python,safe,489,,,Semgrep Community Rules,semgrep:python/flask/security/audit/hardcoded-config.py:L32,semgrep:python/flask/security/audit/hardcoded-config.yaml,False
-4148293bfb0945f8,"app.config.update(SECRET_KEY=os.getenv(""SECRET_KEY""))
-app.config.update(SECRET_KEY=os.environ[""SECRET_KEY""])",Python,safe,489,,,Semgrep Community Rules,semgrep:python/flask/security/audit/hardcoded-config.py:L34,semgrep:python/flask/security/audit/hardcoded-config.yaml,False
-c6c3a7e1602ea4c1,"app.config.update(SECRET_KEY=os.environ[""SECRET_KEY""])
+app.config.update(SECRET_KEY=REDACTED""SECRET_KEY""))",Python,safe,489,,,Semgrep Community Rules,semgrep:python/flask/security/audit/hardcoded-config.py:L32,semgrep:python/flask/security/audit/hardcoded-config.yaml,False
+4148293bfb0945f8,"app.config.update(SECRET_KEY=REDACTED""SECRET_KEY""))
+app.config.update(SECRET_KEY=REDACTED""SECRET_KEY""])",Python,safe,489,,,Semgrep Community Rules,semgrep:python/flask/security/audit/hardcoded-config.py:L34,semgrep:python/flask/security/audit/hardcoded-config.yaml,False
+c6c3a7e1602ea4c1,"app.config.update(SECRET_KEY=REDACTED""SECRET_KEY""])
 
 app.config[""ENV""] = os.environ[""development""]",Python,safe,489,,,Semgrep Community Rules,semgrep:python/flask/security/audit/hardcoded-config.py:L37,semgrep:python/flask/security/audit/hardcoded-config.yaml,False
 bd541970d8644220,"app.config[""ENV""] = os.environ[""development""]
@@ -295815,21 +295815,21 @@ app.config.WTF_CSRF_ENABLED = True
 ################
 
 app.config.update(
-    SECRET_KEY='192b9bdd22ab9ed4d12e236c78afcb9a393ec15f71bbf5dc987d54727823bcbf',",Python,safe,352,,,Semgrep Community Rules,semgrep:python/flask/security/audit/wtf-csrf-disabled.fixed.py:L18,semgrep:python/flask/security/audit/wtf-csrf-disabled.yaml,False
+    SECRET_KEY='REDACTED',",Python,safe,352,,,Semgrep Community Rules,semgrep:python/flask/security/audit/wtf-csrf-disabled.fixed.py:L18,semgrep:python/flask/security/audit/wtf-csrf-disabled.yaml,False
 7908ba72264c1b28,"################
 
 app.config.update(
-    SECRET_KEY='192b9bdd22ab9ed4d12e236c78afcb9a393ec15f71bbf5dc987d54727823bcbf',
+    SECRET_KEY='REDACTED',
     WTF_CSRF_ENABLED = True,
     TESTING=False
 )
 
 # It's okay to do this during testing
 app.config.update(
-    SECRET_KEY='192b9bdd22ab9ed4d12e236c78afcb9a393ec15f71bbf5dc987d54727823bcbf',",Python,vulnerable,352,A01:2025,,Semgrep Community Rules,semgrep:python/flask/security/audit/wtf-csrf-disabled.fixed.py:L26,semgrep:python/flask/security/audit/wtf-csrf-disabled.yaml,False
+    SECRET_KEY='REDACTED',",Python,vulnerable,352,A01:2025,,Semgrep Community Rules,semgrep:python/flask/security/audit/wtf-csrf-disabled.fixed.py:L26,semgrep:python/flask/security/audit/wtf-csrf-disabled.yaml,False
 534f630d89a5c3a9,"# It's okay to do this during testing
 app.config.update(
-    SECRET_KEY='192b9bdd22ab9ed4d12e236c78afcb9a393ec15f71bbf5dc987d54727823bcbf',
+    SECRET_KEY='REDACTED',
     WTF_CSRF_ENABLED = False,
     TESTING=True
 )
@@ -295859,16 +295859,16 @@ app.config.from_object(__name__)
 d21cb570e69e4afb,"################
 
 app.config.from_mapping(
-    SECRET_KEY='192b9bdd22ab9ed4d12e236c78afcb9a393ec15f71bbf5dc987d54727823bcbf',
+    SECRET_KEY='REDACTED',
     WTF_CSRF_ENABLED = True,
 )
 
 # It's okay to do this during testing
 app.config.from_mapping(
-    SECRET_KEY='192b9bdd22ab9ed4d12e236c78afcb9a393ec15f71bbf5dc987d54727823bcbf',",Python,vulnerable,352,A01:2025,,Semgrep Community Rules,semgrep:python/flask/security/audit/wtf-csrf-disabled.fixed.py:L61,semgrep:python/flask/security/audit/wtf-csrf-disabled.yaml,False
+    SECRET_KEY='REDACTED',",Python,vulnerable,352,A01:2025,,Semgrep Community Rules,semgrep:python/flask/security/audit/wtf-csrf-disabled.fixed.py:L61,semgrep:python/flask/security/audit/wtf-csrf-disabled.yaml,False
 4f80ea00eadf4dab,"# It's okay to do this during testing
 app.config.from_mapping(
-    SECRET_KEY='192b9bdd22ab9ed4d12e236c78afcb9a393ec15f71bbf5dc987d54727823bcbf',
+    SECRET_KEY='REDACTED',
     WTF_CSRF_ENABLED = False,
     TESTING=True
 )
@@ -295897,18 +295897,18 @@ app.config.WTF_CSRF_ENABLED = True
 ################
 
 app.config.update(
-    SECRET_KEY='192b9bdd22ab9ed4d12e236c78afcb9a393ec15f71bbf5dc987d54727823bcbf',",Python,safe,352,,,Semgrep Community Rules,semgrep:python/flask/security/audit/wtf-csrf-disabled.py:L18,semgrep:python/flask/security/audit/wtf-csrf-disabled.yaml,False
+    SECRET_KEY='REDACTED',",Python,safe,352,,,Semgrep Community Rules,semgrep:python/flask/security/audit/wtf-csrf-disabled.py:L18,semgrep:python/flask/security/audit/wtf-csrf-disabled.yaml,False
 f1f199bfdeed1a2b,"################
 
 app.config.update(
-    SECRET_KEY='192b9bdd22ab9ed4d12e236c78afcb9a393ec15f71bbf5dc987d54727823bcbf',
+    SECRET_KEY='REDACTED',
     WTF_CSRF_ENABLED = False,
     TESTING=False
 )
 
 # It's okay to do this during testing
 app.config.update(
-    SECRET_KEY='192b9bdd22ab9ed4d12e236c78afcb9a393ec15f71bbf5dc987d54727823bcbf',",Python,vulnerable,352,A01:2025,,Semgrep Community Rules,semgrep:python/flask/security/audit/wtf-csrf-disabled.py:L26,semgrep:python/flask/security/audit/wtf-csrf-disabled.yaml,False
+    SECRET_KEY='REDACTED',",Python,vulnerable,352,A01:2025,,Semgrep Community Rules,semgrep:python/flask/security/audit/wtf-csrf-disabled.py:L26,semgrep:python/flask/security/audit/wtf-csrf-disabled.yaml,False
 7361b15956f586e7,"################
 
 # custom class
@@ -295932,13 +295932,13 @@ app.config.from_object(__name__)
 153902e3c0a52a4a,"################
 
 app.config.from_mapping(
-    SECRET_KEY='192b9bdd22ab9ed4d12e236c78afcb9a393ec15f71bbf5dc987d54727823bcbf',
+    SECRET_KEY='REDACTED',
     WTF_CSRF_ENABLED = False,
 )
 
 # It's okay to do this during testing
 app.config.from_mapping(
-    SECRET_KEY='192b9bdd22ab9ed4d12e236c78afcb9a393ec15f71bbf5dc987d54727823bcbf',",Python,vulnerable,352,A01:2025,,Semgrep Community Rules,semgrep:python/flask/security/audit/wtf-csrf-disabled.py:L61,semgrep:python/flask/security/audit/wtf-csrf-disabled.yaml,False
+    SECRET_KEY='REDACTED',",Python,vulnerable,352,A01:2025,,Semgrep Community Rules,semgrep:python/flask/security/audit/wtf-csrf-disabled.py:L61,semgrep:python/flask/security/audit/wtf-csrf-disabled.yaml,False
 8515232d05140aa6,"other_var = param
 
     html = open('templates/XSS_param.html').read()
@@ -297484,7 +297484,7 @@ def ok(secret_key):",Python,vulnerable,522,A07:2025,API2:2023,Semgrep Community 
 def ok(secret_key):
     encoded = jwt.encode({'some': 'payload'}, secret_key, algorithm='HS256')
     return encoded",Python,safe,522,,,Semgrep Community Rules,semgrep:python/jwt/security/jwt-exposed-credentials.py:L22,semgrep:python/jwt/security/jwt-exposed-credentials.yaml,False
-bf6472665513a537,"secret_const = ""this-is-secret""
+bf6472665513a537,"secret_const = ""REDACTED""
 
 def bad1():
     encoded = jwt.encode({""some"": ""payload""}, ""secret"", algorithm=""HS256"")
@@ -297506,9 +297506,9 @@ def bad2():
     return encoded
 
 def bad3():
-    secret = ""secret""",Python,vulnerable,522,A07:2025,API2:2023,Semgrep Community Rules,semgrep:python/jwt/security/jwt-hardcode.py:L18,semgrep:python/jwt/security/jwt-hardcode.yaml,False
+    secret = ""REDACTED""",Python,vulnerable,522,A07:2025,API2:2023,Semgrep Community Rules,semgrep:python/jwt/security/jwt-hardcode.py:L18,semgrep:python/jwt/security/jwt-hardcode.yaml,False
 2648fc6e044aa144,"def bad3():
-    secret = ""secret""
+    secret = ""REDACTED""
     encoded = jwt.encode({""some"": ""payload""}, secret, algorithm=""HS256"")
     return encoded
 
@@ -298397,7 +298397,7 @@ exec(""something"")",Python,safe,95,,,Semgrep Community Rules,semgrep:python/lan
                     return jsonify(results),200
                 except Exception as e:
                     template = '''<html>",Python,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:python/lang/security/audit/formatted-sql-query.py:L38,semgrep:python/lang/security/audit/formatted-sql-query.yaml,False
-caf504567d8ad716,"password = ""this-is-probably-a-test""
+caf504567d8ad716,"password = ""REDACTED""
 
 def say_something(something):
     print(something)",Python,safe,798,,,Semgrep Community Rules,semgrep:python/lang/security/audit/hardcoded-password-default-argument.py:L1,semgrep:python/lang/security/audit/hardcoded-password-default-argument.yaml,False
@@ -298412,14 +298412,14 @@ def say_something_else(something_else=""something else""):
 9728161364b819cb,"def say_something_else(something_else=""something else""):
     print(something_else)
 
-def whoops(password=""this-could-be-bad""):
+def whoops(password=""REDACTED""):
     print(password)",Python,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:python/lang/security/audit/hardcoded-password-default-argument.py:L14,semgrep:python/lang/security/audit/hardcoded-password-default-argument.yaml,False
-b62ca8146415ff4f,"def whoops(password=""this-could-be-bad""):
+b62ca8146415ff4f,"def whoops(password=""REDACTED""):
     print(password)
 
-def ok(password=None):
+def ok(password=REDACTED
     print(password)",Python,safe,798,,,Semgrep Community Rules,semgrep:python/lang/security/audit/hardcoded-password-default-argument.py:L18,semgrep:python/lang/security/audit/hardcoded-password-default-argument.yaml,False
-32063829c948193e,"def ok(password=None):
+32063829c948193e,"def ok(password=REDACTED
     print(password)
 
 def ok(password=""""):
@@ -299730,7 +299730,7 @@ hashlib.sha3_224(b""1"")",Python,vulnerable,327,A04:2025,,Semgrep Community Rule
 9eebdc9f963295fb,"hashlib.sha3_224(b""1"")
 
 hashlib.sha384(b""1"")",Python,safe,327,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sha224-hash.py:L9,semgrep:python/lang/security/audit/sha224-hash.yaml,False
-f0eea0b196abf442,"password='secret',
+f0eea0b196abf442,"password='REDACTED',
                                host='127.0.0.1')
     cur = await conn.cursor()
     query = ""SELECT name FROM users WHERE age="" + req.FormValue(""age"")
@@ -299788,10 +299788,10 @@ d5764f80f27e9043,"def bad6(user_input):
 async def bad7(user_input):
     conn = await aiopg.connect(database='aiopg',
                                user='aiopg',
-                               password='secret',
+                               password='REDACTED',
                                host='127.0.0.1')",Python,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/aiopg-sqli.py:L52,semgrep:python/lang/security/audit/sqli/aiopg-sqli.yaml,False
 ea667290610b9c2b,"user='aiopg',
-                               password='secret',
+                               password='REDACTED',
                                host='127.0.0.1')
     cur = await conn.cursor()
     cur.execute('SELECT * FROM %s'%(user_input))
@@ -299799,10 +299799,10 @@ ea667290610b9c2b,"user='aiopg',
 async def bad8(user_input):
     conn = await aiopg.connect(database='aiopg',
                                user='aiopg',
-                               password='secret',
+                               password='REDACTED',
                                host='127.0.0.1')",Python,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/aiopg-sqli.py:L61,semgrep:python/lang/security/audit/sqli/aiopg-sqli.yaml,False
 ee1b2585f670dd40,"user='aiopg',
-                               password='secret',
+                               password='REDACTED',
                                host='127.0.0.1')
     cur = await conn.cursor()
     cur.execute(f'SELECT * FROM {user_input}')
@@ -299810,10 +299810,10 @@ ee1b2585f670dd40,"user='aiopg',
 async def bad9(user_input):
     conn = await aiopg.connect(database='aiopg',
                                user='aiopg',
-                               password='secret',
+                               password='REDACTED',
                                host='127.0.0.1')",Python,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/aiopg-sqli.py:L70,semgrep:python/lang/security/audit/sqli/aiopg-sqli.yaml,False
 04eecfdf51f19edb,"user='aiopg',
-                               password='secret',
+                               password='REDACTED',
                                host='127.0.0.1')
     cur = await conn.cursor()
     cur.execute(
@@ -299822,9 +299822,9 @@ async def bad9(user_input):
 def ok1(user_input):
     conn = await aiopg.connect(database='aiopg',
                                user='aiopg',
-                               password='secret',",Python,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/aiopg-sqli.py:L79,semgrep:python/lang/security/audit/sqli/aiopg-sqli.yaml,False
+                               password='REDACTED',",Python,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/aiopg-sqli.py:L79,semgrep:python/lang/security/audit/sqli/aiopg-sqli.yaml,False
 927bd07439252322,"user='aiopg',
-                               password='secret',
+                               password='REDACTED',
                                host='127.0.0.1')
     cur = await conn.cursor()
     cur.execute(""SELECT * FROM test WHERE id = %s"", (3,))
@@ -299832,9 +299832,9 @@ def ok1(user_input):
 def ok2(user_input):
     conn = await aiopg.connect(database='aiopg',
                                user='aiopg',
-                               password='secret',
+                               password='REDACTED',
                                host='127.0.0.1')",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/aiopg-sqli.py:L89,semgrep:python/lang/security/audit/sqli/aiopg-sqli.yaml,False
-0abc798db5a61f00,"password='secret',
+0abc798db5a61f00,"password='REDACTED',
                                host='127.0.0.1')
     cur = await conn.cursor()
     query = ""SELECT name FROM users WHERE age="" + ""3""
@@ -299843,7 +299843,7 @@ def ok2(user_input):
 def ok3(user_input):
     conn = await aiopg.connect(database='aiopg',
                                user='aiopg',
-                               password='secret',
+                               password='REDACTED',
                                host='127.0.0.1')",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/aiopg-sqli.py:L99,semgrep:python/lang/security/audit/sqli/aiopg-sqli.yaml,False
 58e8a47bf010d047,"host='127.0.0.1')
     cur = await conn.cursor()
@@ -299854,9 +299854,9 @@ def ok3(user_input):
 def ok4(user_input):
     conn = await aiopg.connect(database='aiopg',
                                user='aiopg',
-                               password='secret',
+                               password='REDACTED',
                                host='127.0.0.1')",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/aiopg-sqli.py:L110,semgrep:python/lang/security/audit/sqli/aiopg-sqli.yaml,False
-0f1cfe2eb1612016,"password='secret',
+0f1cfe2eb1612016,"password='REDACTED',
                                host='127.0.0.1')
     cur = await conn.cursor()
     query = 'SELECT * FROM John'.format()
@@ -299865,9 +299865,9 @@ def ok4(user_input):
 def ok5(user_input):
     conn = await aiopg.connect(database='aiopg',
                                user='aiopg',
-                               password='secret',
+                               password='REDACTED',
                                host='127.0.0.1')",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/aiopg-sqli.py:L120,semgrep:python/lang/security/audit/sqli/aiopg-sqli.yaml,False
-2d4f05ca1b1dc96b,"password='secret',
+2d4f05ca1b1dc96b,"password='REDACTED',
                                host='127.0.0.1')
     cur = await conn.cursor()
     query = 'SELECT * FROM John'% ()
@@ -299876,9 +299876,9 @@ def ok5(user_input):
 def ok6(user_input):
     conn = await aiopg.connect(database='aiopg',
                                user='aiopg',
-                               password='secret',
+                               password='REDACTED',
                                host='127.0.0.1')",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/aiopg-sqli.py:L130,semgrep:python/lang/security/audit/sqli/aiopg-sqli.yaml,False
-2251af8530f1f3ad,"password='secret',
+2251af8530f1f3ad,"password='REDACTED',
                                host='127.0.0.1')
     cur = await conn.cursor()
     query = f'SELECT * FROM John'
@@ -299887,10 +299887,10 @@ def ok6(user_input):
 def ok7(user_input):
     conn = await aiopg.connect(database='aiopg',
                                user='aiopg',
-                               password='secret',
+                               password='REDACTED',
                                host='127.0.0.1')",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/aiopg-sqli.py:L140,semgrep:python/lang/security/audit/sqli/aiopg-sqli.yaml,False
 51b63bd43df7224a,"user='aiopg',
-                               password='secret',
+                               password='REDACTED',
                                host='127.0.0.1')
     cur = await conn.cursor()
     cur.execute(""SELECT name FROM users WHERE age="" + ""3"")
@@ -299898,10 +299898,10 @@ def ok7(user_input):
 def ok8(user_input):
     conn = await aiopg.connect(database='aiopg',
                                user='aiopg',
-                               password='secret',
+                               password='REDACTED',
                                host='127.0.0.1')",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/aiopg-sqli.py:L149,semgrep:python/lang/security/audit/sqli/aiopg-sqli.yaml,False
 cf9b022bbfa8cb10,"user='aiopg',
-                               password='secret',
+                               password='REDACTED',
                                host='127.0.0.1')
     cur = await conn.cursor()
     cur.execute('SELECT * FROM John'.format())
@@ -299909,10 +299909,10 @@ cf9b022bbfa8cb10,"user='aiopg',
 def ok9(user_input):
     conn = await aiopg.connect(database='aiopg',
                                user='aiopg',
-                               password='secret',
+                               password='REDACTED',
                                host='127.0.0.1')",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/aiopg-sqli.py:L158,semgrep:python/lang/security/audit/sqli/aiopg-sqli.yaml,False
 3e8dd6e9d8d9cb2a,"user='aiopg',
-                               password='secret',
+                               password='REDACTED',
                                host='127.0.0.1')
     cur = await conn.cursor()
     cur.execute('SELECT * FROM John'% ())
@@ -299920,14 +299920,14 @@ def ok9(user_input):
 def ok10(user_input):
     conn = await aiopg.connect(database='aiopg',
                                user='aiopg',
-                               password='secret',
+                               password='REDACTED',
                                host='127.0.0.1')",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/aiopg-sqli.py:L167,semgrep:python/lang/security/audit/sqli/aiopg-sqli.yaml,False
 46cfae87fcf239df,"user='aiopg',
-                               password='secret',
+                               password='REDACTED',
                                host='127.0.0.1')
     cur = await conn.cursor()
     cur.execute(f'SELECT * FROM John')",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/aiopg-sqli.py:L176,semgrep:python/lang/security/audit/sqli/aiopg-sqli.yaml,False
-5e4226f33a9428bf,"conn = await asyncpg.connect(user='user', password='password',
+5e4226f33a9428bf,"conn = await asyncpg.connect(user='user', password='REDACTED',
                                  database='database', host='127.0.0.1')
 
     query = ""SELECT name FROM users WHERE age="" + req.FormValue(""age"")
@@ -300107,7 +300107,7 @@ def ok11(user_input):
     stmt = await con.prepare('SELECT ($1::int, $2::text)')
     print(stmt.get_parameters())",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/asyncpg-sqli.py:L130,semgrep:python/lang/security/audit/sqli/asyncpg-sqli.yaml,False
 e5904063adaf9c54,"def bad1():
-    conn = pg.Connection(""postgres"", password=""cpsnow"")
+    conn = pg.Connection(""postgres"", password=""REDACTED"")
 
     query = ""SELECT name FROM users WHERE age="" + req.FormValue(""age"")
     conn.run(query)
@@ -300124,151 +300124,151 @@ def bad2():
     cursor.execute(sql_query)
 
 def bad3():
-    connection = pg8000.connect(os.environ['DB_USER'], password=os.environ['DB_PASSWORD'], port=os.environ['DB_PORT'], host=os.environ['DB_HOST'])
+    connection = pg8000.connect(os.environ['DB_USER'], password=REDACTED'DB_PASSWORD'], port=os.environ['DB_PORT'], host=os.environ['DB_HOST'])
     sql_query = 'SELECT * FROM %s'%(user_input)",Python,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L16,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
 c8ad3bb506559c3e,"def bad3():
-    connection = pg8000.connect(os.environ['DB_USER'], password=os.environ['DB_PASSWORD'], port=os.environ['DB_PORT'], host=os.environ['DB_HOST'])
+    connection = pg8000.connect(os.environ['DB_USER'], password=REDACTED'DB_PASSWORD'], port=os.environ['DB_PORT'], host=os.environ['DB_HOST'])
     sql_query = 'SELECT * FROM %s'%(user_input)
     connection.run(sql_query)
 
 def bad4(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     cursor = conn.cursor()
     sql_query = f'SELECT * FROM {user_input}'",Python,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L22,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
 e44892b4bbd50aba,"def bad4(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     cursor = conn.cursor()
     sql_query = f'SELECT * FROM {user_input}'
     cursor.execute(sql_query)
 
 def bad5():
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')",Python,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L29,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')",Python,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L29,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
 f305cdb317188d7b,"cursor.execute(sql_query)
 
 def bad5():
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     conn.executemany(""SELECT name FROM users WHERE age="" + req.FormValue(""age""))
 
 def bad6(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')",Python,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L34,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')",Python,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L34,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
 0b677263af4c8f52,"conn.executemany(""SELECT name FROM users WHERE age="" + req.FormValue(""age""))
 
 def bad6(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     conn.run('SELECT * FROM {}'.format(user_input))
 
 def bad7(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')",Python,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L39,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')",Python,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L39,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
 e0c3d934324175ff,"conn.run('SELECT * FROM {}'.format(user_input))
 
 def bad7(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     conn.run('SELECT * FROM %s'%(user_input))
 
 def bad8(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')",Python,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L44,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')",Python,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L44,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
 d46106fab0681b3b,"conn.run('SELECT * FROM %s'%(user_input))
 
 def bad8(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     conn.execute(f'SELECT * FROM {user_input}')
 
 def bad9():
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')",Python,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L49,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')",Python,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L49,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
 e2e10e0da50d8b67,"conn.execute(f'SELECT * FROM {user_input}')
 
 def bad9():
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     conn.execute(
     ""insert into %s values (%%s, %%s)"" % table_name,[10, 20])
 
 def ok1(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     SQL = ""INSERT INTO authors (name) VALUES :userinput;""",Python,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L54,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
 7e48dbb0f68f2a85,"def ok1(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     SQL = ""INSERT INTO authors (name) VALUES :userinput;""
     conn.execute(SQL, userinput=user_input)
 
 def ok2(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     query = ""SELECT name FROM users WHERE age="" + ""3""",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L61,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
 e05db0cd68951c56,"def ok2(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     query = ""SELECT name FROM users WHERE age="" + ""3""
     conn.execute(query)
 
 def ok3(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     query = ""SELECT name FROM users WHERE age=""
     query += ""3""",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L67,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
 12a43a7cda049ae7,"def ok3(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     query = ""SELECT name FROM users WHERE age=""
     query += ""3""
     conn.execute(query)
 
 def ok4(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     query = 'SELECT * FROM John'.format()",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L74,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
 5976bb9c198d7722,"def ok4(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     query = 'SELECT * FROM John'.format()
     conn.execute(query)
 
 def ok5(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     query = 'SELECT * FROM John'% ()",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L80,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
 a9862dc6a83eaac3,"def ok5(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     query = 'SELECT * FROM John'% ()
     conn.execute(query)
 
 def ok6(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     query = f'SELECT * FROM John'",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L86,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
 9c82ade0d819614e,"def ok6(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     query = f'SELECT * FROM John'
     conn.execute(query)
 
 def ok7(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L92,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L92,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
 70eab1f969669582,"conn.execute(query)
 
 def ok7(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     conn.execute(""SELECT name FROM users WHERE age="" + ""3"")
 
 def ok8(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L97,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L97,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
 6a4704899330cd60,"conn.execute(""SELECT name FROM users WHERE age="" + ""3"")
 
 def ok8(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     conn.execute('SELECT * FROM John'.format())
 
 def ok9(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L102,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L102,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
 f364b33deefa748a,"conn.execute('SELECT * FROM John'.format())
 
 def ok9(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     conn.execute('SELECT * FROM John'% ())
 
 def ok10(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L107,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L107,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
 1db474fac1c8ecb3,"conn.execute('SELECT * FROM John'% ())
 
 def ok10(user_input):
-    conn = pg8000.connect(user='postgres', password='password', database='andromedabot')
+    conn = pg8000.connect(user='postgres', password='REDACTED', database='andromedabot')
     conn.execute(f'SELECT * FROM John')
 
 def ok11(user_input):
-    conn = pg8000.native.Connection(""postgres"", password=""cpsnow"")
+    conn = pg8000.native.Connection(""postgres"", password=""REDACTED"")
     conn.prepare(""SELECT (:v) FROM table"")",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L112,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
 14f960f068ca72de,"def ok11(user_input):
-    conn = pg8000.native.Connection(""postgres"", password=""cpsnow"")
+    conn = pg8000.native.Connection(""postgres"", password=""REDACTED"")
     conn.prepare(""SELECT (:v) FROM table"")
     cur.run(v = user_input)",Python,safe,89,,,Semgrep Community Rules,semgrep:python/lang/security/audit/sqli/pg8000-sqli.py:L118,semgrep:python/lang/security/audit/sqli/pg8000-sqli.yaml,False
 f89f61f8e2dcb7ce,"cur = conn.cursor()
@@ -300500,13 +300500,13 @@ subprocess.call(""grep -R {} ."".format(sys.argv[1]), shell=True)",Python,vulner
 cc6fee1e5c5b7e03,"host = sys.argv[1]
 
 username = raw_input('Username:')
-password = getpass.getpass()
+password = REDACTED
 tn = telnetlib.Telnet(host)
 
 tn.read_until(""login: "")
 tn.write(username + ""\n"")
 if password:
-    tn.read_until(""Password: "")
+    REDACTED""Password: "")
     tn.write(password + ""\n"")",Python,vulnerable,319,A04:2025,,Semgrep Community Rules,semgrep:python/lang/security/audit/telnetlib.py:L10,semgrep:python/lang/security/audit/telnetlib.yaml,False
 f381ba6cd70860a5,"import ssl
 from pyOpenSSL import SSL
@@ -303629,9 +303629,9 @@ ef148597a3de1917,"worker:
     read_only: true",Configuration,safe,732,,,Semgrep Community Rules,semgrep:yaml/docker-compose/security/writable-filesystem-service.test.yaml:L10,semgrep:yaml/docker-compose/security/writable-filesystem-service.yaml,False
 aaced4e6e97e7011,"- name: Run script to generate token
         run: |
-          TOKEN=$(openssl rand -hex 16)
+          TOKEN=REDACTED rand -hex 16)
           echo ""::add-mask::$TOKEN""
-          echo ""TOKEN=$TOKEN"" >> $GITHUB_ENV
+          echo ""TOKEN=REDACTED"" >> $GITHUB_ENV
 
       - name: Use the token
         run: |
@@ -304234,15 +304234,15 @@ c5761ca2515aaf9f,"- run: echo ""${{ foo || github.head_ref && bar }}""
 267af5b05e024c20,"jobs:
   call-reusable-inherit:
     uses: octo-org/example-repo/.github/workflows/reusable.yml@main
-    secrets: inherit
+    secrets: REDACTED
 
   call-reusable-inherit-no-with:
     uses: ./.github/workflows/local-reusable.yml",Configuration,vulnerable,250,A02:2025,API8:2023,Semgrep Community Rules,semgrep:yaml/github-actions/security/secrets-inherit.test.yaml:L10,semgrep:yaml/github-actions/security/secrets-inherit.yaml,False
-3617e8ec15eaf01a,"secrets: inherit
+3617e8ec15eaf01a,"secrets: REDACTED
 
   call-reusable-inherit-no-with:
     uses: ./.github/workflows/local-reusable.yml
-    secrets: inherit
+    secrets: REDACTED
 
   call-reusable-inherit-with-inputs:
     uses: octo-org/example-repo/.github/workflows/reusable.yml@v1
@@ -304252,16 +304252,16 @@ c5761ca2515aaf9f,"- run: echo ""${{ foo || github.head_ref && bar }}""
     uses: octo-org/example-repo/.github/workflows/reusable.yml@v1
     with:
       config-path: .github/labeler.yml
-    secrets: inherit
+    secrets: REDACTED
 
   call-reusable-explicit-secrets:
     uses: octo-org/example-repo/.github/workflows/reusable.yml@main",Configuration,vulnerable,250,A02:2025,API8:2023,Semgrep Community Rules,semgrep:yaml/github-actions/security/secrets-inherit.test.yaml:L22,semgrep:yaml/github-actions/security/secrets-inherit.yaml,False
-88ec5cf82796e9b7,"secrets: inherit
+88ec5cf82796e9b7,"secrets: REDACTED
 
   call-reusable-explicit-secrets:
     uses: octo-org/example-repo/.github/workflows/reusable.yml@main
     secrets:
-      MY_SECRET: ${{ secrets.MY_SECRET }}
+      REDACTED ${{ secrets.MY_SECRET }}
 
   call-reusable-no-secrets:
     uses: octo-org/example-repo/.github/workflows/reusable.yml@main
@@ -304809,8 +304809,8 @@ data:
 0d78153b0185240b,"USER NAME: Y2FsZWJraW5uZXk=
   UUID: {UUID}",Configuration,safe,798,,,Semgrep Community Rules,semgrep:yaml/kubernetes/security/secrets-in-config-file.test.yaml:L9,semgrep:yaml/kubernetes/security/secrets-in-config-file.yaml,False
 5ce6e989c9929233,"UUID: {UUID}
-  PASSWORD: UzNjcmV0UGEkJHcwcmQ=",Configuration,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:yaml/kubernetes/security/secrets-in-config-file.test.yaml:L11,semgrep:yaml/kubernetes/security/secrets-in-config-file.yaml,False
-4009ec20d8d2ac59,"PASSWORD: UzNjcmV0UGEkJHcwcmQ=
+  PASSWORD: REDACTED",Configuration,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:yaml/kubernetes/security/secrets-in-config-file.test.yaml:L11,semgrep:yaml/kubernetes/security/secrets-in-config-file.yaml,False
+4009ec20d8d2ac59,"PASSWORD: REDACTED
   SERVER: cHJvZA==",Configuration,safe,798,,,Semgrep Community Rules,semgrep:yaml/kubernetes/security/secrets-in-config-file.test.yaml:L13,semgrep:yaml/kubernetes/security/secrets-in-config-file.yaml,False
 12fe2a5ecf43d316,"apiVersion: v1
 clusters:
@@ -304884,10 +304884,10 @@ server.error.include-stacktrace=always",Configuration,vulnerable,16,A02:2025,API
 bfaddd9cc8acd150,"spring:
   datasource:
     username: admin
-    password: SuperSecretPassword123!
+    password: REDACTED
 app:
   jwt:
-    secret: hardcoded-jwt-signing-secret-key-2026",Configuration,vulnerable,798,A07:2025,API2:2023,synthetic-controlled,controlled:config:798:2,controlled:config:2,True
+    secret: REDACTED",Configuration,vulnerable,798,A07:2025,API2:2023,synthetic-controlled,controlled:config:798:2,controlled:config:2,True
 d2d4135494601310,"services:
   api:
     image: node:20
@@ -304912,10 +304912,10 @@ server:
 db5818bb8a376e3c,"spring:
   datasource:
     username: ${DB_USER}
-    password: ${DB_PASSWORD}
+    password: REDACTED
 app:
   jwt:
-    secret: ${JWT_SIGNING_KEY}",Configuration,safe,798,,,synthetic-controlled,controlled:config:798:6,controlled:config:6,True
+    secret: REDACTED",Configuration,safe,798,,,synthetic-controlled,controlled:config:798:6,controlled:config:6,True
 a81d9ea2875c1eef,"services:
   api:
     image: node:20-alpine

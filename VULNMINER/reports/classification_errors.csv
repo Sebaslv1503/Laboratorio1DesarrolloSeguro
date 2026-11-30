@@ -1313,7 +1313,7 @@ RUN useradd -ms /bin/bash newuser
 RUN echo ""newuser ALL=(ALL:ALL) NOPASSWD:ALL"" >> /etc/sudoers
 
 USER newuser",safe,250,vulnerable,0.9039932979855466,false_positive
-semgrep:java/java-jwt/security/audit/jwt-decode-without-verify.java:L53,Semgrep Community Rules,Java,"String token = JWT.create()
+semgrep:java/java-jwt/security/audit/jwt-decode-without-verify.java:L53,Semgrep Community Rules,Java,"String token = REDACTED
                 .withIssuer(""auth0"")
                 .sign(algorithm);
             DecodedJWT jwt = JWT.decode(token);
@@ -1518,17 +1518,17 @@ semgrep:javascript/aws-lambda/security/tainted-sql-string.js:L26,Semgrep Communi
 semgrep:javascript/express/security/audit/express-jwt-not-revoked.js:L4,Semgrep Community Rules,JavaScript,"var jwt = require('express-jwt');
 var blacklist = require('express-jwt-blacklist');
 
-app.get('/ok-protected', jwt({ secret: process.env.SECRET }), function(req, res) {
+app.get('/ok-protected', jwt({ secret: REDACTED }), function(req, res) {
     if (!req.user.admin) return res.sendStatus(401);
     res.sendStatus(200);
 });
 
-let configSecret = config.get('secret')
-const opts = Object.assign({issuer: 'http://issuer'}, {secret: configSecret})",vulnerable,522,safe,0.2637375419245805,false_negative
+let configSecret = REDACTED'secret')
+const opts = Object.assign({issuer: 'http://issuer'}, {secret: REDACTED",vulnerable,522,safe,0.2637375419245805,false_negative
 semgrep:javascript/express/security/audit/express-jwt-not-revoked.js:L12,Semgrep Community Rules,JavaScript,"});
 
-let configSecret = config.get('secret')
-const opts = Object.assign({issuer: 'http://issuer'}, {secret: configSecret})
+let configSecret = REDACTED'secret')
+const opts = Object.assign({issuer: 'http://issuer'}, {secret: REDACTED
 app.get('/ok-protected', jwt(opts), function(req, res) {
     if (!req.user.admin) return res.sendStatus(401);
     res.sendStatus(200);
@@ -1599,7 +1599,7 @@ semgrep:javascript/jsonwebtoken/security/audit/jwt-exposed-data.js:L14,Semgrep C
 
 User.findOne({name: req.body.name}, function(err, user){
     const {name, email} = user
-    var token = jwt.sign({name, email}, key, {expiresIn: 60*60*10});
+    var token = REDACTED, email}, key, {expiresIn: 60*60*10});
     return token;
 });
 
@@ -1609,7 +1609,7 @@ semgrep:javascript/jsonwebtoken/security/audit/jwt-exposed-data.js:L21,Semgrep C
 
 User.findOne({name: req.body.name}, function(err, user){
     const {name, email} = user
-    var token = jwt.sign({name, email}, key, {expiresIn: 60*60*10});
+    var token = REDACTED, email}, key, {expiresIn: 60*60*10});
     return token;
 });",safe,522,vulnerable,0.5784633851787641,false_positive
 semgrep:javascript/jsonwebtoken/security/jwt-none-alg.js:L10,Semgrep Community Rules,JavaScript,"console.log(payload);
@@ -1617,7 +1617,7 @@ semgrep:javascript/jsonwebtoken/security/jwt-none-alg.js:L10,Semgrep Community R
 }
 
 const jwt = require(""jsonwebtoken"");
-const secret = 'some-secret';
+const secret = 'REDACTED';
 const payload = jwt.verify('token-here', secret, { algorithms: ['RS256', 'HS256'] });",safe,327,vulnerable,0.9124848218809208,false_positive
 semgrep:javascript/lang/security/audit/detect-non-literal-fs-filename.js:L20,Semgrep Community Rules,JavaScript,"}
 
@@ -1767,7 +1767,7 @@ semgrep:python/django/security/audit/unvalidated-password.fixed.py:L27,Semgrep C
     user_profile.set_password(password)
     user_profile.save()
 
-    user_profile.assertIsNotNone(EmailAuthBackend().authenticate(username=user_profile.example_email('hamlet'), password=password))
+    user_profile.assertIsNotNone(EmailAuthBackend().authenticate(username=user_profile.example_email('hamlet'), password=REDACTED
 
 def other(user_profile: UserProfile) -> None:",safe,521,vulnerable,0.6303233777598005,false_positive
 semgrep:python/django/security/audit/unvalidated-password.fixed.py:L61,Semgrep Community Rules,Python,"user = UserModel._default_manager.get_by_natural_key(username)
@@ -2006,15 +2006,15 @@ semgrep:yaml/docker-compose/security/no-new-privileges.test.yaml:L6,Semgrep Comm
 semgrep:yaml/github-actions/security/secrets-inherit.test.yaml:L10,Semgrep Community Rules,Configuration,"jobs:
   call-reusable-inherit:
     uses: octo-org/example-repo/.github/workflows/reusable.yml@main
-    secrets: inherit
+    secrets: REDACTED
 
   call-reusable-inherit-no-with:
     uses: ./.github/workflows/local-reusable.yml",vulnerable,250,safe,0.16938024330729368,false_negative
-semgrep:yaml/github-actions/security/secrets-inherit.test.yaml:L15,Semgrep Community Rules,Configuration,"secrets: inherit
+semgrep:yaml/github-actions/security/secrets-inherit.test.yaml:L15,Semgrep Community Rules,Configuration,"secrets: REDACTED
 
   call-reusable-inherit-no-with:
     uses: ./.github/workflows/local-reusable.yml
-    secrets: inherit
+    secrets: REDACTED
 
   call-reusable-inherit-with-inputs:
     uses: octo-org/example-repo/.github/workflows/reusable.yml@v1
@@ -2024,7 +2024,7 @@ semgrep:yaml/github-actions/security/secrets-inherit.test.yaml:L22,Semgrep Commu
     uses: octo-org/example-repo/.github/workflows/reusable.yml@v1
     with:
       config-path: .github/labeler.yml
-    secrets: inherit
+    secrets: REDACTED
 
   call-reusable-explicit-secrets:
     uses: octo-org/example-repo/.github/workflows/reusable.yml@main",vulnerable,250,safe,0.23832652939396642,false_negative
