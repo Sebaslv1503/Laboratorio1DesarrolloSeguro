@@ -244,6 +244,35 @@ Categorías declaradas `no evaluada`: API1:2023, API3:2023, API4:2023, API5:2023
 
 *Errores por lenguaje.*
 
+### 6.7 Demostración funcional
+
+El fixture de `examples/demo-microservices` se escaneó desde su raíz con la CLI. Es una demostración controlada, no un proyecto desconocido.
+
+| Servicio | Archivos | Tecnologías |
+|---|---|---|
+| api-gateway | 2 | Node.js |
+| auth-service | 2 | Express, Node.js |
+| order-service | 2 | FastAPI, Python |
+| product-service | 5 | Java, Spring Boot |
+| user-service | 2 | FastAPI, Python |
+
+Microservicios: **5** · Archivos: **14** · Hallazgos candidatos: **9**.
+
+| Estándar | Categoría demostrada | Hallazgos |
+|---|---|---|
+| OWASP 2025 | A01:2025 | 1 |
+| OWASP 2025 | A02:2025 | 2 |
+| OWASP 2025 | A04:2025 | 2 |
+| OWASP 2025 | A05:2025 | 1 |
+| OWASP 2025 | A07:2025 | 1 |
+| OWASP 2025 | A08:2025 | 1 |
+| API 2023 | API10:2023 | 1 |
+| API 2023 | API2:2023 | 1 |
+| API 2023 | API7:2023 | 1 |
+| API 2023 | API8:2023 | 2 |
+
+El guion de la demostración, los comandos y la cobertura esperada están en `docs/DEMO.md`. La ejecución satisface el mínimo de 5 categorías OWASP 2025 y 4 API 2023 exigido por el PDF.
+
 ## 7. Análisis de errores
 
 | Métrica | Valor |

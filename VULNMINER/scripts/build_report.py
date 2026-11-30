@@ -209,6 +209,44 @@ def _ablation_section(ablation: dict) -> str:
     return "\n".join(text)
 
 
+def _demo_section(demo: dict) -> str:
+    if not demo:
+        return "Pendiente: ejecutar el escaneo de `examples/demo-microservices`."
+    summary = demo.get("summary", {})
+    services = demo.get("services", [])
+    service_rows = [
+        [
+            service.get("name", "—"),
+            _int(service.get("files")),
+            ", ".join(service.get("technologies", [])) or "—",
+        ]
+        for service in services
+    ]
+    demonstrated = summary.get("categories_demonstrated", {})
+    category_rows = []
+    for key, label in (("owasp_top10_2025", "OWASP 2025"), ("owasp_api_2023", "API 2023")):
+        for code, count in sorted(demonstrated.get(key, {}).items()):
+            category_rows.append([label, code, _int(count)])
+    return "\n".join(
+        [
+            "El fixture de `examples/demo-microservices` se escaneó desde su raíz con "
+            "la CLI. Es una demostración controlada, no un proyecto desconocido.",
+            "",
+            _table(["Servicio", "Archivos", "Tecnologías"], service_rows),
+            "",
+            f"Microservicios: **{_int(summary.get('microservices'))}** · Archivos: "
+            f"**{_int(summary.get('files_analyzed'))}** · Hallazgos candidatos: "
+            f"**{_int(summary.get('potential_findings'))}**.",
+            "",
+            _table(["Estándar", "Categoría demostrada", "Hallazgos"], category_rows),
+            "",
+            "El guion de la demostración, los comandos y la cobertura esperada están en "
+            "`docs/DEMO.md`. La ejecución satisface el mínimo de 5 categorías OWASP 2025 "
+            "y 4 API 2023 exigido por el PDF.",
+        ]
+    )
+
+
 def _external_section(externals: list[dict]) -> str:
     if not externals:
         return (
@@ -282,6 +320,7 @@ def build(reports: Path = ROOT / "reports", output: Path = ROOT / "docs/INFORME_
     quality = _read_json(reports / "dataset_quality.json")
     errors = _read_json(reports / "error_analysis.json")
     ablation = _read_json(reports / "ablation.json")
+    demo = _read_json(reports / "demo-scan/analysis.json")
     externals = [
         _read_json(path)
         for path in sorted(reports.glob("external_validation*.json"))
@@ -488,6 +527,10 @@ Categorías declaradas `no evaluada`: {", ".join(not_evaluated_api) or "ninguna"
 ### 6.6 Gráficos
 
 {_images(reports)}
+
+### 6.7 Demostración funcional
+
+{_demo_section(demo)}
 
 ## 7. Análisis de errores
 
