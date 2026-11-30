@@ -1,0 +1,2 @@
+finding_id,verdict,notes
+2115EC36C516,fp,fetch a una URL construida por el cliente; no hay destino controlado por el atacante

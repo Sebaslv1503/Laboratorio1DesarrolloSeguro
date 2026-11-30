@@ -1,0 +1,42 @@
+{
+  "project": "spring-petclinic",
+  "path": "/home/eluce/Projects/uni/SoftwareSeguro/Proyecto1/Laboratorio1DesarrolloSeguro/VULNMINER/.scratch-ext/repo",
+  "commit": "e20f0ec1d4d9073ce08001c2abb98b6c53fcfda0",
+  "command": "vulnminer scan repo --standards owasp2025,api2023 --format json,html --output ./reportes",
+  "files_analyzed": 137,
+  "findings": 1,
+  "microservices": 10,
+  "categories_demonstrated": {
+    "owasp_top10_2025": {
+      "A01:2025": 1
+    },
+    "owasp_api_2023": {
+      "API7:2023": 1
+    }
+  },
+  "true_positives": 0,
+  "false_positives": 1,
+  "uncertain": 0,
+  "notes": "Revisión manual registrada en el CSV de revisión.",
+  "details": [
+    {
+      "id": "2115EC36C516",
+      "microservice": "spring-petclinic-api-gateway",
+      "file": "spring-petclinic-api-gateway/src/main/resources/static/scripts/api/client.js",
+      "line": 69,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "owasp": [
+        "A01:2025"
+      ],
+      "api": [
+        "API7:2023"
+      ],
+      "confidence": 0.6398,
+      "severity": "high",
+      "status": "requires_manual_review",
+      "verdict": "fp",
+      "review_notes": "fetch a una URL construida por el cliente; no hay destino controlado por el atacante"
+    }
+  ]
+}

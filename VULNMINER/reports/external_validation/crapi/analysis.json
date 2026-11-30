@@ -1,0 +1,2978 @@
+{
+  "tool": "VULNMINER",
+  "version": "0.2.0",
+  "generated_at": "2026-11-30T19:56:34.503775+00:00",
+  "project_root": "/home/eluce/Projects/uni/SoftwareSeguro/Proyecto1/Laboratorio1DesarrolloSeguro/VULNMINER/.scratch-ext/crapi",
+  "project_name": "crapi",
+  "standards": [
+    "api2023",
+    "owasp2025"
+  ],
+  "summary": {
+    "microservices": 6,
+    "files_analyzed": 376,
+    "potential_findings": 80,
+    "categories_demonstrated": {
+      "owasp_top10_2025": {
+        "A07:2025": 11,
+        "A04:2025": 9,
+        "A01:2025": 30,
+        "A05:2025": 5,
+        "A02:2025": 1
+      },
+      "owasp_api_2023": {
+        "API2:2023": 11,
+        "API10:2023": 10,
+        "API7:2023": 50,
+        "API8:2023": 1
+      }
+    }
+  },
+  "services": [
+    {
+      "name": "services/chatbot",
+      "path": "services/chatbot",
+      "files": 24,
+      "technologies": [
+        "Python"
+      ]
+    },
+    {
+      "name": "services/community",
+      "path": "services/community",
+      "files": 1,
+      "technologies": [
+        "Go"
+      ]
+    },
+    {
+      "name": "services/gateway-service",
+      "path": "services/gateway-service",
+      "files": 1,
+      "technologies": [
+        "Go"
+      ]
+    },
+    {
+      "name": "services/identity",
+      "path": "services/identity",
+      "files": 104,
+      "technologies": [
+        "Java",
+        "Spring Boot"
+      ]
+    },
+    {
+      "name": "services/web",
+      "path": "services/web",
+      "files": 93,
+      "technologies": [
+        "Node.js",
+        "React",
+        "TypeScript"
+      ]
+    },
+    {
+      "name": "services/workshop",
+      "path": "services/workshop",
+      "files": 53,
+      "technologies": [
+        "Django",
+        "Python"
+      ]
+    }
+  ],
+  "category_coverage": {
+    "owasp_top10_2025": {
+      "evaluated": [
+        "A01:2025",
+        "A02:2025",
+        "A04:2025",
+        "A05:2025",
+        "A07:2025",
+        "A08:2025"
+      ],
+      "not_evaluated": [
+        "A03:2025",
+        "A06:2025",
+        "A09:2025",
+        "A10:2025"
+      ],
+      "demonstrated": {
+        "A07:2025": 11,
+        "A04:2025": 9,
+        "A01:2025": 30,
+        "A05:2025": 5,
+        "A02:2025": 1
+      }
+    },
+    "owasp_api_2023": {
+      "evaluated": [
+        "API10:2023",
+        "API2:2023",
+        "API7:2023",
+        "API8:2023"
+      ],
+      "not_evaluated": [
+        "API1:2023",
+        "API3:2023",
+        "API4:2023",
+        "API5:2023",
+        "API6:2023",
+        "API9:2023"
+      ],
+      "demonstrated": {
+        "API2:2023": 11,
+        "API10:2023": 10,
+        "API7:2023": 50,
+        "API8:2023": 1
+      }
+    }
+  },
+  "support_notice": "OWASP Top 10:2025 evaluadas (6/10): A01:2025, A02:2025, A04:2025, A05:2025, A07:2025, A08:2025 | No evaluadas: A03:2025, A06:2025, A09:2025, A10:2025. OWASP API Security 2023 evaluadas (4/10): API10:2023, API2:2023, API7:2023, API8:2023 | No evaluadas: API1:2023, API3:2023, API4:2023, API5:2023, API6:2023, API9:2023.",
+  "model_metadata": {
+    "selected_binary_model": "logistic_regression",
+    "selected_binary_hyperparameters": {
+      "C": 4.0
+    },
+    "selected_owasp_model": "ovr_linear_svm",
+    "selected_owasp_hyperparameters": {
+      "C": 2.0
+    },
+    "selected_api_model": "ovr_logistic_regression",
+    "selected_api_hyperparameters": {
+      "C": 1.0
+    },
+    "owasp_threshold": 0.45,
+    "api_threshold": 0.4,
+    "sklearn_version": "1.9.1",
+    "dataset_sha256": "efd50bdeed8ec06d90dfcf1b7274507bdcd57ede93531cb401d651460d7228e6",
+    "splits_sha256": "d7b161eee19bf1e596c094e36b37effc8574368fa85dbab984b3cfac3262e805",
+    "generated_at": "2026-11-30T19:52:36.488187+00:00",
+    "seed": 42,
+    "excluded_categories": {
+      "API3:2023": "Soporte público suficiente, pero F1 de validación 0.13 y de prueba 0.12: el clasificador no distingue esta categoría con evidencia suficiente. Se excluye del modelo final y se declara no evaluada; requiere datos adicionales o validación contextual."
+    }
+  },
+  "findings": [
+    {
+      "id": "692ABBB0D451",
+      "microservice": "(raíz)",
+      "file": "deploy/docker/docker-compose.yml",
+      "language": "Configuration",
+      "line": 305,
+      "problem": "Referencia de dependencia o artefacto observada",
+      "cwe": "CWE-829",
+      "evidence": {
+        "description": "Referencia de dependencia o artefacto observada",
+        "line_excerpt": "image: 'chromadb/chroma:latest'",
+        "cwe": "CWE-829"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "confidence": 0.5754,
+      "category_confidence": 0.0,
+      "severity_estimate": "low",
+      "severity_basis": "Sin categoría OWASP asignada; severidad baja usada solo como marcador de revisión manual, no como estimación de impacto.",
+      "recommendations": [
+        "Revisar manualmente el contexto del código y validar la ruta de datos."
+      ],
+      "status": "unclassified_review_required",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "F8CD23287F66",
+      "microservice": "(raíz)",
+      "file": "deploy/k8s/base/chatbot/config.yaml",
+      "language": "Configuration",
+      "line": 14,
+      "problem": "Posible fallo de autenticación o de verificación de identidad. Posible autenticación incorrecta o verificación débil de tokens.",
+      "cwe": "CWE-798",
+      "evidence": {
+        "description": "Credencial, secreto o clave potencialmente embebida en el código",
+        "line_excerpt": "DB_PASSWORD: \"crapisecretpassword\"",
+        "cwe": "CWE-798"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A07:2025",
+          "name": "Authentication Failures",
+          "confidence": 0.8734424979103994
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API2:2023",
+          "name": "Broken Authentication",
+          "confidence": 0.8544340768109419
+        }
+      ],
+      "confidence": 0.6773,
+      "category_confidence": 0.8734,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías A07:2025, API2:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Usar autenticación estándar, verificación robusta de identidad y gestión segura de sesión.",
+        "Aplicar controles de autenticación robustos y verificar tokens y credenciales."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "34335236EA7C",
+      "microservice": "(raíz)",
+      "file": "deploy/k8s/base/chatbot/config.yaml",
+      "language": "Configuration",
+      "line": 54,
+      "problem": "Posible fallo de autenticación o de verificación de identidad. Posible autenticación incorrecta o verificación débil de tokens.",
+      "cwe": "CWE-798",
+      "evidence": {
+        "description": "Credencial, secreto o clave potencialmente embebida en el código",
+        "line_excerpt": "API_PASSWORD: \"Admin!123\"",
+        "cwe": "CWE-798"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A07:2025",
+          "name": "Authentication Failures",
+          "confidence": 0.8763434383212036
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API2:2023",
+          "name": "Broken Authentication",
+          "confidence": 0.8089499892176872
+        }
+      ],
+      "confidence": 0.736,
+      "category_confidence": 0.8763,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías A07:2025, API2:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Usar autenticación estándar, verificación robusta de identidad y gestión segura de sesión.",
+        "Aplicar controles de autenticación robustos y verificar tokens y credenciales."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "F90705179BB3",
+      "microservice": "services/chatbot",
+      "file": "services/chatbot/src/chatbot/langgraph_agent.py",
+      "language": "Python",
+      "line": 30,
+      "problem": "Referencia de dependencia o artefacto observada",
+      "cwe": "CWE-829",
+      "evidence": {
+        "description": "Referencia de dependencia o artefacto observada",
+        "line_excerpt": "\"mistral\": \"mistral-large-latest\",",
+        "cwe": "CWE-829"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "confidence": 0.8072,
+      "category_confidence": 0.0,
+      "severity_estimate": "low",
+      "severity_basis": "Sin categoría OWASP asignada; severidad baja usada solo como marcador de revisión manual, no como estimación de impacto.",
+      "recommendations": [
+        "Revisar manualmente el contexto del código y validar la ruta de datos."
+      ],
+      "status": "unclassified_review_required",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "58AFAEA5957E",
+      "microservice": "services/chatbot",
+      "file": "services/chatbot/src/mcpserver/server.py",
+      "language": "Python",
+      "line": 48,
+      "problem": "Posible consumo inseguro de APIs o servicios de terceros. Posible criptografía débil o gestión insegura de secretos.",
+      "cwe": "CWE-295",
+      "evidence": {
+        "description": "Validación de certificados TLS deshabilitada",
+        "line_excerpt": "verify=False,",
+        "cwe": "CWE-295"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A04:2025",
+          "name": "Cryptographic Failures",
+          "confidence": 0.6909651465790105
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API10:2023",
+          "name": "Unsafe Consumption of APIs",
+          "confidence": 0.9072086761244013
+        }
+      ],
+      "confidence": 0.9427,
+      "category_confidence": 0.9072,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API10:2023, A04:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Validar respuestas de terceros y proteger la comunicación, formatos y límites.",
+        "Usar primitivas criptográficas modernas y gestionar secretos fuera del código."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "4111BEB3C54C",
+      "microservice": "services/chatbot",
+      "file": "services/chatbot/src/mcpserver/server.py",
+      "language": "Python",
+      "line": 91,
+      "problem": "Posible consumo inseguro de APIs o servicios de terceros. Posible criptografía débil o gestión insegura de secretos.",
+      "cwe": "CWE-295",
+      "evidence": {
+        "description": "Validación de certificados TLS deshabilitada",
+        "line_excerpt": "verify=False,",
+        "cwe": "CWE-295"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A04:2025",
+          "name": "Cryptographic Failures",
+          "confidence": 0.7170319398052046
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API10:2023",
+          "name": "Unsafe Consumption of APIs",
+          "confidence": 0.8493136632706193
+        }
+      ],
+      "confidence": 0.9826,
+      "category_confidence": 0.8493,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API10:2023, A04:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Validar respuestas de terceros y proteger la comunicación, formatos y límites.",
+        "Usar primitivas criptográficas modernas y gestionar secretos fuera del código."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "36B98939DD9E",
+      "microservice": "services/chatbot",
+      "file": "services/chatbot/src/mcpserver/server.py",
+      "language": "Python",
+      "line": 113,
+      "problem": "Posible consumo inseguro de APIs o servicios de terceros. Posible criptografía débil o gestión insegura de secretos.",
+      "cwe": "CWE-295",
+      "evidence": {
+        "description": "Validación de certificados TLS deshabilitada",
+        "line_excerpt": "async with httpx.AsyncClient(base_url=BASE_URL, verify=False) as client:",
+        "cwe": "CWE-295"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A04:2025",
+          "name": "Cryptographic Failures",
+          "confidence": 0.5922589416305987
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API10:2023",
+          "name": "Unsafe Consumption of APIs",
+          "confidence": 0.6716298008999418
+        }
+      ],
+      "confidence": 0.9589,
+      "category_confidence": 0.6716,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API10:2023, A04:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Validar respuestas de terceros y proteger la comunicación, formatos y límites.",
+        "Usar primitivas criptográficas modernas y gestionar secretos fuera del código."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "62D01226E221",
+      "microservice": "services/chatbot",
+      "file": "services/chatbot/src/mcpserver/server.py",
+      "language": "Python",
+      "line": 153,
+      "problem": "Posible consumo inseguro de APIs o servicios de terceros.",
+      "cwe": "CWE-295",
+      "evidence": {
+        "description": "Validación de certificados TLS deshabilitada",
+        "line_excerpt": "async with httpx.AsyncClient(base_url=BASE_URL, verify=False) as client:",
+        "cwe": "CWE-295"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        {
+          "code": "API10:2023",
+          "name": "Unsafe Consumption of APIs",
+          "confidence": 0.5881818256393055
+        }
+      ],
+      "confidence": 0.932,
+      "category_confidence": 0.5882,
+      "severity_estimate": "medium",
+      "severity_basis": "Estimación didáctica por categorías API10:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Validar respuestas de terceros y proteger la comunicación, formatos y límites."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "4B0742102EB3",
+      "microservice": "services/chatbot",
+      "file": "services/chatbot/src/mcpserver/auth/middleware.py",
+      "language": "Python",
+      "line": 74,
+      "problem": "Posible consumo inseguro de APIs o servicios de terceros. Posible criptografía débil o gestión insegura de secretos.",
+      "cwe": "CWE-295",
+      "evidence": {
+        "description": "Validación de certificados TLS deshabilitada",
+        "line_excerpt": "async with httpx.AsyncClient(verify=False) as client:",
+        "cwe": "CWE-295"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A04:2025",
+          "name": "Cryptographic Failures",
+          "confidence": 0.6319635906101077
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API10:2023",
+          "name": "Unsafe Consumption of APIs",
+          "confidence": 0.7886055734504187
+        }
+      ],
+      "confidence": 0.9549,
+      "category_confidence": 0.7886,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API10:2023, A04:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Validar respuestas de terceros y proteger la comunicación, formatos y límites.",
+        "Usar primitivas criptográficas modernas y gestionar secretos fuera del código."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "269D1EACB96D",
+      "microservice": "services/chatbot",
+      "file": "services/chatbot/src/mcpserver/auth/middleware.py",
+      "language": "Python",
+      "line": 107,
+      "problem": "Posible consumo inseguro de APIs o servicios de terceros. Posible criptografía débil o gestión insegura de secretos.",
+      "cwe": "CWE-295",
+      "evidence": {
+        "description": "Validación de certificados TLS deshabilitada",
+        "line_excerpt": "async with httpx.AsyncClient(verify=False) as client:",
+        "cwe": "CWE-295"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A04:2025",
+          "name": "Cryptographic Failures",
+          "confidence": 0.6471156253688574
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API10:2023",
+          "name": "Unsafe Consumption of APIs",
+          "confidence": 0.7225512644042118
+        }
+      ],
+      "confidence": 0.9439,
+      "category_confidence": 0.7226,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API10:2023, A04:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Validar respuestas de terceros y proteger la comunicación, formatos y límites.",
+        "Usar primitivas criptográficas modernas y gestionar secretos fuera del código."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "71531DA0DB9B",
+      "microservice": "services/identity",
+      "file": "services/identity/src/main/java/com/crapi/config/JwtProvider.java",
+      "language": "Java",
+      "line": 134,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "URLConnection connection = jku.toURL().openConnection();",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.6369304801787741
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8124151409515066
+        }
+      ],
+      "confidence": 0.9896,
+      "category_confidence": 0.8124,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "BF4929185E87",
+      "microservice": "services/identity",
+      "file": "services/identity/src/main/java/com/crapi/constant/UserMessage.java",
+      "language": "Java",
+      "line": 66,
+      "problem": "Posible autenticación incorrecta o verificación débil de tokens. Posible fallo de autenticación o de verificación de identidad.",
+      "cwe": "CWE-798",
+      "evidence": {
+        "description": "Credencial, secreto o clave potencialmente embebida en el código",
+        "line_excerpt": "public static final String INVALID_EMAIL_TOKEN = \"Sorry, Token did't match\";",
+        "cwe": "CWE-798"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A07:2025",
+          "name": "Authentication Failures",
+          "confidence": 0.8842456563409128
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API2:2023",
+          "name": "Broken Authentication",
+          "confidence": 0.8981808139837011
+        }
+      ],
+      "confidence": 0.7242,
+      "category_confidence": 0.8982,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API2:2023, A07:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Aplicar controles de autenticación robustos y verificar tokens y credenciales.",
+        "Usar autenticación estándar, verificación robusta de identidad y gestión segura de sesión."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "8FC55DD5365D",
+      "microservice": "services/identity",
+      "file": "services/identity/src/test/java/com/crapi/service/Impl/UserServiceImplTest.java",
+      "language": "Java",
+      "line": 138,
+      "problem": "Posible autenticación incorrecta o verificación débil de tokens. Posible fallo de autenticación o de verificación de identidad.",
+      "cwe": "CWE-798",
+      "evidence": {
+        "description": "Credencial, secreto o clave potencialmente embebida en el código",
+        "line_excerpt": "String sampleJwtToken = \"sampleToken\";",
+        "cwe": "CWE-798"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A07:2025",
+          "name": "Authentication Failures",
+          "confidence": 0.9571557603019824
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API2:2023",
+          "name": "Broken Authentication",
+          "confidence": 0.9617553442645354
+        }
+      ],
+      "confidence": 0.9191,
+      "category_confidence": 0.9618,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API2:2023, A07:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Aplicar controles de autenticación robustos y verificar tokens y credenciales.",
+        "Usar autenticación estándar, verificación robusta de identidad y gestión segura de sesión."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "92FB76967596",
+      "microservice": "services/identity",
+      "file": "services/identity/src/test/java/com/crapi/service/Impl/UserServiceImplTest.java",
+      "language": "Java",
+      "line": 167,
+      "problem": "Posible autenticación incorrecta o verificación débil de tokens. Posible fallo de autenticación o de verificación de identidad.",
+      "cwe": "CWE-798",
+      "evidence": {
+        "description": "Credencial, secreto o clave potencialmente embebida en el código",
+        "line_excerpt": "String sampleJwtToken = \"sampleToken\";",
+        "cwe": "CWE-798"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A07:2025",
+          "name": "Authentication Failures",
+          "confidence": 0.9355402582705992
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API2:2023",
+          "name": "Broken Authentication",
+          "confidence": 0.9383550355144635
+        }
+      ],
+      "confidence": 0.862,
+      "category_confidence": 0.9384,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API2:2023, A07:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Aplicar controles de autenticación robustos y verificar tokens y credenciales.",
+        "Usar autenticación estándar, verificación robusta de identidad y gestión segura de sesión."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "AD6A4149798F",
+      "microservice": "services/web",
+      "file": "services/web/src/serviceWorker.js",
+      "language": "JavaScript",
+      "line": 118,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "fetch(swUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.6018723413821085
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8448100418879054
+        }
+      ],
+      "confidence": 0.879,
+      "category_confidence": 0.8448,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "B476EBC6F157",
+      "microservice": "services/web",
+      "file": "services/web/src/constants/APIConstant.ts",
+      "language": "TypeScript",
+      "line": 41,
+      "problem": "Posible autenticación incorrecta o verificación débil de tokens. Posible fallo de autenticación o de verificación de identidad.",
+      "cwe": "CWE-798",
+      "evidence": {
+        "description": "Credencial, secreto o clave potencialmente embebida en el código",
+        "line_excerpt": "RESET_PASSWORD: \"api/v2/user/reset-password\",",
+        "cwe": "CWE-798"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A07:2025",
+          "name": "Authentication Failures",
+          "confidence": 0.9301835244654768
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API2:2023",
+          "name": "Broken Authentication",
+          "confidence": 0.9343685952706822
+        }
+      ],
+      "confidence": 0.6636,
+      "category_confidence": 0.9344,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API2:2023, A07:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Aplicar controles de autenticación robustos y verificar tokens y credenciales.",
+        "Usar autenticación estándar, verificación robusta de identidad y gestión segura de sesión."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "1D6EFDB15C6D",
+      "microservice": "services/web",
+      "file": "services/web/src/constants/APIConstant.ts",
+      "language": "TypeScript",
+      "line": 42,
+      "problem": "Posible autenticación incorrecta o verificación débil de tokens. Posible fallo de autenticación o de verificación de identidad.",
+      "cwe": "CWE-798",
+      "evidence": {
+        "description": "Credencial, secreto o clave potencialmente embebida en el código",
+        "line_excerpt": "FORGOT_PASSWORD: \"api/auth/forget-password\",",
+        "cwe": "CWE-798"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A07:2025",
+          "name": "Authentication Failures",
+          "confidence": 0.9235994146308285
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API2:2023",
+          "name": "Broken Authentication",
+          "confidence": 0.9237655687181798
+        }
+      ],
+      "confidence": 0.701,
+      "category_confidence": 0.9238,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API2:2023, A07:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Aplicar controles de autenticación robustos y verificar tokens y credenciales.",
+        "Usar autenticación estándar, verificación robusta de identidad y gestión segura de sesión."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "761936B94CF2",
+      "microservice": "services/web",
+      "file": "services/web/src/constants/APIConstant.ts",
+      "language": "TypeScript",
+      "line": 44,
+      "problem": "Posible fallo de autenticación o de verificación de identidad. Posible autenticación incorrecta o verificación débil de tokens.",
+      "cwe": "CWE-798",
+      "evidence": {
+        "description": "Credencial, secreto o clave potencialmente embebida en el código",
+        "line_excerpt": "LOGIN_TOKEN: \"api/auth/v4.0/user/login-with-token\",",
+        "cwe": "CWE-798"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A07:2025",
+          "name": "Authentication Failures",
+          "confidence": 0.9160244075572127
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API2:2023",
+          "name": "Broken Authentication",
+          "confidence": 0.9127168744221221
+        }
+      ],
+      "confidence": 0.7394,
+      "category_confidence": 0.916,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías A07:2025, API2:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Usar autenticación estándar, verificación robusta de identidad y gestión segura de sesión.",
+        "Aplicar controles de autenticación robustos y verificar tokens y credenciales."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "D01A243B3363",
+      "microservice": "services/web",
+      "file": "services/web/src/constants/APIConstant.ts",
+      "language": "TypeScript",
+      "line": 81,
+      "problem": "Posible fallo de autenticación o de verificación de identidad. Posible autenticación incorrecta o verificación débil de tokens.",
+      "cwe": "CWE-798",
+      "evidence": {
+        "description": "Credencial, secreto o clave potencialmente embebida en el código",
+        "line_excerpt": "VALIDATE_TOKEN: \"api/auth/verify\",",
+        "cwe": "CWE-798"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A07:2025",
+          "name": "Authentication Failures",
+          "confidence": 0.8829966503724531
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API2:2023",
+          "name": "Broken Authentication",
+          "confidence": 0.8312688474414821
+        }
+      ],
+      "confidence": 0.7319,
+      "category_confidence": 0.883,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías A07:2025, API2:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Usar autenticación estándar, verificación robusta de identidad y gestión segura de sesión.",
+        "Aplicar controles de autenticación robustos y verificar tokens y credenciales."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "6263ED3B742C",
+      "microservice": "services/web",
+      "file": "services/web/src/constants/actionTypes.ts",
+      "language": "TypeScript",
+      "line": 21,
+      "problem": "Posible autenticación incorrecta o verificación débil de tokens. Posible fallo de autenticación o de verificación de identidad.",
+      "cwe": "CWE-798",
+      "evidence": {
+        "description": "Credencial, secreto o clave potencialmente embebida en el código",
+        "line_excerpt": "FORGOT_PASSWORD: \"FORGOT_PASSWORD\",",
+        "cwe": "CWE-798"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A07:2025",
+          "name": "Authentication Failures",
+          "confidence": 0.7913344713526076
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API2:2023",
+          "name": "Broken Authentication",
+          "confidence": 0.819144862593953
+        }
+      ],
+      "confidence": 0.6482,
+      "category_confidence": 0.8191,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API2:2023, A07:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Aplicar controles de autenticación robustos y verificar tokens y credenciales.",
+        "Usar autenticación estándar, verificación robusta de identidad y gestión segura de sesión."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "D0EECDDDC154",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/communitySaga.ts",
+      "language": "TypeScript",
+      "line": 55,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJson = yield fetch(getUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.4734158740323397
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.833761315683322
+        }
+      ],
+      "confidence": 0.7803,
+      "category_confidence": 0.8338,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "F13BA1EC5C17",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/communitySaga.ts",
+      "language": "TypeScript",
+      "line": 96,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF).",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJson = yield fetch(getUrl.replace(\"<postId>\", postId), {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8365207872399626
+        }
+      ],
+      "confidence": 0.8058,
+      "category_confidence": 0.8365,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "BD09E5F29891",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/communitySaga.ts",
+      "language": "TypeScript",
+      "line": 138,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF).",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.6293233333338727
+        }
+      ],
+      "confidence": 0.8407,
+      "category_confidence": 0.6293,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "0F4EB67DE74D",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/communitySaga.ts",
+      "language": "TypeScript",
+      "line": 177,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF).",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const JsonResponse = yield fetch(postUrl.replace(\"<postId>\", postId), {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.812003798805686
+        }
+      ],
+      "confidence": 0.8294,
+      "category_confidence": 0.812,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "C851BEB413D7",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/mechanicSaga.ts",
+      "language": "TypeScript",
+      "line": 48,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJSON: GetServicesResponse = yield fetch(getUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.470560491589862
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8538981444094096
+        }
+      ],
+      "confidence": 0.7699,
+      "category_confidence": 0.8539,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "024F6510F13E",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/mechanicSaga.ts",
+      "language": "TypeScript",
+      "line": 94,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJSON: GetServicesResponse = yield fetch(getUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.470560491589862
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8538981444094096
+        }
+      ],
+      "confidence": 0.7699,
+      "category_confidence": 0.8539,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "AB5D24F041E4",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/mechanicSaga.ts",
+      "language": "TypeScript",
+      "line": 127,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF).",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJSON = yield fetch(getUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.7986685317703623
+        }
+      ],
+      "confidence": 0.8452,
+      "category_confidence": 0.7987,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "A593AADF1014",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/mechanicSaga.ts",
+      "language": "TypeScript",
+      "line": 165,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF).",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJSON = yield fetch(getUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.83570979314309
+        }
+      ],
+      "confidence": 0.7981,
+      "category_confidence": 0.8357,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "45A97A425CA8",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/profileSaga.ts",
+      "language": "TypeScript",
+      "line": 53,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJson = yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.710869960199401
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8317415025029873
+        }
+      ],
+      "confidence": 0.9425,
+      "category_confidence": 0.8317,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "653F454A858C",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/profileSaga.ts",
+      "language": "TypeScript",
+      "line": 96,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJson = yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.710869960199401
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8317415025029873
+        }
+      ],
+      "confidence": 0.9425,
+      "category_confidence": 0.8317,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "3C46F6F49248",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/profileSaga.ts",
+      "language": "TypeScript",
+      "line": 140,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF).",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJson = yield fetch(putUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.7901505957786398
+        }
+      ],
+      "confidence": 0.8125,
+      "category_confidence": 0.7902,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "76DF120E26C0",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/profileSaga.ts",
+      "language": "TypeScript",
+      "line": 181,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "yield fetch(`${getUrl}?video_id=${videoId}`, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.48797688969309894
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.7964126425139008
+        }
+      ],
+      "confidence": 0.8038,
+      "category_confidence": 0.7964,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "EAA72416D4DC",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/profileSaga.ts",
+      "language": "TypeScript",
+      "line": 213,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJson = yield fetch(getUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.4734158740323397
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.833761315683322
+        }
+      ],
+      "confidence": 0.7803,
+      "category_confidence": 0.8338,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "863F9CA3F865",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/shopSaga.ts",
+      "language": "TypeScript",
+      "line": 81,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJson: ProductResponse = yield fetch(getUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.46713985846868084
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8344359951297654
+        }
+      ],
+      "confidence": 0.7743,
+      "category_confidence": 0.8344,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "C5BCBE591DBB",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/shopSaga.ts",
+      "language": "TypeScript",
+      "line": 131,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF).",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJson = yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8101155656404586
+        }
+      ],
+      "confidence": 0.805,
+      "category_confidence": 0.8101,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "7A79E4BF8B6C",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/shopSaga.ts",
+      "language": "TypeScript",
+      "line": 177,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJson: OrderResponse = yield fetch(getUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.4787280601756249
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8343009826093295
+        }
+      ],
+      "confidence": 0.7837,
+      "category_confidence": 0.8343,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "464C47B9A3C4",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/shopSaga.ts",
+      "language": "TypeScript",
+      "line": 222,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF).",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJson = yield fetch(getUrl.replace(\"<orderId>\", orderId), {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8301842561863
+        }
+      ],
+      "confidence": 0.8186,
+      "category_confidence": 0.8302,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "67E323E9BACD",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/shopSaga.ts",
+      "language": "TypeScript",
+      "line": 263,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJson = yield fetch(`${postUrl}?order_id=${orderId}`, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.5143791378659383
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8404216753232637
+        }
+      ],
+      "confidence": 0.8355,
+      "category_confidence": 0.8404,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "9D10E4B73697",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/shopSaga.ts",
+      "language": "TypeScript",
+      "line": 304,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF).",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const CouponJson: CouponResponse = yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.7982991669690516
+        }
+      ],
+      "confidence": 0.7988,
+      "category_confidence": 0.7983,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "F57074AF1D98",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/shopSaga.ts",
+      "language": "TypeScript",
+      "line": 319,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJson = yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.47899581444530276
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8298804524937528
+        }
+      ],
+      "confidence": 0.8379,
+      "category_confidence": 0.8299,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "9C413EEF0185",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/shopSaga.ts",
+      "language": "TypeScript",
+      "line": 367,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF).",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJson = yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.7993431883405597
+        }
+      ],
+      "confidence": 0.8166,
+      "category_confidence": 0.7993,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "FBEA0F09EC65",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/shopSaga.ts",
+      "language": "TypeScript",
+      "line": 406,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF).",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJson = yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8008896016561851
+        }
+      ],
+      "confidence": 0.8259,
+      "category_confidence": 0.8009,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "29EA1B00CC01",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/userSaga.ts",
+      "language": "TypeScript",
+      "line": 59,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF).",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJSON = yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8226806017911459
+        }
+      ],
+      "confidence": 0.8605,
+      "category_confidence": 0.8227,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "58A49905ED10",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/userSaga.ts",
+      "language": "TypeScript",
+      "line": 98,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF).",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJSON = yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.7928978219322032
+        }
+      ],
+      "confidence": 0.8746,
+      "category_confidence": 0.7929,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "22802E92F34E",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/userSaga.ts",
+      "language": "TypeScript",
+      "line": 130,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const userResponseJSON = yield fetch(getUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.5607480158865784
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8668850913993363
+        }
+      ],
+      "confidence": 0.708,
+      "category_confidence": 0.8669,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "E9A924BFC464",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/userSaga.ts",
+      "language": "TypeScript",
+      "line": 172,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF).",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJSON = yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.7971776751530151
+        }
+      ],
+      "confidence": 0.8699,
+      "category_confidence": 0.7972,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "78FBEC8E7EF4",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/userSaga.ts",
+      "language": "TypeScript",
+      "line": 192,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const userResponseJSON = yield fetch(getUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.5607480158865784
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8668850913993363
+        }
+      ],
+      "confidence": 0.708,
+      "category_confidence": 0.8669,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "19348572A6B2",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/userSaga.ts",
+      "language": "TypeScript",
+      "line": 237,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJSON = yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.5043676622462546
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.827315945546103
+        }
+      ],
+      "confidence": 0.7316,
+      "category_confidence": 0.8273,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "DE51C76E48B4",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/userSaga.ts",
+      "language": "TypeScript",
+      "line": 278,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF).",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJSON = yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8087860271444628
+        }
+      ],
+      "confidence": 0.8948,
+      "category_confidence": 0.8088,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "D75D94189A1D",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/userSaga.ts",
+      "language": "TypeScript",
+      "line": 316,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF).",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJSON = yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.7946372371478132
+        }
+      ],
+      "confidence": 0.8787,
+      "category_confidence": 0.7946,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "C866E530F944",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/userSaga.ts",
+      "language": "TypeScript",
+      "line": 359,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJSON = yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.5031129800782956
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8420281864816374
+        }
+      ],
+      "confidence": 0.8146,
+      "category_confidence": 0.842,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "19515DCC1FA8",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/userSaga.ts",
+      "language": "TypeScript",
+      "line": 403,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.4918833091658454
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.7235131199435457
+        }
+      ],
+      "confidence": 0.8077,
+      "category_confidence": 0.7235,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "416358D429A1",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/userSaga.ts",
+      "language": "TypeScript",
+      "line": 443,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJSON = yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.5156645248713309
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8446433420822538
+        }
+      ],
+      "confidence": 0.8275,
+      "category_confidence": 0.8446,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "781A3F312D1E",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/userSaga.ts",
+      "language": "TypeScript",
+      "line": 485,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJSON = yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.513153592207154
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8426136916200768
+        }
+      ],
+      "confidence": 0.7989,
+      "category_confidence": 0.8426,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "7C796A11C760",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/userSaga.ts",
+      "language": "TypeScript",
+      "line": 525,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJSON = yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.5124887628674243
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.833559555571574
+        }
+      ],
+      "confidence": 0.8086,
+      "category_confidence": 0.8336,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "C25391B1C6A1",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/vehicleSaga.ts",
+      "language": "TypeScript",
+      "line": 54,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJson = yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.5056037158332655
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8098725532820108
+        }
+      ],
+      "confidence": 0.8254,
+      "category_confidence": 0.8099,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "4E2C741F0D84",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/vehicleSaga.ts",
+      "language": "TypeScript",
+      "line": 90,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJson = yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.5056037158332655
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8098725532820108
+        }
+      ],
+      "confidence": 0.8254,
+      "category_confidence": 0.8099,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "3E6BE4F2ED46",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/vehicleSaga.ts",
+      "language": "TypeScript",
+      "line": 128,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF).",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJson = yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.7948582985583883
+        }
+      ],
+      "confidence": 0.8231,
+      "category_confidence": 0.7949,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "369133ED14AE",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/vehicleSaga.ts",
+      "language": "TypeScript",
+      "line": 166,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const userResponseJSON = yield fetch(getUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.47628973718148887
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8303632312206558
+        }
+      ],
+      "confidence": 0.7806,
+      "category_confidence": 0.8304,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "8AA82E3DF14C",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/vehicleSaga.ts",
+      "language": "TypeScript",
+      "line": 182,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJson = yield fetch(getUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.5219167718626355
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.9179114950223923
+        }
+      ],
+      "confidence": 0.7603,
+      "category_confidence": 0.9179,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "D2E81B4ABACC",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/vehicleSaga.ts",
+      "language": "TypeScript",
+      "line": 222,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJson = yield fetch(getUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.4734158740323397
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.833761315683322
+        }
+      ],
+      "confidence": 0.7803,
+      "category_confidence": 0.8338,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "78B7EA24BF8E",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/vehicleSaga.ts",
+      "language": "TypeScript",
+      "line": 267,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJson = yield fetch(postUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.6078347706306494
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8452048121585065
+        }
+      ],
+      "confidence": 0.8483,
+      "category_confidence": 0.8452,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "4D457E5D4463",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/vehicleSaga.ts",
+      "language": "TypeScript",
+      "line": 316,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF).",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJson = yield fetch(getUrl.replace(\"<carId>\", carId), {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.831984693178505
+        }
+      ],
+      "confidence": 0.8095,
+      "category_confidence": 0.832,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "7F4ECC79B575",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/vehicleSaga.ts",
+      "language": "TypeScript",
+      "line": 362,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJSON: GetServicesResponse = yield fetch(getUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.470560491589862
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8538981444094096
+        }
+      ],
+      "confidence": 0.7699,
+      "category_confidence": 0.8539,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "FD248F10BF00",
+      "microservice": "services/web",
+      "file": "services/web/src/sagas/vehicleSaga.ts",
+      "language": "TypeScript",
+      "line": 405,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "const responseJSON = yield fetch(getUrl, {",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.5793024453351231
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8777570211611767
+        }
+      ],
+      "confidence": 0.7013,
+      "category_confidence": 0.8778,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "0771C2421396",
+      "microservice": "services/workshop",
+      "file": "services/workshop/core/management/commands/seed_database.py",
+      "language": "Python",
+      "line": 82,
+      "problem": "Posible inyección de datos no confiables en consultas, comandos o plantillas.",
+      "cwe": "CWE-89",
+      "evidence": {
+        "description": "Concatenación de datos no confiables en una operación SQL",
+        "line_excerpt": "cursor.execute(\"select nextval('user_login_id_seq')\")",
+        "cwe": "CWE-89"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A05:2025",
+          "name": "Injection",
+          "confidence": 0.9203638533794729
+        }
+      ],
+      "owasp_api_2023": [],
+      "confidence": 0.5595,
+      "category_confidence": 0.9204,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías A05:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Validar entradas y preferir consultas parametrizadas, codificación de salida y APIs seguras."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "F74775660EE1",
+      "microservice": "services/workshop",
+      "file": "services/workshop/core/management/commands/seed_database.py",
+      "language": "Python",
+      "line": 120,
+      "problem": "Posible inyección de datos no confiables en consultas, comandos o plantillas.",
+      "cwe": "CWE-89",
+      "evidence": {
+        "description": "Concatenación de datos no confiables en una operación SQL",
+        "line_excerpt": "cursor.execute(\"select nextval('user_details_id_seq')\")",
+        "cwe": "CWE-89"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A05:2025",
+          "name": "Injection",
+          "confidence": 0.9639282672958155
+        }
+      ],
+      "owasp_api_2023": [],
+      "confidence": 0.5556,
+      "category_confidence": 0.9639,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías A05:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Validar entradas y preferir consultas parametrizadas, codificación de salida y APIs seguras."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "3332DED347CB",
+      "microservice": "services/workshop",
+      "file": "services/workshop/core/management/commands/seed_database.py",
+      "language": "Python",
+      "line": 220,
+      "problem": "Posible consumo inseguro de APIs o servicios de terceros. Posible criptografía débil o gestión insegura de secretos.",
+      "cwe": "CWE-295",
+      "evidence": {
+        "description": "Validación de certificados TLS deshabilitada",
+        "line_excerpt": "request = requests.get(identity_health_url, headers, verify=False)",
+        "cwe": "CWE-295"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A04:2025",
+          "name": "Cryptographic Failures",
+          "confidence": 0.6241854583555315
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API10:2023",
+          "name": "Unsafe Consumption of APIs",
+          "confidence": 0.8123901713175178
+        }
+      ],
+      "confidence": 0.9697,
+      "category_confidence": 0.8124,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API10:2023, A04:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Validar respuestas de terceros y proteger la comunicación, formatos y límites.",
+        "Usar primitivas criptográficas modernas y gestionar secretos fuera del código."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "7B71C3826785",
+      "microservice": "services/workshop",
+      "file": "services/workshop/crapi/apps.py",
+      "language": "Python",
+      "line": 76,
+      "problem": "Posible inyección de datos no confiables en consultas, comandos o plantillas.",
+      "cwe": "CWE-89",
+      "evidence": {
+        "description": "Concatenación de datos no confiables en una operación SQL",
+        "line_excerpt": "cursor.execute(\"select nextval('user_login_id_seq')\")",
+        "cwe": "CWE-89"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A05:2025",
+          "name": "Injection",
+          "confidence": 0.9203638533794729
+        }
+      ],
+      "owasp_api_2023": [],
+      "confidence": 0.5595,
+      "category_confidence": 0.9204,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías A05:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Validar entradas y preferir consultas parametrizadas, codificación de salida y APIs seguras."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "6161CD24D3AF",
+      "microservice": "services/workshop",
+      "file": "services/workshop/crapi/apps.py",
+      "language": "Python",
+      "line": 114,
+      "problem": "Posible inyección de datos no confiables en consultas, comandos o plantillas.",
+      "cwe": "CWE-89",
+      "evidence": {
+        "description": "Concatenación de datos no confiables en una operación SQL",
+        "line_excerpt": "cursor.execute(\"select nextval('user_details_id_seq')\")",
+        "cwe": "CWE-89"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A05:2025",
+          "name": "Injection",
+          "confidence": 0.9639282672958155
+        }
+      ],
+      "owasp_api_2023": [],
+      "confidence": 0.5556,
+      "category_confidence": 0.9639,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías A05:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Validar entradas y preferir consultas parametrizadas, codificación de salida y APIs seguras."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "EEF615978ED4",
+      "microservice": "services/workshop",
+      "file": "services/workshop/crapi/mechanic/views.py",
+      "language": "Python",
+      "line": 428,
+      "problem": "Ruta/archivo construido con datos variables",
+      "cwe": "CWE-22",
+      "evidence": {
+        "description": "Ruta/archivo construido con datos variables",
+        "line_excerpt": "with open(report_filepath, \"w+b\") as pdf_file:",
+        "cwe": "CWE-22"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "confidence": 0.8839,
+      "category_confidence": 0.0,
+      "severity_estimate": "low",
+      "severity_basis": "Sin categoría OWASP asignada; severidad baja usada solo como marcador de revisión manual, no como estimación de impacto.",
+      "recommendations": [
+        "Revisar manualmente el contexto del código y validar la ruta de datos."
+      ],
+      "status": "unclassified_review_required",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "85527FB28B82",
+      "microservice": "services/workshop",
+      "file": "services/workshop/crapi/merchant/views.py",
+      "language": "Python",
+      "line": 87,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF). Posible control de acceso insuficiente sobre un recurso o una función.",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "mechanic_response = requests.get(",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.5609795802488663
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.8466770374405368
+        }
+      ],
+      "confidence": 0.6419,
+      "category_confidence": 0.8467,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles.",
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "D24F954F8A49",
+      "microservice": "services/workshop",
+      "file": "services/workshop/crapi/merchant/views.py",
+      "language": "Python",
+      "line": 91,
+      "problem": "Posible consumo inseguro de APIs o servicios de terceros. Posible criptografía débil o gestión insegura de secretos.",
+      "cwe": "CWE-295",
+      "evidence": {
+        "description": "Validación de certificados TLS deshabilitada",
+        "line_excerpt": "verify=False,",
+        "cwe": "CWE-295"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A04:2025",
+          "name": "Cryptographic Failures",
+          "confidence": 0.4591183507932151
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API10:2023",
+          "name": "Unsafe Consumption of APIs",
+          "confidence": 0.6167926496887317
+        }
+      ],
+      "confidence": 0.9088,
+      "category_confidence": 0.6168,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API10:2023, A04:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Validar respuestas de terceros y proteger la comunicación, formatos y límites.",
+        "Usar primitivas criptográficas modernas y gestionar secretos fuera del código."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "AB26187A9D51",
+      "microservice": "services/workshop",
+      "file": "services/workshop/crapi/shop/views.py",
+      "language": "Python",
+      "line": 141,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF).",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "payment_response = requests.post(",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.6269065044359943
+        }
+      ],
+      "confidence": 0.6881,
+      "category_confidence": 0.6269,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "A24D8691C821",
+      "microservice": "services/workshop",
+      "file": "services/workshop/crapi/shop/views.py",
+      "language": "Python",
+      "line": 148,
+      "problem": "Posible consumo inseguro de APIs o servicios de terceros. Posible criptografía débil o gestión insegura de secretos.",
+      "cwe": "CWE-295",
+      "evidence": {
+        "description": "Validación de certificados TLS deshabilitada",
+        "line_excerpt": "verify=False,",
+        "cwe": "CWE-295"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A04:2025",
+          "name": "Cryptographic Failures",
+          "confidence": 0.6794846249175581
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API10:2023",
+          "name": "Unsafe Consumption of APIs",
+          "confidence": 0.6859776056944854
+        }
+      ],
+      "confidence": 0.9375,
+      "category_confidence": 0.686,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API10:2023, A04:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Validar respuestas de terceros y proteger la comunicación, formatos y límites.",
+        "Usar primitivas criptográficas modernas y gestionar secretos fuera del código."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "18B36654D5F3",
+      "microservice": "services/workshop",
+      "file": "services/workshop/crapi/user/tests.py",
+      "language": "Python",
+      "line": 81,
+      "problem": "Posible inyección de datos no confiables en consultas, comandos o plantillas.",
+      "cwe": "CWE-89",
+      "evidence": {
+        "description": "Concatenación de datos no confiables en una operación SQL",
+        "line_excerpt": "cursor.execute(\"select nextval('user_login_id_seq')\")",
+        "cwe": "CWE-89"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A05:2025",
+          "name": "Injection",
+          "confidence": 0.9203638533794729
+        }
+      ],
+      "owasp_api_2023": [],
+      "confidence": 0.5595,
+      "category_confidence": 0.9204,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías A05:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Validar entradas y preferir consultas parametrizadas, codificación de salida y APIs seguras."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "9C620DD08893",
+      "microservice": "services/workshop",
+      "file": "services/workshop/crapi_site/settings.py",
+      "language": "Python",
+      "line": 62,
+      "problem": "Posible configuración insegura en código, servicio o contenedor. Posible configuración de seguridad incorrecta en la API.",
+      "cwe": "CWE-16",
+      "evidence": {
+        "description": "Configuración de depuración, CORS o exposición amplia observada",
+        "line_excerpt": "DEBUG = True",
+        "cwe": "CWE-16"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A02:2025",
+          "name": "Security Misconfiguration",
+          "confidence": 0.9524453110641752
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API8:2023",
+          "name": "Security Misconfiguration",
+          "confidence": 0.8164048933023388
+        }
+      ],
+      "confidence": 0.7785,
+      "category_confidence": 0.9524,
+      "severity_estimate": "medium",
+      "severity_basis": "Estimación didáctica por categorías A02:2025, API8:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Endurecer configuración, limitar orígenes y desactivar opciones de depuración en despliegues.",
+        "Aplicar configuración segura y desactivar funcionalidades expuestas innecesarias."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "BD287DBE2361",
+      "microservice": "services/workshop",
+      "file": "services/workshop/utils/jwt.py",
+      "language": "Python",
+      "line": 53,
+      "problem": "Posible falsificación de solicitudes del lado del servidor (SSRF).",
+      "cwe": "CWE-918",
+      "evidence": {
+        "description": "Solicitud saliente con destino variable observada",
+        "line_excerpt": "token_verify_response = REDACTED",
+        "cwe": "CWE-918"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        {
+          "code": "API7:2023",
+          "name": "Server Side Request Forgery",
+          "confidence": 0.5094838121002858
+        }
+      ],
+      "confidence": 0.9271,
+      "category_confidence": 0.5095,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API7:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Restringir destinos salientes con allowlists y bloquear redes internas sensibles."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "3AF0274FAF84",
+      "microservice": "services/workshop",
+      "file": "services/workshop/utils/jwt.py",
+      "language": "Python",
+      "line": 54,
+      "problem": "Posible criptografía débil o gestión insegura de secretos. Posible consumo inseguro de APIs o servicios de terceros.",
+      "cwe": "CWE-295",
+      "evidence": {
+        "description": "Validación de certificados TLS deshabilitada",
+        "line_excerpt": "identity_url, json=tokenJson, verify=False",
+        "cwe": "CWE-295"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A04:2025",
+          "name": "Cryptographic Failures",
+          "confidence": 0.9038372302554202
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API10:2023",
+          "name": "Unsafe Consumption of APIs",
+          "confidence": 0.7832729570808435
+        }
+      ],
+      "confidence": 0.9234,
+      "category_confidence": 0.9038,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías A04:2025, API10:2023; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Usar primitivas criptográficas modernas y gestionar secretos fuera del código.",
+        "Validar respuestas de terceros y proteger la comunicación, formatos y límites."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "E8C20D21657A",
+      "microservice": "services/workshop",
+      "file": "services/workshop/utils/messages.py",
+      "language": "Python",
+      "line": 22,
+      "problem": "Posible autenticación incorrecta o verificación débil de tokens. Posible fallo de autenticación o de verificación de identidad.",
+      "cwe": "CWE-798",
+      "evidence": {
+        "description": "Credencial, secreto o clave potencialmente embebida en el código",
+        "line_excerpt": "INVALID_TOKEN = \"Invalid JWT Token!\"",
+        "cwe": "CWE-798"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A07:2025",
+          "name": "Authentication Failures",
+          "confidence": 0.9362109987161733
+        }
+      ],
+      "owasp_api_2023": [
+        {
+          "code": "API2:2023",
+          "name": "Broken Authentication",
+          "confidence": 0.958034046728888
+        }
+      ],
+      "confidence": 0.734,
+      "category_confidence": 0.958,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías API2:2023, A07:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Aplicar controles de autenticación robustos y verificar tokens y credenciales.",
+        "Usar autenticación estándar, verificación robusta de identidad y gestión segura de sesión."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    }
+  ]
+}
