@@ -9,6 +9,19 @@ modelo generado en Colab.
 
 ## Preparación
 
+Suba o clone el repositorio completo, no solo el notebook. El notebook necesita
+`data/`, `scripts/`, `src/`, `models/`, `reports/` y `examples/`. Si lo sube como
+ZIP:
+
+```python
+!unzip -q VULNMINER.zip -d /content
+%cd /content/VULNMINER
+!python -m pip install -e .
+```
+
+Luego abra `notebooks/SEMMA.ipynb` y ejecútelo. El notebook detecta la raíz aunque
+el kernel esté en `/content`; si falla, fije `ROOT_OVERRIDE` en la primera celda.
+
 1. Suba el repositorio a Colab (o clónelo desde su Git remoto) y entre a
    `Laboratorio1DesarrolloSeguro/VULNMINER`.
 2. Instale el paquete y las dependencias:
