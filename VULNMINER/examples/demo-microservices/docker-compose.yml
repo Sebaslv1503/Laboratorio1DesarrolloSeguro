@@ -1,0 +1,11 @@
+services:
+  api-gateway:
+    build: ./api-gateway
+  user-service:
+    build: ./user-service
+  product-service:
+    build: ./product-service
+  auth-service:
+    build: ./auth-service
+  order-service:
+    build: ./order-service

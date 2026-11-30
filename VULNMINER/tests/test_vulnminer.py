@@ -1,4 +1,5 @@
 import json
+import tempfile
 from pathlib import Path
 import sys
 import unittest
@@ -8,8 +9,16 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import pandas as pd
 
-from vulnminer.catalog import API_2023, OWASP_2025
-from vulnminer.scanner import evidence_for, scan
+from vulnminer.catalog import API_2023, API_CWE, OWASP_2025
+from vulnminer.scanner import (
+    _compose_mapping,
+    _consistent_categories,
+    detection_technologies,
+    evidence_for,
+    resolve_service,
+    scan,
+    write_reports,
+)
 
 
 class VULNMINERTests(unittest.TestCase):
@@ -53,10 +62,14 @@ class VULNMINERTests(unittest.TestCase):
 
     def test_demo_scan_finds_services_and_candidates(self):
         report = scan(ROOT / "examples/demo-microservices", ROOT / "models/vulnminer.joblib")
-        self.assertGreaterEqual(report["summary"]["microservices"], 2)
-        self.assertEqual(report["summary"]["files_analyzed"], 4)
+        self.assertGreaterEqual(report["summary"]["microservices"], 5)
+        self.assertGreaterEqual(report["summary"]["files_analyzed"], 10)
         self.assertGreater(report["summary"]["potential_findings"], 0)
         self.assertIn("category_coverage", report)
+        self.assertIn("services", report)
+        demonstrated = report["summary"]["categories_demonstrated"]
+        self.assertGreaterEqual(len(demonstrated["owasp_top10_2025"]), 5)
+        self.assertGreaterEqual(len(demonstrated["owasp_api_2023"]), 4)
         self.assertTrue(
             all(
                 item["status"].endswith("review_required")
@@ -64,6 +77,92 @@ class VULNMINERTests(unittest.TestCase):
                 for item in report["findings"]
             )
         )
+
+    def test_report_contains_mandatory_fields_and_html_columns(self):
+        report = scan(ROOT / "examples/demo-microservices", ROOT / "models/vulnminer.joblib")
+        required = {
+            "id",
+            "microservice",
+            "file",
+            "line",
+            "problem",
+            "evidence",
+            "owasp_top10_2025",
+            "owasp_api_2023",
+            "cwe",
+            "confidence",
+            "severity_estimate",
+            "severity_basis",
+            "recommendations",
+            "status",
+        }
+        for finding in report["findings"]:
+            self.assertTrue(required.issubset(finding))
+            self.assertTrue(finding["problem"])
+            self.assertIn("description", finding["evidence"])
+        with tempfile.TemporaryDirectory() as temporary:
+            paths = write_reports(report, Path(temporary), {"json", "html"})
+            self.assertEqual(len(paths), 2)
+            html_text = (Path(temporary) / "analysis.html").read_text(encoding="utf-8")
+            payload = json.loads(
+                (Path(temporary) / "analysis.json").read_text(encoding="utf-8")
+            )
+        for header in ("Problema", "CWE", "Severidad y base", "Estado"):
+            self.assertIn(header, html_text)
+        self.assertIn("Categorías demostradas", html_text)
+        self.assertEqual(payload["summary"]["potential_findings"], len(payload["findings"]))
+
+    def test_compose_services_map_to_names_and_root_is_not_a_service(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for service in ("api-gateway", "user-service"):
+                directory = root / service
+                directory.mkdir()
+                (directory / "package.json").write_text(
+                    json.dumps({"name": service}), encoding="utf-8"
+                )
+            (root / "docker-compose.yml").write_text(
+                "services:\n"
+                "  gateway:\n"
+                "    build: ./api-gateway\n"
+                "  users:\n"
+                "    build: ./user-service\n",
+                encoding="utf-8",
+            )
+            mapping = _compose_mapping(root)
+            self.assertEqual(mapping[str((root / "api-gateway").resolve())], "gateway")
+            name, directory = resolve_service(
+                root / "api-gateway/src/proxy.js", root, mapping
+            )
+            self.assertEqual(name, "gateway")
+            self.assertEqual(directory, (root / "api-gateway").resolve())
+            name, _ = resolve_service(root / "docker-compose.yml", root, mapping)
+            self.assertIsNone(name)
+
+    def test_technology_detection_reads_manifests_and_dockerfile(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "package.json").write_text(
+                json.dumps(
+                    {
+                        "dependencies": {
+                            "@nestjs/core": "^10.0.0",
+                            "typescript": "^5.0.0",
+                        }
+                    }
+                ),
+                encoding="utf-8",
+            )
+            (root / "Dockerfile").write_text("FROM node:20 AS build\n", encoding="utf-8")
+            technologies = detection_technologies(root)
+            self.assertIn("NestJS", technologies)
+            self.assertIn("Node.js", technologies)
+            self.assertIn("TypeScript", technologies)
+
+    def test_cwe_consistency_removes_unrelated_categories(self):
+        items = [{"code": "API7:2023"}, {"code": "API2:2023"}]
+        filtered = _consistent_categories(items, 798, API_CWE, "api")
+        self.assertEqual([item["code"] for item in filtered], ["API2:2023"])
 
 
 if __name__ == "__main__":
