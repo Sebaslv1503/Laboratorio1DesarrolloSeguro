@@ -1,10 +1,28 @@
 # SEMMA: ejecución, ajuste de hiperparámetros y resultados
 
-> **Nota de transición:** el corpus se depuró después de la ejecución de referencia (7.221 → 7.183 filas; se excluyeron 19 grupos ambiguos). Los conteos de datos de las secciones 1-2 y la partición de la sección 4 ya reflejan la versión limpia; las métricas de las secciones 4-5 corresponden al modelo de referencia anterior y deben regenerarse con `python scripts/train.py` en la ejecución final. Los reportes de `reports/` se regeneran completos con el mismo comando.
+Ejecución de referencia sobre `data/vulnerabilities.csv` (7.183 registros) y la
+partición persistida en `data/splits.csv`. Los artefactos completos están en
+`reports/`; este documento resume el procedimiento y las cifras.
 
 ## 1. Sample
 
-`scripts/build_dataset.py` integra tres fuentes públicas etiquetadas con CWE (**OWASP Benchmark Java 1.2**, **OWASP Benchmark Python 0.1** y el corpus público de casos de prueba **Semgrep Community Rules** — sin ejecutar el motor Semgrep), más las 10 muestras deduplicadas del docente y 9 pares controlados de configuración (`synthetic=true`). Conserva procedencia, CWE, lenguaje y `split_group`. `scripts/clean_dataset.py` normaliza el código, fusiona duplicados idénticos y excluye grupos con etiqueta o CWE contradictorios (19 grupos, 38 filas, registrados en `reports/dataset_quality.json`). Salida: `data/vulnerabilities.csv` (7.183 registros únicos: 3.904 vulnerables y 3.279 seguros; 0 códigos duplicados) y `data/splits.csv`.
+`scripts/build_dataset.py` integra tres fuentes públicas etiquetadas con CWE
+(**OWASP Benchmark Java 1.2**, **OWASP Benchmark Python 0.1** y el corpus público de
+casos de prueba **Semgrep Community Rules**, sin ejecutar el motor Semgrep), más 10
+muestras deduplicadas del docente y 9 pares controlados de configuración
+(`synthetic=true`).
+
+`scripts/clean_dataset.py` normaliza el código para agrupar, fusiona duplicados
+idénticos y excluye grupos con etiqueta o CWE contradictorios. En la ejecución de
+referencia se excluyeron **19 grupos (38 filas)**, registrados en
+`reports/dataset_quality.json`. Resultado:
+
+- **7.183 registros**: 3.904 vulnerables y 3.279 seguros.
+- **7.183 códigos únicos**; 0 duplicados por código.
+- **Partición** (`data/splits.csv`): **5.051 train / 1.091 val / 1.041 test**.
+  El train incluye 5.032 registros públicos más 19 filas del docente/sintéticas,
+  que nunca entran en validación ni prueba.
+- Sin códigos compartidos entre particiones; los tests lo verifican.
 
 ## 2. Explore
 
@@ -12,69 +30,106 @@
 python scripts/explore.py
 ```
 
-Produce `reports/exploration.json` y gráficos exploratorios en `reports/`. El corpus cubre Java (3.379), Python (2.750), JavaScript (705), Configuration (262) y TypeScript (87). Las cifras se recalculan desde el CSV limpio y el manifiesto de particiones.
+Produce `reports/exploration.json`, `reports/descriptive_stats.csv`,
+`reports/split_distribution.csv` y los gráficos:
+
+- `distribucion_etiquetas.png`, `distribucion_lenguajes.png`,
+  `distribucion_owasp.png`;
+- `frecuencia_senales.png`, `desbalance_categorias.png`;
+- `longitud_codigo.png`, `distribucion_particiones.png`.
+
+El corpus cubre Java (3.379), Python (2.750), JavaScript (705), Configuration (262)
+y TypeScript (87). El desbalance global es moderado (54,4 % vulnerable / 45,6 %
+seguro), pero por categoría es fuerte: A05 tiene 1.899 casos públicos y A10 solo 1;
+API8 tiene 213 y API1/API5 solo 3. Esa cola determina qué categorías se pueden
+evaluar.
 
 ## 3. Modify
 
 `src/vulnminer/features.py` construye una representación numérica combinando:
-- **TF-IDF de palabras** (unigramas y bigramas preservando operadores y símbolos de código, `max_features=60000`, `sublinear_tf=True`).
-- **TF-IDF de n-gramas de caracteres** (`ngram_range=(3, 5)`, `max_features=50000`, `sublinear_tf=True`).
-- **22 señales estáticas binarias** + `line_count` + `has_http_endpoint` (consultas SQL, parametrización, sinks HTML/shell/path, criptografía débil/fuerte, deserialización, debug/CORS/Docker root, solicitudes salientes, TLS inseguro, secretos embebidos, autorización, límites de recursos, asignación masiva, manejo de excepciones, dependencias y logging).
 
-Las señales actúan exclusivamente como variables de entrada del modelo supervisado; los pesos y las categorías se aprenden a partir de los datos. El desbalance de clases se aborda mediante `class_weight="balanced"` (o `balanced_subsample` en Random Forest).
+- **TF-IDF de palabras** (unigramas y bigramas, tokenizador que conserva operadores
+  y símbolos de código, `max_features=60000`, `sublinear_tf=True`).
+- **TF-IDF de caracteres** (`ngram_range=(3, 5)`, `max_features=50000`,
+  `sublinear_tf=True`).
+- **24 variables numéricas**: 22 señales estáticas + `line_count` +
+  `has_http_endpoint`.
 
-## 4. Model (comparación experimental y ajuste de hiperparámetros)
+Las señales son variables de entrada del modelo; también localizan evidencia y se
+priorizan por especificidad. El desbalance se aborda con
+`class_weight="balanced"` (`balanced_subsample` en Random Forest).
 
-`scripts/train.py` carga la partición persistida en `data/splits.csv` y, si no existe, la genera con la misma semilla: **70% entrenamiento (5.051) / 15% validación (1.091) / 15% prueba (1.041)** sobre 7.164 registros públicos, estratificada por fuente/lenguaje/categoría y agrupada por `split_group` (`random_state=42`, sin códigos compartidos entre conjuntos). Las muestras docentes y sintéticas se agregan exclusivamente a entrenamiento.
+## 4. Model
 
-Todas las pruebas de validación quedan registradas en `reports/model_comparison.csv` (38 configuraciones evaluadas).
+`scripts/train.py` carga la partición persistida (o la genera con la misma semilla)
+y ejecuta **38 pruebas de validación**: 16 binarias, 11 OWASP y 11 API. La selección
+usa F1 macro en validación, con desempate por recall vulnerable (binario) o F1 micro
+(multietiqueta). Los ganadores se reentrenan con train + validación.
 
-### Clasificación binaria (`vulnerable` vs `safe`) — Validación
+| Tarea | Ganador | Hiperparámetros | Umbral | F1 validación |
+|---|---|---|---:|---:|
+| Binario | Regresión logística | `C=4.0`, `class_weight=balanced` | 0,55 | 0,8517 |
+| OWASP 2025 | OvR SVM calibrado | `C=2.0`, `class_weight=balanced` | 0,45 | 0,8161 (macro activo) |
+| API 2023 | OvR regresión logística | `C=1.0`, `class_weight=balanced` | 0,40 | 0,5640 (macro activo) |
 
-Criterio de selección: mayor **F1 macro** en validación, con desempate por **recall vulnerable** (priorizando no omitir vulnerabilidades reales).
+Comparación completa en `reports/model_comparison.csv`. Los modelos y sus pipelines
+se serializan en `models/vulnminer.joblib` junto con hashes del dataset y la
+partición, umbrales, seed y versión de scikit-learn.
 
-| Algoritmo | Mejores hiperparámetros | Accuracy | Precision macro | Recall macro | F1 macro | Recall vulnerable | Seleccionado |
-|---|---|---:|---:|---:|---:|---:|:---:|
-| **Logistic Regression** | `C=4.0`, `class_weight='balanced'` | **0.8668** | **0.8651** | **0.8664** | **0.8657** | 0.8706 | **Sí** |
-| Random Forest | `n_estimators=150`, `max_depth=40`, `min_samples_leaf=2` | 0.8595 | 0.8643 | 0.8529 | 0.8562 | 0.9187 | No |
-| Linear SVM (calibrado) | `C=2.0`, `class_weight='balanced'`, Platt `cv=3` | 0.7874 | 0.8143 | 0.7709 | 0.7742 | 0.9353 | No |
-| Complement Naive Bayes | `alpha=0.1` | 0.7117 | 0.7101 | 0.7036 | 0.7049 | 0.7844 | No |
-
-### Clasificación multietiqueta OWASP Top 10:2025 (6 categorías evaluadas) — Validación
-
-Criterio de selección: mayor **F1 macro activo** en validación con ajuste conjunto de hiperparámetros y umbral (`0.30`–`0.55`).
-
-| Algoritmo | Mejores hiperparámetros | Umbral | F1 macro activo | F1 micro | Exact Match | Seleccionado |
-|---|---|---:|---:|---:|---:|:---:|
-| **OvR Logistic Regression** | `C=4.0`, `class_weight='balanced'` | **0.40** | **0.8260** | **0.8911** | **0.8607** | **Sí** |
-| OvR Linear SVM (calibrado) | `C=2.0`, `class_weight='balanced'` | 0.40 | 0.8166 | 0.8898 | 0.8491 | No |
-| OvR Complement NB | `alpha=0.1` | 0.55 | 0.6338 | 0.7523 | 0.6584 | No |
-
-### Clasificación multietiqueta OWASP API Security Top 10:2023 (5 categorías evaluadas) — Validación
-
-| Algoritmo | Mejores hiperparámetros | Umbral | F1 macro activo | F1 micro | Exact Match | Seleccionado |
-|---|---|---:|---:|---:|---:|:---:|
-| **OvR Logistic Regression** | `C=1.0`, `class_weight='balanced'` | **0.45** | **0.4937** | **0.6980** | **0.9254** | **Sí** |
-| OvR Linear SVM (calibrado) | `C=2.0`, `class_weight='balanced'` | 0.40 | 0.4457 | 0.6667 | 0.9171 | No |
-| OvR Complement NB | `alpha=1.0` | 0.45 | 0.2162 | 0.2814 | 0.8391 | No |
-
-Los modelos ganadores y sus pipelines de transformación se reentrenan con `train + validation` y se serializan en `models/vulnminer.joblib`.
+Política de calidad: **API3:2023 se declara `no evaluada`** aunque tiene soporte
+suficiente, porque su F1 fue 0,13 en validación y 0,12 en prueba. No se presenta una
+categoría cercana al azar. Las restantes categorías sin soporte también quedan
+`no evaluada`.
 
 ## 5. Assess
 
-### Desempeño binario (Train vs Validación vs Prueba independiente)
+### Clasificación binaria (prueba independiente, 1.041 registros)
 
-| Partición | Registros públicos | Accuracy | Precision macro | Recall macro | F1 macro | Recall vulnerable | Matriz `[safe, vuln]` |
-|---|---:|---:|---:|---:|---:|---:|---|
-| Entrenamiento (`train+val`) | 6.156 | 0.9672 | 0.9669 | 0.9671 | 0.9670 | 0.9682 | `[[2730, 96], [106, 3224]]` |
-| Validación (selección) | 1.096 | 0.8668 | 0.8651 | 0.8664 | 0.8657 | 0.8706 | `[[425, 68], [78, 525]]` |
-| **Prueba independiente** | **1.046** | **0.8815** | **0.8812** | **0.8794** | **0.8802** | **0.9018** | `[[408, 68], [56, 514]]` |
+| Partición | Registros | Accuracy | Precision macro | Recall macro | F1 macro | Recall vulnerable |
+|---|---:|---:|---:|---:|---:|---:|
+| Entrenamiento público | 5.032 | 0,9706 | — | — | 0,9704 | — |
+| Validación | 1.091 | 0,8524 | 0,8511 | 0,8527 | 0,8517 | 0,8499 |
+| **Prueba** | **1.041** | **0,8665** | **0,8651** | **0,8665** | **0,8657** | **0,8660** |
 
-La brecha entre entrenamiento (`0.9670`) y prueba (`0.8802`) refleja una generalización razonable sin sobreajuste severo, y prueba supera ligeramente a validación al entrenar el modelo final con el 85% de los datos públicos.
+Matriz de confusión `[safe, vuln]`: `[[411, 63], [76, 491]]`; 139 errores
+(63 falsos positivos y 76 falsos negativos).
 
-### Desempeño multietiqueta en prueba independiente (`reports/owasp_metrics.csv`)
+### Multietiqueta en prueba
 
-- **OWASP Top 10:2025 (6 evaluadas):** F1 micro `0.8852`, F1 macro activo `0.8002`, Exact Match `0.8596` (`A01: 0.7654`, `A02: 0.7391`, `A04: 0.9531`, `A05: 0.9184`, `A07: 0.6250`, `A08: 0.8000`). Declaradas **`no evaluada`**: `A03`, `A06`, `A09`, `A10`.
-- **OWASP API Security Top 10:2023 (5 evaluadas):** F1 micro `0.6349`, F1 macro activo `0.5685`, Exact Match `0.9246` (`API2: 0.6250`, `API3: 0.1176`, `API7: 0.6000`, `API8: 0.8333`, `API10: 0.6667`). Declaradas **`no evaluada`**: `API1`, `API4`, `API5`, `API6`, `API9`.
+- **OWASP Top 10:2025 (6 evaluadas):** F1 micro 0,9106, F1 macro activo 0,8441,
+  exact match 0,8924. A01 0,8092; A02 0,8727; A04 0,9606; A05 0,9326; A07 0,6897;
+  A08 0,8000. `no evaluada`: A03, A06, A09, A10.
+- **OWASP API Security 2023 (4 evaluadas):** F1 micro 0,7258, F1 macro activo 0,6786,
+  exact match 0,9453. API2 0,6897; API7 0,5455; API8 0,8125; API10 0,6667.
+  `no evaluada`: API1, API3, API4, API5, API6, API9.
 
-Las salidas completas se guardan en `reports/assessment.json`, `reports/model_comparison.csv`, `reports/owasp_metrics.csv` y `reports/classification_errors.csv`.
+### Por lenguaje y procedencia
+
+Java F1 0,9334; Python 0,8517; JavaScript 0,6483; Configuration 0,6652; TypeScript
+0,4000 (solo 3 casos). Por procedencia: Benchmark Java 0,9755; Benchmark Python
+0,9165; Semgrep 0,7235. La brecha confirma que el rendimiento depende de la familia
+de datos y justifica la validación externa.
+
+### Análisis de errores y ablación
+
+`reports/error_analysis.md` resume los 139 errores por lenguaje, procedencia y CWE,
+con ejemplos. Los falsos negativos se concentran en JavaScript, Python y
+Configuration; los falsos positivos, en señales léxicas sin contexto.
+
+`reports/ablation.md` compara el modelo con una línea base de señales + tabla
+CWE–OWASP:
+
+- Binario: modelo 0,8657 vs señales 0,4487 (**+0,4170** de F1 macro).
+- OWASP: modelo 0,9106 vs señales 0,2861 (**+0,6244** de F1 micro).
+- API: modelo 0,7258 vs señales 0,1408 (**+0,5850** de F1 micro).
+- Sin las 24 variables estáticas, el F1 binario baja a 0,8349 (**−0,0308**).
+
+### Gráficos y validación externa
+
+`reports/confusion_matrix.png`, `owasp_category_f1.png`, `api_category_f1.png`,
+`split_comparison.png`, `threshold_sensitivity.png` y `errors_by_language.png`.
+
+La validación externa está documentada en `docs/VALIDACION_EXTERNA.md`:
+Spring PetClinic (control seguro): 1 candidato, 1 FP. crAPI (vulnerable): 80
+candidatos; muestra de 12 revisados, 6 TP y 6 FP, 68 pendientes. La herramienta es
+útil como triaje, no como confirmación automática.

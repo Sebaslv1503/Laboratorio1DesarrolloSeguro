@@ -30,6 +30,17 @@ API_2023 = {
 MIN_EVALUATED_TRAIN_SUPPORT = 15
 MIN_EVALUATED_TEST_SUPPORT = 3
 
+# Categorías con soporte suficiente pero sin capacidad de discriminación demostrada.
+# Se declaran "no evaluada" en lugar de presentar métricas cercanas al azar.
+EXCLUDED_CATEGORIES = {
+    "API3:2023": (
+        "Soporte público suficiente, pero F1 de validación 0.13 y de prueba 0.12: "
+        "el clasificador no distingue esta categoría con evidencia suficiente. "
+        "Se excluye del modelo final y se declara no evaluada; requiere datos "
+        "adicionales o validación contextual."
+    ),
+}
+
 OWASP_CWE = {
     22: ("A01:2025",), 23: ("A01:2025",), 36: ("A01:2025",),
     269: ("A01:2025",), 276: ("A01:2025",), 352: ("A01:2025",),
@@ -93,3 +104,40 @@ REMEDIATION = {
     "API9:2023": "Mantener inventario de APIs, versiones y endpoints, y retirar los obsoletos.",
     "API10:2023": "Validar respuestas de terceros y proteger la comunicación, formatos y límites.",
 }
+
+# Descripción breve usada en el campo "problema" de cada hallazgo.
+CATEGORY_PROBLEMS = {
+    "A01:2025": "Posible control de acceso insuficiente sobre un recurso o una función.",
+    "A02:2025": "Posible configuración insegura en código, servicio o contenedor.",
+    "A03:2025": "Posible dependencia o artefacto de la cadena de suministro sin verificación.",
+    "A04:2025": "Posible criptografía débil o gestión insegura de secretos.",
+    "A05:2025": "Posible inyección de datos no confiables en consultas, comandos o plantillas.",
+    "A06:2025": "Posible diseño inseguro o ausencia de controles de negocio.",
+    "A07:2025": "Posible fallo de autenticación o de verificación de identidad.",
+    "A08:2025": "Posible fallo de integridad de datos, artefactos o deserialización.",
+    "A09:2025": "Posible ausencia de registro, alerta o monitoreo de seguridad.",
+    "A10:2025": "Posible manejo inadecuado de errores o condiciones excepcionales.",
+    "API1:2023": "Posible autorización insuficiente a nivel de objeto.",
+    "API2:2023": "Posible autenticación incorrecta o verificación débil de tokens.",
+    "API3:2023": "Posible exposición o modificación de propiedades no autorizadas.",
+    "API4:2023": "Posible consumo ilimitado de recursos en un endpoint.",
+    "API5:2023": "Posible autorización insuficiente a nivel de función.",
+    "API6:2023": "Posible acceso sin restricciones a flujos de negocio sensibles.",
+    "API7:2023": "Posible falsificación de solicitudes del lado del servidor (SSRF).",
+    "API8:2023": "Posible configuración de seguridad incorrecta en la API.",
+    "API9:2023": "Posible gestión inadecuada del inventario de APIs.",
+    "API10:2023": "Posible consumo inseguro de APIs o servicios de terceros.",
+}
+
+HIGH_SEVERITY_CATEGORIES = frozenset(
+    {
+        "A01:2025",
+        "A04:2025",
+        "A05:2025",
+        "A07:2025",
+        "API1:2023",
+        "API2:2023",
+        "API5:2023",
+        "API7:2023",
+    }
+)

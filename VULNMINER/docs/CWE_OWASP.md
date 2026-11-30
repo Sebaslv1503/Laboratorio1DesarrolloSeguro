@@ -31,3 +31,5 @@ La tabla del código `src/vulnminer/catalog.py` contiene correspondencias docume
 ## Política de categorías `no evaluadas`
 
 Solo se entrenan y evalúan las categorías que alcanzan un soporte público no sintético suficiente (`>= 15` registros en entrenamiento y `>= 3` en prueba independiente). Las categorías por debajo de ese umbral se declaran explícitamente como **`no evaluada`** en `reports/assessment.json`, `reports/owasp_metrics.csv` y los reportes generados por la CLI, evitando asignaciones arbitrarias.
+
+Además del soporte, se aplica una política de calidad: **API3:2023** tiene datos suficientes pero un F1 de validación de 0,13 y de prueba de 0,12, por lo que se declara `no evaluada` y se excluye del modelo final. Presentar esa categoría como cubierta sería engañoso. En la ejecución de referencia quedan evaluadas **6 categorías de OWASP Top 10:2025** (A01, A02, A04, A05, A07, A08) y **4 de OWASP API Security 2023** (API2, API7, API8, API10).

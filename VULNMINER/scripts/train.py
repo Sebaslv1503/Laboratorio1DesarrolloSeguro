@@ -1,9 +1,13 @@
 """SEMMA Modify/Model/Assess: transforma, ajusta hiperparámetros, compara, evalúa y serializa modelos."""
 from __future__ import annotations
 
+import argparse
+import hashlib
 import json
+import subprocess
 import sys
 from collections import defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 
 import joblib
@@ -31,70 +35,49 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from vulnminer.catalog import (
     API_2023,
+    EXCLUDED_CATEGORIES,
     MIN_EVALUATED_TEST_SUPPORT,
     MIN_EVALUATED_TRAIN_SUPPORT,
     OWASP_2025,
 )
 from vulnminer.features import make_vectorizer
+from vulnminer.splitting import (
+    SEED,
+    is_train_only,
+    load_or_create_splits,
+    split_frames,
+    validate_splits,
+)
 
 DEFAULT_THRESHOLD = 0.40
 THRESHOLD_GRID = (0.30, 0.35, 0.40, 0.45, 0.50, 0.55)
-SEED = 42
 
 
 def tags(value: str) -> list[str]:
     return [t for t in str(value).split(";") if t]
 
 
-def group_stratified_split(
-    public: pd.DataFrame, seed: int = SEED
-) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """Divide filas públicas en 70/15/15 sin compartir split_group entre particiones."""
-    rng = np.random.default_rng(seed)
-    group_meta: list[tuple[str, str, int]] = []
-    for grp, frame in public.groupby("split_group", sort=True):
-        prov = str(frame["provenance"].iloc[0])
-        lang = str(frame["language"].iloc[0])
-        vuln_rows = frame[frame["label"] == "vulnerable"]
-        if len(vuln_rows):
-            api_tag = next((tags(x)[0] for x in vuln_rows["api_categories"] if tags(x)), "")
-            ow_tag = next((tags(x)[0] for x in vuln_rows["owasp_categories"] if tags(x)), "")
-            cat_key = api_tag or ow_tag or "vuln"
-        else:
-            cat_key = "safe"
-        stratum = f"{prov}|{lang}|{cat_key}"
-        group_meta.append((str(grp), stratum, len(frame)))
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
 
-    by_stratum: dict[str, list[tuple[str, int]]] = defaultdict(list)
-    for grp, stratum, count in group_meta:
-        by_stratum[stratum].append((grp, count))
 
-    split_groups: dict[str, set[str]] = {"train": set(), "val": set(), "test": set()}
-    ratios = {"train": 0.70, "val": 0.15, "test": 0.15}
-
-    for stratum in sorted(by_stratum):
-        items = list(by_stratum[stratum])
-        order = rng.permutation(len(items))
-        items = [items[i] for i in order]
-        items.sort(key=lambda x: -x[1])
-        total_rows = sum(c for _, c in items)
-        counts = {"train": 0, "val": 0, "test": 0}
-        for grp, size in items:
-            best_split = max(
-                ("train", "val", "test"),
-                key=lambda s: (ratios[s] * total_rows - counts[s], ratios[s]),
-            )
-            split_groups[best_split].add(grp)
-            counts[best_split] += size
-
-    assert not (split_groups["train"] & split_groups["val"])
-    assert not (split_groups["train"] & split_groups["test"])
-    assert not (split_groups["val"] & split_groups["test"])
-
-    train_df = public[public["split_group"].isin(split_groups["train"])].reset_index(drop=True)
-    val_df = public[public["split_group"].isin(split_groups["val"])].reset_index(drop=True)
-    test_df = public[public["split_group"].isin(split_groups["test"])].reset_index(drop=True)
-    return train_df, val_df, test_df
+def git_commit() -> str:
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=10,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+    return result.stdout.strip() or "unknown"
 
 
 def eval_binary(y_true, y_pred) -> dict:
@@ -328,7 +311,16 @@ def _category_status(
     for code, name in catalog.items():
         tr_n = train_counts[code]
         te_n = test_counts[code]
-        if tr_n >= MIN_EVALUATED_TRAIN_SUPPORT and te_n >= MIN_EVALUATED_TEST_SUPPORT:
+        if code in EXCLUDED_CATEGORIES:
+            not_evaluated.append(code)
+            status_map[code] = {
+                "name": name,
+                "status": "no evaluada",
+                "train_public_support": tr_n,
+                "test_public_support": te_n,
+                "reason": EXCLUDED_CATEGORIES[code],
+            }
+        elif tr_n >= MIN_EVALUATED_TRAIN_SUPPORT and te_n >= MIN_EVALUATED_TEST_SUPPORT:
             evaluated.append(code)
             status_map[code] = {
                 "name": name,
@@ -355,17 +347,25 @@ def train(
     dataset: Path = ROOT / "data/vulnerabilities.csv",
     output: Path = ROOT / "models",
     reports: Path = ROOT / "reports",
+    splits: Path = ROOT / "data/splits.csv",
+    seed: int = SEED,
 ) -> dict:
+    dataset = Path(dataset)
+    output = Path(output)
+    reports = Path(reports)
+    splits = Path(splits)
     df = pd.read_csv(dataset).fillna("")
-    is_synth = df["synthetic"].astype(str).str.lower().isin(["true", "1"])
-    is_teacher = df["provenance"] == "Dataset profesor (muestra deduplicada)"
-    public = df[~is_synth & ~is_teacher].copy().reset_index(drop=True)
-    teacher = df[is_teacher].copy()
-    synthetic = df[is_synth].copy()
-
-    public_train, public_validation, public_test = group_stratified_split(public, SEED)
-    extra = pd.concat([teacher, synthetic], ignore_index=True)
-    train_frame = pd.concat([public_train, extra], ignore_index=True)
+    manifest = load_or_create_splits(df, splits, seed=seed)
+    split_summary = validate_splits(df, manifest)
+    train_frame, public_validation, public_test = split_frames(df, manifest)
+    train_only = is_train_only(train_frame)
+    public_train = train_frame[~train_only].reset_index(drop=True)
+    extra = train_frame[train_only].reset_index(drop=True)
+    public = pd.concat(
+        [public_train, public_validation, public_test], ignore_index=True
+    )
+    teacher = extra[extra["provenance"] == "Dataset profesor (muestra deduplicada)"]
+    synthetic = extra[extra["synthetic"].astype(str).str.lower().isin(["true", "1"])]
 
     # 1. Ajuste y comparación de clasificadores binarios sobre el conjunto de validación.
     val_vec = make_vectorizer()
@@ -553,11 +553,18 @@ def train(
             str(k): int(v) for k, v in public_test["language"].value_counts().items()
         },
         "split": (
-            "70/15/15 estratificado por fuente/lenguaje/categoría y agrupado por split_group "
-            "(cero fuga de archivos de regla o casos entre train, validation y test); "
-            "muestras sintéticas y del docente solo en entrenamiento."
+            "70/15/15 estratificado por fuente/lenguaje/categoría y agrupado por split_group; "
+            "la asignación se carga desde data/splits.csv y no comparte códigos entre "
+            "particiones. Muestras sintéticas y del docente solo en entrenamiento."
         ),
-        "seed": SEED,
+        "splits": split_summary,
+        "split_manifest": str(splits),
+        "dataset_sha256": file_sha256(dataset),
+        "splits_sha256": file_sha256(splits),
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "git_commit": git_commit(),
+        "excluded_categories": EXCLUDED_CATEGORIES,
+        "seed": seed,
         "selection_criteria": {
             "binary": "Mayor F1 macro en validación con desempate por recall de la clase vulnerable.",
             "multilabel": "Mayor F1 macro en categorías activas de validación con desempate por F1 micro (ajustando hiperparámetros y umbral).",
@@ -655,6 +662,12 @@ def train(
             "Semgrep Community Rules + teacher sample + controlled config pairs"
         ),
         "sklearn_version": sklearn.__version__,
+        "dataset_sha256": file_sha256(dataset),
+        "splits_sha256": file_sha256(splits),
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "seed": seed,
+        "excluded_categories": EXCLUDED_CATEGORIES,
+        "category_status": {"owasp": owasp_status, "api": api_status},
     }
     joblib.dump(bundle, output / "vulnminer.joblib", compress=3)
     (reports / "assessment.json").write_text(
@@ -748,5 +761,19 @@ def train(
     return metrics
 
 
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Entrena, evalúa y serializa los modelos de VULNMINER"
+    )
+    parser.add_argument("--dataset", type=Path, default=ROOT / "data/vulnerabilities.csv")
+    parser.add_argument("--models", type=Path, default=ROOT / "models")
+    parser.add_argument("--reports", type=Path, default=ROOT / "reports")
+    parser.add_argument("--splits", type=Path, default=ROOT / "data/splits.csv")
+    parser.add_argument("--seed", type=int, default=SEED)
+    args = parser.parse_args()
+    train(args.dataset, args.models, args.reports, args.splits, args.seed)
+    return 0
+
+
 if __name__ == "__main__":
-    train()
+    raise SystemExit(main())

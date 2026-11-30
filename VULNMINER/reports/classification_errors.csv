@@ -70,7 +70,7 @@ public class BenchmarkCase extends HttpServlet {
                                 + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
                                 + ""' and secure flag set to: false"");
     }
-}",vulnerable,614,safe,0.1952454690476097,false_negative
+}",vulnerable,614,safe,0.19930100121761252,false_negative
 BenchmarkTest00403,OWASP Benchmark Java 1.2,Java,"import java.io.IOException;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -132,7 +132,110 @@ public class BenchmarkCase extends HttpServlet {
                                 + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
                                 + ""' and secure flag set to: false"");
     }
-}",vulnerable,614,safe,0.27487117905406244,false_negative
+}",vulnerable,614,safe,0.2811816379458726,false_negative
+BenchmarkTest00618,OWASP Benchmark Java 1.2,Java,"import java.io.IOException;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+@WebServlet(value = ""/case/BenchmarkCase"")
+public class BenchmarkCase extends HttpServlet {
+
+    private static final long serialVersionUID = 1L;
+
+    @Override
+    public void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        doPost(request, response);
+    }
+
+    @Override
+    public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        org.owasp.benchmark.helpers.SeparateClassRequest scr =
+                new org.owasp.benchmark.helpers.SeparateClassRequest(request);
+        String param = scr.getTheParameter(""BenchmarkCase"");
+        if (param == null) param = """";
+
+        String bar;
+ 
+        int num = 196;
+        if ((500 / 42) + num > 200) bar = param;
+        else bar = ""This should never happen"";
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+        try {
+            java.util.Properties benchmarkprops = new java.util.Properties();
+            benchmarkprops.load(
+                    this.getClass().getClassLoader().getResourceAsStream(""benchmark.properties""));
+            String algorithm = benchmarkprops.getProperty(""cryptoAlg2"", ""AES/ECB/PKCS5Padding"");
+            javax.crypto.Cipher c = javax.crypto.Cipher.getInstance(algorithm);
+ 
+            javax.crypto.SecretKey key = javax.crypto.KeyGenerator.getInstance(""AES"").generateKey();
+            c.init(javax.crypto.Cipher.ENCRYPT_MODE, key);
+ 
+            byte[] input = {(byte) '?'};
+            Object inputParam = bar;
+            if (inputParam instanceof String) input = ((String) inputParam).getBytes();
+            if (inputParam instanceof java.io.InputStream) {
+                byte[] strInput = new byte[1000];
+                int i = ((java.io.InputStream) inputParam).read(strInput);
+                if (i == -1) {
+                    response.getWriter()
+                            .println(
+                                    ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                    return;
+                }
+                input = java.util.Arrays.copyOf(strInput, i);
+            }
+            byte[] result = c.doFinal(input);
+
+            java.io.File fileTarget =
+                    new java.io.File(
+                            new java.io.File(org.owasp.benchmark.helpers.Utils.TESTFILES_DIR),
+                            ""passwordFile.txt"");
+            java.io.FileWriter fw =
+                    new java.io.FileWriter(fileTarget, true); // the true will append the new data
+            fw.write(
+                    ""secret_value=""
+                            + org.owasp.esapi.ESAPI.encoder().encodeForBase64(result, true)
+                            + ""\n"");
+            fw.close();
+            response.getWriter()
+                    .println(
+                            ""Sensitive value: '""
+                                    + org.owasp
+                                            .esapi
+                                            .ESAPI
+                                            .encoder()
+                                            .encodeForHTML(new String(input))
+                                    + ""' encrypted and stored<br/>"");
+
+        } catch (java.security.NoSuchAlgorithmException
+                | javax.crypto.NoSuchPaddingException
+                | javax.crypto.IllegalBlockSizeException
+                | javax.crypto.BadPaddingException
+                | java.security.InvalidKeyException e) {
+            response.getWriter()
+                    .println(
+                            ""Problem executing crypto - javax.crypto.Cipher.getInstance(java.lang.String) Test Case"");
+            e.printStackTrace(response.getWriter());
+            throw new ServletException(e);
+        }
+    }
+}",safe,327,vulnerable,0.5152932233775684,false_positive
 BenchmarkTest01108,OWASP Benchmark Java 1.2,Java,"import java.io.IOException;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -262,7 +365,7 @@ public class BenchmarkCase extends HttpServlet {
             return bar;
         }
     } // end innerclass Test
-} // end DataflowThruInnerClass",safe,327,vulnerable,0.7010391371521248,false_positive
+} // end DataflowThruInnerClass",safe,327,vulnerable,0.7453783774733524,false_positive
 BenchmarkTest01546,OWASP Benchmark Java 1.2,Java,"import java.io.IOException;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -312,7 +415,7 @@ public class BenchmarkCase extends HttpServlet {
             return bar;
         }
     } // end innerclass Test
-} // end DataflowThruInnerClass",vulnerable,501,safe,0.4962587536705067,false_negative
+} // end DataflowThruInnerClass",vulnerable,501,safe,0.48608896288642073,false_negative
 BenchmarkTest01580,OWASP Benchmark Java 1.2,Java,"import java.io.IOException;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -411,7 +514,107 @@ public class BenchmarkCase extends HttpServlet {
             return bar;
         }
     } // end innerclass Test
-} // end DataflowThruInnerClass",vulnerable,328,safe,0.2804295859227012,false_negative
+} // end DataflowThruInnerClass",vulnerable,328,safe,0.2653110478796846,false_negative
+BenchmarkTest01781,OWASP Benchmark Java 1.2,Java,"import java.io.IOException;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+@WebServlet(value = ""/case/BenchmarkCase"")
+public class BenchmarkCase extends HttpServlet {
+
+    private static final long serialVersionUID = 1L;
+
+    @Override
+    public void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        doPost(request, response);
+    }
+
+    @Override
+    public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        org.owasp.benchmark.helpers.SeparateClassRequest scr =
+                new org.owasp.benchmark.helpers.SeparateClassRequest(request);
+        String param = scr.getTheValue(""BenchmarkCase"");
+
+        String bar = new Test().doSomething(request, param);
+
+        double value = new java.util.Random().nextDouble();
+        String rememberMeKey = Double.toString(value).substring(2); // Trim off the 0. at the front.
+
+        String user = ""Donna"";
+        String fullClassName = this.getClass().getName();
+        String testCaseNumber =
+                fullClassName.substring(
+                        fullClassName.lastIndexOf('.') + 1 + ""BenchmarkTest"".length());
+        user += testCaseNumber;
+
+        String cookieName = ""rememberMe"" + testCaseNumber;
+
+        boolean foundUser = false;
+        javax.servlet.http.Cookie[] cookies = request.getCookies();
+        if (cookies != null) {
+            for (int i = 0; !foundUser && i < cookies.length; i++) {
+                javax.servlet.http.Cookie cookie = cookies[i];
+                if (cookieName.equals(cookie.getName())) {
+                    if (cookie.getValue().equals(request.getSession().getAttribute(cookieName))) {
+                        foundUser = true;
+                    }
+                }
+            }
+        }
+
+        if (foundUser) {
+            response.getWriter().println(""Welcome back: "" + user + ""<br/>"");
+        } else {
+            javax.servlet.http.Cookie rememberMe =
+                    new javax.servlet.http.Cookie(cookieName, rememberMeKey);
+            rememberMe.setSecure(true);
+            rememberMe.setHttpOnly(true);
+            rememberMe.setDomain(new java.net.URL(request.getRequestURL().toString()).getHost());
+            rememberMe.setPath(request.getRequestURI()); // i.e., set path to JUST this servlet
+ 
+            request.getSession().setAttribute(cookieName, rememberMeKey);
+            response.addCookie(rememberMe);
+            response.getWriter()
+                    .println(
+                            user
+                                    + "" has been remembered with cookie: ""
+                                    + rememberMe.getName()
+                                    + "" whose value is: ""
+                                    + rememberMe.getValue()
+                                    + ""<br/>"");
+        }
+
+        response.getWriter().println(""Weak Randomness Test java.util.Random.nextDouble() executed"");
+    } // end doPost
+
+    private class Test {
+
+        public String doSomething(HttpServletRequest request, String param)
+                throws ServletException, IOException {
+
+            String bar = ""alsosafe"";
+            if (param != null) {
+                java.util.List<String> valuesList = new java.util.ArrayList<String>();
+                valuesList.add(""safe"");
+                valuesList.add(param);
+                valuesList.add(""moresafe"");
+
+                valuesList.remove(0); // remove the 1st safe value
+
+                bar = valuesList.get(1); // get the last 'safe' value
+            }
+
+            return bar;
+        }
+    } // end innerclass Test
+} // end DataflowThruInnerClass",vulnerable,330,safe,0.49139017560570325,false_negative
 BenchmarkTest02296,OWASP Benchmark Java 1.2,Java,"import java.io.IOException;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -530,7 +733,7 @@ public class BenchmarkCase extends HttpServlet {
 
         return bar;
     }
-}",safe,327,vulnerable,0.5114600804380625,false_positive
+}",safe,327,vulnerable,0.5495684830653275,false_positive
 BenchmarkTest02339,OWASP Benchmark Java 1.2,Java,"import java.io.IOException;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -620,7 +823,7 @@ public class BenchmarkCase extends HttpServlet {
 
         return bar;
     }
-}",vulnerable,614,safe,0.2300440093473691,false_negative
+}",vulnerable,614,safe,0.23208508009768147,false_negative
 BenchmarkTest02724,OWASP Benchmark Java 1.2,Java,"import java.io.IOException;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -684,7 +887,7 @@ public class BenchmarkCase extends HttpServlet {
 
         return bar;
     }
-}",safe,501,vulnerable,0.5927531262305885,false_positive
+}",safe,501,vulnerable,0.5725497631627094,false_positive
 BenchmarkTest00096,OWASP Benchmark Python 0.1,Python,"from flask import redirect, url_for, request, make_response, render_template
 from helpers.utils import escape_for_html
 
@@ -720,7 +923,7 @@ def init(app):
 			f'bar is \'{bar}\' and otherarg is \'{otherarg}\''
 		)
 
-		return RESPONSE",vulnerable,79,safe,0.42626886885139587,false_negative
+		return RESPONSE",vulnerable,79,safe,0.4229313399072988,false_negative
 BenchmarkTest00160,OWASP Benchmark Python 0.1,Python,"from flask import redirect, url_for, request, make_response, render_template
 from helpers.utils import escape_for_html
 
@@ -758,7 +961,7 @@ def init(app):
 				f'Error executing statement \'{escape_for_html(bar)}\''
 			)
 
-		return RESPONSE",vulnerable,94,safe,0.4053399068732493,false_negative
+		return RESPONSE",vulnerable,94,safe,0.40519030604687667,false_negative
 BenchmarkTest00205,OWASP Benchmark Python 0.1,Python,"from flask import redirect, url_for, request, make_response, render_template
 from helpers.utils import escape_for_html
 
@@ -813,7 +1016,7 @@ def init(app):
 				f'There was an error reading your XML doc:<br>{escape_for_html(bar)}'
 			)
 
-		return RESPONSE",vulnerable,611,safe,0.38748503255102007,false_negative
+		return RESPONSE",vulnerable,611,safe,0.39156239412695976,false_negative
 BenchmarkTest00207,OWASP Benchmark Python 0.1,Python,"from flask import redirect, url_for, request, make_response, render_template
 from helpers.utils import escape_for_html
 
@@ -865,7 +1068,7 @@ def init(app):
 				f'Error parsing XPath Query: \'{escape_for_html(query)}\''
 			)
 
-		return RESPONSE",vulnerable,643,safe,0.25382182955621796,false_negative
+		return RESPONSE",vulnerable,643,safe,0.2537201378492636,false_negative
 BenchmarkTest00270,OWASP Benchmark Python 0.1,Python,"from flask import redirect, url_for, request, make_response, render_template
 from helpers.utils import escape_for_html
 
@@ -899,7 +1102,7 @@ def init(app):
 				""There was an error loading the configuration""
 			)
 
-		return RESPONSE",vulnerable,502,safe,0.39517749661535956,false_negative
+		return RESPONSE",vulnerable,502,safe,0.43071144194809813,false_negative
 BenchmarkTest00349,OWASP Benchmark Python 0.1,Python,"from flask import redirect, url_for, request, make_response, render_template
 from helpers.utils import escape_for_html
 
@@ -946,7 +1149,7 @@ def init(app):
 			f'shared string is {helpers.utils.sharedstr}'
 		)
 
-		return RESPONSE",safe,502,vulnerable,0.5251234596994127,false_positive
+		return RESPONSE",safe,502,vulnerable,0.5410782039280596,false_positive
 BenchmarkTest00364,OWASP Benchmark Python 0.1,Python,"from flask import redirect, url_for, request, make_response, render_template
 from helpers.utils import escape_for_html
 
@@ -976,7 +1179,7 @@ def init(app):
 			'bar is \'{0[bar]}\' and otherarg is \'{0[otherarg]}\''.format(dict)
 		)
 
-		return RESPONSE",safe,79,vulnerable,0.6379041859658997,false_positive
+		return RESPONSE",safe,79,vulnerable,0.6472334173630837,false_positive
 BenchmarkTest00594,OWASP Benchmark Python 0.1,Python,"from flask import redirect, url_for, request, make_response, render_template
 from helpers.utils import escape_for_html
 
@@ -1025,7 +1228,7 @@ def init(app):
 			secure=True,
 			httponly=True)
 
-		return RESPONSE",safe,614,vulnerable,0.8389195961579057,false_positive
+		return RESPONSE",safe,614,vulnerable,0.8193983563989223,false_positive
 BenchmarkTest00650,OWASP Benchmark Python 0.1,Python,"from flask import redirect, url_for, request, make_response, render_template
 from helpers.utils import escape_for_html
 
@@ -1086,7 +1289,7 @@ def init(app):
 			secure=False,
 			httponly=True)
 
-		return RESPONSE",vulnerable,614,safe,0.47709319350088586,false_negative
+		return RESPONSE",vulnerable,614,safe,0.476031971993814,false_negative
 BenchmarkTest00728,OWASP Benchmark Python 0.1,Python,"from flask import redirect, url_for, request, make_response, render_template
 from helpers.utils import escape_for_html
 
@@ -1126,7 +1329,7 @@ def init(app):
 				f'Error evaluating expression \'{escape_for_html(bar)}\''
 			)
 
-		return RESPONSE",vulnerable,94,safe,0.41222516224970335,false_negative
+		return RESPONSE",vulnerable,94,safe,0.41283754699153513,false_negative
 BenchmarkTest00811,OWASP Benchmark Python 0.1,Python,"from flask import redirect, url_for, request, make_response, render_template
 from helpers.utils import escape_for_html
 
@@ -1172,7 +1375,7 @@ def init(app):
 			secure=True,
 			httponly=True)
 
-		return RESPONSE",safe,614,vulnerable,0.6913784669198751,false_positive
+		return RESPONSE",safe,614,vulnerable,0.6641228401726023,false_positive
 BenchmarkTest00812,OWASP Benchmark Python 0.1,Python,"from flask import redirect, url_for, request, make_response, render_template
 from helpers.utils import escape_for_html
 
@@ -1216,7 +1419,7 @@ def init(app):
 			secure=True,
 			httponly=True)
 
-		return RESPONSE",safe,614,vulnerable,0.7593443116454323,false_positive
+		return RESPONSE",safe,614,vulnerable,0.7413990236328949,false_positive
 BenchmarkTest01040,OWASP Benchmark Python 0.1,Python,"from flask import redirect, url_for, request, make_response, render_template
 from helpers.utils import escape_for_html
 
@@ -1257,7 +1460,7 @@ def init(app):
 				f'{cookie} whose value is: {mysession[cookie]}<br/>'
 			)
 
-		return RESPONSE",vulnerable,330,safe,0.4133462161425401,false_negative
+		return RESPONSE",vulnerable,330,safe,0.3967838927159716,false_negative
 BenchmarkTest01207,OWASP Benchmark Python 0.1,Python,"from flask import redirect, url_for, request, make_response, render_template
 from helpers.utils import escape_for_html
 
@@ -1298,31 +1501,18 @@ def init(app):
 			secure=True,
 			httponly=True)
 
-		return RESPONSE",safe,614,vulnerable,0.8539225849017869,false_positive
-semgrep:dockerfile/security/no-sudo-in-dockerfile.dockerfile:L6,Semgrep Community Rules,Configuration,"FROM ubuntu:20.04
+		return RESPONSE",safe,614,vulnerable,0.8416896269439246,false_positive
+semgrep:java/aws-lambda/security/tainted-sql-string.java:L57,Semgrep Community Rules,Java,"String query = ""SELECT emp_name,emp_mail,manager_id FROM employee WHERE emp_id="" + empid;
+        ResultSet resultSet = statement.executeQuery(query);
 
-ENV DEBIAN_FRONTEND noninteractive
+        System.out.println(""SELECT emp_name,emp_mail,manager_id FROM employee WHERE emp_id="" + empid);
 
-RUN apt-get update && apt-get upgrade -y",safe,250,vulnerable,0.8044857716946949,false_positive
-semgrep:dockerfile/security/no-sudo-in-dockerfile.dockerfile:L9,Semgrep Community Rules,Configuration,"RUN apt-get update && apt-get upgrade -y
+        String foobar = ""'Something'"";",safe,89,vulnerable,0.5978397954081266,false_positive
+semgrep:java/aws-lambda/security/tainted-sql-string.java:L61,Semgrep Community Rules,Java,"System.out.println(""SELECT emp_name,emp_mail,manager_id FROM employee WHERE emp_id="" + empid);
 
-RUN apt-get install -y sudo
-
-RUN useradd -ms /bin/bash newuser
-
-RUN echo ""newuser ALL=(ALL:ALL) NOPASSWD:ALL"" >> /etc/sudoers
-
-USER newuser",safe,250,vulnerable,0.9039932979855466,false_positive
-semgrep:java/java-jwt/security/audit/jwt-decode-without-verify.java:L53,Semgrep Community Rules,Java,"String token = REDACTED
-                .withIssuer(""auth0"")
-                .sign(algorithm);
-            DecodedJWT jwt = JWT.decode(token);
-
-        } catch (JWTCreationException exception){
-            //Invalid Signing configuration / Couldn't convert Claims.
-        }
-
-    }",vulnerable,345,safe,0.4839033530132218,false_negative
+        String foobar = ""'Something'"";
+        String query2 = ""SELECT emp_name,emp_mail,manager_id FROM employee WHERE emp_id="" + foobar;
+        ResultSet resultSet = statement.executeQuery(query2);",safe,89,vulnerable,0.5322535592389748,false_positive
 semgrep:java/jboss/security/seam-log-injection.java:L44,Semgrep Community Rules,Java,"log.info(""Current logged in user : "" + user.getUsername());
     }
 
@@ -1330,76 +1520,137 @@ semgrep:java/jboss/security/seam-log-injection.java:L44,Semgrep Community Rules,
         log.info(""Current logged in user : #0"", user.getUsername());
     }
 
-}",safe,95,vulnerable,0.822620404847835,false_positive
-semgrep:java/lang/security/audit/crypto/use-of-rc4.java:L13,Semgrep Community Rules,Java,"useCipher(Cipher.getInstance(""RC4""));
+}",safe,95,vulnerable,0.7267702377152561,false_positive
+semgrep:java/lang/security/audit/crypto/rsa-no-padding.java:L3,Semgrep Community Rules,Java,"class RSAPadding {
+  public void rsaNoPadding() {
+    Cipher.getInstance(""RSA/NONE/NoPadding"");
   }
 
-  public void ok() {
-    Cipher.getInstance(""AES/CBC/PKCS7PADDING"");
+  public void rsaNoPadding2() {",vulnerable,326,safe,0.2641779865117742,false_negative
+semgrep:java/lang/security/audit/crypto/rsa-no-padding.java:L8,Semgrep Community Rules,Java,"Cipher.getInstance(""RSA/NONE/NoPadding"");
   }
-}",safe,327,vulnerable,0.849771028023343,false_positive
-semgrep:java/lang/security/audit/http-response-splitting.java:L25,Semgrep Community Rules,Java,"response.addCookie(cookie);
+
+  public void rsaNoPadding2() {
+    useCipher(Cipher.getInstance(""RSA/None/NoPadding""));
+  }
+
+  public void rsaPadding() {",vulnerable,326,safe,0.3745299203756436,false_negative
+semgrep:java/lang/security/audit/crypto/rsa-no-padding.java:L13,Semgrep Community Rules,Java,"useCipher(Cipher.getInstance(""RSA/None/NoPadding""));
+  }
+
+  public void rsaPadding() {
+    Cipher.getInstance(""RSA/ECB/OAEPWithMD5AndMGF1Padding"");
+  }
+}",safe,326,vulnerable,0.9812801073127325,false_positive
+semgrep:java/lang/security/audit/crypto/weak-rsa.java:L6,Semgrep Community Rules,Java,"public class WeakRSA {
+
+  static void rsaWeak() {
+    KeyPairGenerator keyGen = KeyPairGenerator.getInstance(""RSA"");
+    keyGen.initialize(512);
+  }
+
+  static void rsaOK() {",vulnerable,326,safe,0.24127132223689565,false_negative
+semgrep:java/lang/security/audit/ldap-injection.java:L123,Semgrep Community Rules,Java,"NamingEnumeration<SearchResult> answers;
+        answers = context6.search(""dc=People,dc=example,dc=com"", ""(uid="" + input + "")"", new Object[0], ctrls);
     }
 
-    private Response safe(String name, Response response) {
-        Cookie cookie = new Cookie(""author"", name);
-        response.addCookie(cookie);
-        return response;
+    public static void moreLdapInjections4(String input) throws NamingException {
+        Properties props = new Properties();
+        props.put(Context.INITIAL_CONTEXT_FACTORY, ""com.sun.jndi.ldap.LdapCtxFactory"");
+        props.put(Context.PROVIDER_URL, ""ldap://ldap.example.com"");
+        props.put(Context.REFERRAL, ""ignore"");
+
+        SearchControls ctrls = new SearchControls();",safe,90,vulnerable,0.8217870349647922,false_positive
+semgrep:java/lang/security/audit/sqli/jpa-sqli.java:L36,Semgrep Community Rules,Java,"}
+
+    public UserEntity getFirstAlt2(EntityManager em) {
+        final String sql = ""select * from Users"";
+        TypedQuery<UserEntity> q = (TypedQuery<UserEntity>) em.createQuery(sql);
+        return q.getSingleResult();
     }
 
-    @RequestMapping(value = ""/{name}/{book}"", method = RequestMethod.POST)
-    @PreAuthorize(Permissions.USER)",safe,113,vulnerable,0.5737326309713437,false_positive
-semgrep:java/lang/security/audit/http-response-splitting.java:L36,Semgrep Community Rules,Java,"@PreAuthorize(Permissions.USER)
-    @ResponseBody
-    public void loadBook(@PathVariable final String name, @PathVariable final String book, HttpServletResponse response) throws APIException {
-        AuthorObj author = AuthorObj.getAuthor(name, book);
-        Cookie cookie = new Cookie(""sess"", ""1234"");
-        response.addCookie(cookie);
+    public void getUserWithNativeQueryUnsafe(EntityManager em, String password) {
+        String sql = ""select * from Users where user = 'admin' and password='""+password+""'"";",safe,89,vulnerable,0.5900483298746101,false_positive
+semgrep:java/lang/security/audit/sqli/jpa-sqli.java:L54,Semgrep Community Rules,Java,"}
+
+    public void getUserWithNativeQuerySafe(EntityManager em) {
+        String sql = ""select * from Users where user = 'admin'"";
+        em.createNativeQuery(sql);",safe,89,vulnerable,0.6243956691071992,false_positive
+semgrep:java/lang/security/audit/sqli/jpa-sqli.java:L58,Semgrep Community Rules,Java,"em.createNativeQuery(sql,""testcode.sqli.UserEntity"");
+        em.createNativeQuery(sql, UserEntity.class);
     }
-}",safe,113,vulnerable,0.7765577941568558,false_positive
-semgrep:java/lang/security/audit/md5-used-as-password.java:L60,Semgrep Community Rules,Java,"String salt = RandomUtil.createSalt();
-        MessageDigest md = MessageDigest.getInstance(""SHA-256"");
-        md.update(user.getPassword());
+}",safe,89,vulnerable,0.7155305298838187,false_positive
+semgrep:java/lang/security/audit/tainted-cmd-from-http-request.java:L312,Semgrep Community Rules,Java,"} else {
+            argList.add(""sh"");
+            argList.add(""-c"");
+        }
+        argList.add(""echo "" + ""param"");
 
-        user.setPassword(md.digest(), salt);
+        ProcessBuilder pb = new ProcessBuilder();
 
-        user.setValidateCode(Md5Util.encode(user.getEmail(), """"));
-        user.setSalt(salt);
-        service.addUser(user);
-        return new Result<>(user);
-    }",safe,327,vulnerable,0.547811741602204,false_positive
-semgrep:java/lang/security/audit/ognl-injection.java:L32,Semgrep Community Rules,Java,"public void unsafeOgnlReflectionProvider3(String input, OgnlTextParser reflectionProvider) throws IntrospectionException, ReflectionException {
-        reflectionProvider.evaluate( input );
+        pb.command(argList);
+
+        try {",safe,78,vulnerable,0.8198391352056471,false_positive
+semgrep:java/lang/security/audit/xss/no-direct-response-writer.java:L75,Semgrep Community Rules,Java,"response.setHeader(""X-XSS-Protection"", ""0"");
+        Object[] obj = { ""a"", bar};
+        // NOTE: see comment at start of file
+        response.getWriter().printf(java.util.Locale.US,""Formatted like: %1$s and %2$s."",obj);
+    }  // end doPost
+
+    private static String doSomething(HttpServletRequest request, String param) throws ServletException, IOException {
+
+        String bar = ""safe!"";",vulnerable,79,safe,0.129550523201229,false_negative
+semgrep:java/lang/security/audit/xss/no-direct-response-writer.java:L131,Semgrep Community Rules,Java,"if (inputParam instanceof java.io.InputStream) {
+                byte[] strInput = new byte[1000];
+                int i = ((java.io.InputStream) inputParam).read(strInput);
+                if (i == -1) {
+                    response.getWriter().println(
+""This input source requires a POST, not a GET. Incompatible UI for the InputStream source.""
+);
+                    return;
+                }
+                input = java.util.Arrays.copyOf(strInput, i);
+            }",safe,79,vulnerable,0.8595212621232574,false_positive
+semgrep:java/lang/security/audit/xss/no-direct-response-writer.java:L215,Semgrep Community Rules,Java,"response.setHeader(""X-XSS-Protection"", ""0"");
+        Object[] obj = {""a"", bar};
+        // NOTE: see comment at start of file
+        response.getWriter().printf(java.util.Locale.US, ""Formatted like: %1$s and %2$s."", obj);
+    } // end doPost
+
+    private static String doSomething(HttpServletRequest request, String param)
+            throws ServletException, IOException {
+
+        String bar = ""safe!"";",vulnerable,79,safe,0.12705140134425202,false_negative
+semgrep:java/lang/security/audit/xxe/documentbuilderfactory-external-general-entities-true.java:L19,Semgrep Community Rules,Java,"class BadDocumentBuilderFactory{
+    public void BadXMLInputFactory() throws  ParserConfigurationException {
+        DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
+        dbf.setFeature(""http://xml.org/sax/features/external-general-entities"" , true);
+    }
+}
+
+class GoodSAXParserFactory {
+    public void GoodSAXParserFactory() throws  ParserConfigurationException {
+        SAXParserFactory spf = SAXParserFactory.newInstance();",vulnerable,611,safe,0.2754015069072465,false_negative
+semgrep:java/lang/security/audit/xxe/saxparserfactory-disallow-doctype-decl-missing.java:L61,Semgrep Community Rules,Java,"private static SAXParserFactory spf = SAXParserFactory.newInstance();
+
+    static {
+        spf.setFeature(""http://apache.org/xml/features/disallow-doctype-decl"", true);
+        spf.newSAXParser();
     }
 
-    public void safeOgnlReflectionProvider1(OgnlReflectionProvider reflectionProvider, Class type) throws IntrospectionException, ReflectionException {
-        String input = ""thisissafe"";
-        reflectionProvider.getGetMethod(type, input);
-    }",safe,94,vulnerable,0.7673783053419844,false_positive
-semgrep:java/lang/security/audit/sqli/hibernate-sqli.java:L29,Semgrep Community Rules,Java,"criteria.add(Restrictions.sqlRestriction(""param1  = ? and param2 = "" + input,new String[] {input}, new Type[] {StandardBasicTypes.STRING}));
+}
 
-        criteria.add(Restrictions.sqlRestriction(""test=1234""));
-
-        final String localSafe = ""where id=1337"";",safe,89,vulnerable,0.7272645919135116,false_positive
-semgrep:java/lang/security/audit/sqli/hibernate-sqli.java:L40,Semgrep Community Rules,Java,"session.createSQLQuery(localSql);
-
-        criteria.add(Restrictions.sqlRestriction(""param1  = ?"",input, StandardBasicTypes.STRING));",safe,89,vulnerable,0.6279423622691691,false_positive
-semgrep:java/lang/security/audit/sqli/hibernate-sqli.java:L42,Semgrep Community Rules,Java,"criteria.add(Restrictions.sqlRestriction(""param1  = ?"",input, StandardBasicTypes.STRING));
-        criteria.add(Restrictions.sqlRestriction(""param1  = ? and param2 = ?"", new String[] {input}, new Type[] {StandardBasicTypes.STRING}));
-
+class BadSAXParserFactoryStatic {",safe,611,vulnerable,0.5028981957431801,false_positive
+semgrep:java/lang/security/audit/xxe/saxparserfactory-disallow-doctype-decl-missing.java:L93,Semgrep Community Rules,Java,"} else {
+            spf = newFactory();
+        }
+        spf.setFeature(""http://apache.org/xml/features/disallow-doctype-decl"", true);
+        spf.newSAXParser();
     }
-}",safe,89,vulnerable,0.6808237477146546,false_positive
-semgrep:java/lang/security/audit/tainted-ldapi-from-http-request.java:L337,Semgrep Community Rules,Java,"Object[] filters = new Object[] {""The streetz 4 Ms bar""};
-            // System.out.println(""Filter "" + filter);
-            boolean found = false;
-            javax.naming.NamingEnumeration<javax.naming.directory.SearchResult> results =
-                    ctx.search(base, filter, filters, sc);
-            while (results.hasMore()) {
-                javax.naming.directory.SearchResult sr =
-                        (javax.naming.directory.SearchResult) results.next();
-                javax.naming.directory.Attributes attrs = sr.getAttributes();
 
-                javax.naming.directory.Attribute attr = attrs.get(""uid"");",safe,90,vulnerable,0.708700320009029,false_positive
+    private SAXParserFactory newFactory(){
+        return SAXParserFactory.newInstance();
+    }",safe,611,vulnerable,0.5921209366202369,false_positive
 semgrep:java/lang/security/do-privileged-use.java:L5,Semgrep Community Rules,Java,"import java.security.*;
 
 public class NoReturnNoException {
@@ -1410,7 +1661,23 @@ public class NoReturnNoException {
             System.loadLibrary(""awt"");
             return null; // nothing to return
         }
-    }",vulnerable,269,safe,0.2936120181922644,false_negative
+    }",vulnerable,269,safe,0.26383937556966014,false_negative
+semgrep:java/lang/security/do-privileged-use.java:L19,Semgrep Community Rules,Java,"MyAction mya = new MyAction();
+
+        // Become privileged:
+        AccessController.doPrivileged(mya);
+
+        // Anonymous class",vulnerable,269,safe,0.4484078479525838,false_negative
+semgrep:java/lang/security/do-privileged-use.java:L23,Semgrep Community Rules,Java,"AccessController.doPrivileged(mya);
+
+        // Anonymous class
+        AccessController.doPrivileged(new PrivilegedAction<Void>() {
+            public Void run() {
+                // Privileged code goes here, for example:
+                System.loadLibrary(""awt"");
+                return null; // nothing to return
+            }
+        });",vulnerable,269,safe,0.47980246163608237,false_negative
 semgrep:java/lang/security/do-privileged-use.java:L33,Semgrep Community Rules,Java,"}
         });
 
@@ -1421,19 +1688,9 @@ semgrep:java/lang/security/do-privileged-use.java:L33,Semgrep Community Rules,Ja
                 System.loadLibrary(""awt"");
                 return null; // nothing to return
             }
-        );",vulnerable,269,safe,0.3125619063284865,false_negative
-semgrep:java/lang/security/insecure-jms-deserialization.java:L59,Semgrep Community Rules,Java,"Object o = msg.getObject(); // variant 1 : calling getObject method directly on an ObjectMessage object
-                logger.info(""o="" + o);
-
-                Income income = (Income) msg.getObject(); // variant 2 : calling getObject method and casting to a custom class
-                logger.info(""Message is : "" + income);
-
-                isb.StoreIncome(income);
-            } else {
-                logger.error(""onMessage received an invalid message type"");
-            }",vulnerable,502,safe,0.41340906741582933,false_negative
+        );",vulnerable,269,safe,0.2778480667492409,false_negative
 semgrep:java/spring/security/audit/spring-actuator-fully-enabled.properties:L3,Semgrep Community Rules,Configuration,"foo=bar
-management.endpoints.web.exposure.include=*",vulnerable,200,safe,0.3980984214744902,false_negative
+management.endpoints.web.exposure.include=*",vulnerable,200,safe,0.4393991565037162,false_negative
 semgrep:java/spring/security/audit/spring-csrf-disabled.java:L37,Semgrep Community Rules,Java,"public class WebSecurityConfigOK extends WebSecurityConfigurerAdapter {
     @Override
     protected void configure(HttpSecurity http) throws Exception {
@@ -1443,29 +1700,33 @@ semgrep:java/spring/security/audit/spring-csrf-disabled.java:L37,Semgrep Communi
                 .anyRequest().authenticated()
                 .and()
             .formLogin()
-                .loginPage(""/login"")",safe,352,vulnerable,0.8242192249301993,false_positive
-semgrep:java/spring/security/injection/tainted-system-command.java:L233,Semgrep Community Rules,Java,"public static void test2(@RequestParam String input) {
-        String latlonCoords = input;
-        Runtime rt = Runtime.getRuntime();
-        Process exec = rt.exec(new String[] {
-                ""c:\\path\to\latlon2utm.exe"",
-                latlonCoords }); // safe bc args are seperated
-    }
+                .loginPage(""/login"")",safe,352,vulnerable,0.6877668370685364,false_positive
+semgrep:javascript/angular/security/detect-angular-element-taint.js:L4,Semgrep Community Rules,JavaScript,"var app = angular.module('MyApp', []);
+app.controller('myCtrl', function($scope,$sanitize) {
+    let a = unescape(window.location.href)
+    angular.element('div').html(a)
+    let b = $sanitize(unescape(window.location.href))",vulnerable,79,safe,0.41313426318225116,false_negative
+semgrep:javascript/angular/security/detect-angular-element-taint.js:L7,Semgrep Community Rules,JavaScript,"angular.element('div').html(a)
+    let b = $sanitize(unescape(window.location.href))
+    angular.element('div').html(b)
+    let b = window.location.href",safe,79,vulnerable,0.5274563513561188,false_positive
+semgrep:javascript/angular/security/detect-third-party-angular-translate.js:L5,Semgrep Community Rules,JavaScript,"var app = angular.module('MyApp', []);
+app.controller('myCtrl', function($scope, $sce) {
+    $translateSanitization.useStrategy();
+    var output = 'Hallo <b>{{name}}</b>';
+    $translateProvider.translations('de', {output});",vulnerable,79,safe,0.4602187298509814,false_negative
+semgrep:javascript/angular/security/detect-third-party-angular-translate.js:L7,Semgrep Community Rules,JavaScript,"$translateProvider.translations('de', {output});
+    $translateProvider.translations('de', {GREETING: 'Hallo <b>{{name}}</b>'});
 
-    public static void test3(@RequestParam String input) {
-        StringBuilder stringBuilder = new StringBuilder(100);",safe,78,vulnerable,0.8633901567985474,false_positive
-semgrep:javascript/angular/security/detect-angular-open-redirect.js:L14,Semgrep Community Rules,JavaScript,"$window.location.href = input + '/app/logout';
+});",vulnerable,79,safe,0.44794512700111433,false_negative
+semgrep:javascript/audit/detect-replaceall-sanitization.ts:L3,Semgrep Community Rules,TypeScript,"function encodeProductDescription (tableData: any[]) {
+  for (let i = 0; i < tableData.length; i++) {
+    tableData[i].description = tableData[i].description.replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
-     //Data is not coming from user input
-     $location.location.location = test
-     $window.location.href = ""//untatintedredirect""
-   };
-
-});",safe,79,vulnerable,0.8732030282739618,false_positive
-semgrep:javascript/aws-lambda/security/detect-child-process.js:L12,Semgrep Community Rules,JavaScript,"cp.spawnSync(event['cmd']);
-
-    cp.exec('ls')
-};",safe,78,vulnerable,0.8482645743342166,false_positive
+    // ok
+    tableData[i].description = tableData[i].description.replaceAll('<', 'left angle bracket')
+  }
+}",vulnerable,79,safe,0.4945275259606725,false_negative
 semgrep:javascript/aws-lambda/security/dynamodb-request-object.js:L6,Semgrep Community Rules,JavaScript,"var documentClient = new AWS.DynamoDB.DocumentClient();
 
 exports.handler = function(event, context) {
@@ -1475,7 +1736,7 @@ exports.handler = function(event, context) {
     }
     console.log(data);
   });
-}",vulnerable,943,safe,0.3939696128699698,false_negative
+}",vulnerable,943,safe,0.30395772001033045,false_negative
 semgrep:javascript/aws-lambda/security/dynamodb-request-object.js:L17,Semgrep Community Rules,JavaScript,"}
 
 exports.handler = function(event, context) {
@@ -1486,7 +1747,7 @@ exports.handler = function(event, context) {
     }
     console.log(data);
   });
-}",vulnerable,943,safe,0.14573271302780058,false_negative
+}",vulnerable,943,safe,0.09173352638812425,false_negative
 semgrep:javascript/aws-lambda/security/dynamodb-request-object.js:L60,Semgrep Community Rules,JavaScript,"const ddbClient = new DynamoDBClient({ region: 'REGION' });
   const ddbDocClient = DynamoDBDocumentClient.from(ddbClient);
   const params = event.body.params
@@ -1495,16 +1756,31 @@ semgrep:javascript/aws-lambda/security/dynamodb-request-object.js:L60,Semgrep Co
 
 }
 
-exports.handler = function(event, context) {",vulnerable,943,safe,0.30598551889078407,false_negative
+exports.handler = function(event, context) {",vulnerable,943,safe,0.22781012407126602,false_negative
+semgrep:javascript/aws-lambda/security/pg-sqli.js:L39,Semgrep Community Rules,JavaScript,"console.log(query);
+
+  try {
+    console.log(""Trying the query..."");
+    await client.query(query)",vulnerable,89,safe,0.0804133080223545,false_negative
+semgrep:javascript/aws-lambda/security/pg-sqli.js:L41,Semgrep Community Rules,JavaScript,"await client.query(query)
+    await client.query('INSERT INTO messages (body, message) VALUES ($1, $2);', [prettyPrint(event), records[0]])
+    await client.end();
+  } catch (error) {
+    console.log('Could not add row to postgres, soz');
+    console.log(error);
+  }",safe,89,vulnerable,0.5835625131575259,false_positive
 semgrep:javascript/aws-lambda/security/tainted-eval.js:L2,Semgrep Community Rules,JavaScript,"exports.handler = async (event) => {
-    eval('alert')",safe,95,vulnerable,0.719675218190492,false_positive
+    eval('alert')",safe,95,vulnerable,0.5985823563432977,false_positive
+semgrep:javascript/aws-lambda/security/tainted-eval.js:L5,Semgrep Community Rules,JavaScript,"eval('alert')
+
+    eval(event['smth'])",vulnerable,95,safe,0.4930671760891896,false_negative
 semgrep:javascript/aws-lambda/security/tainted-sql-string.js:L19,Semgrep Community Rules,JavaScript,"await client.query(""INSERT INTO messages (body) VALUES ('"" + prettyPrint(event) + ""');"")
 
-    await client.query('INSERT INTO messages (body, message) VALUES ($1, $2);', [prettyPrint(event), records[0]]);",safe,89,vulnerable,0.8130829562380252,false_positive
+    await client.query('INSERT INTO messages (body, message) VALUES ($1, $2);', [prettyPrint(event), records[0]]);",safe,89,vulnerable,0.9293249917637568,false_positive
 semgrep:javascript/aws-lambda/security/tainted-sql-string.js:L22,Semgrep Community Rules,JavaScript,"await client.query('INSERT INTO messages (body, message) VALUES ($1, $2);', [prettyPrint(event), records[0]]);
 
     const query2 = 'INSERT INTO messages ' + '(body, message) VALUES ($1, $2);';
-    await client.query(query2, [prettyPrint(event), records[0]]);",safe,89,vulnerable,0.7015437334312098,false_positive
+    await client.query(query2, [prettyPrint(event), records[0]]);",safe,89,vulnerable,0.8874605050680303,false_positive
 semgrep:javascript/aws-lambda/security/tainted-sql-string.js:L26,Semgrep Community Rules,JavaScript,"const query2 = 'INSERT INTO messages ' + '(body, message) VALUES ($1, $2);';
     await client.query(query2, [prettyPrint(event), records[0]]);
 
@@ -1514,7 +1790,7 @@ semgrep:javascript/aws-lambda/security/tainted-sql-string.js:L26,Semgrep Communi
   } catch (error) {
     console.log('Could not add row to postgres, soz');
     console.log(error);
-  }",safe,89,vulnerable,0.6019432462541198,false_positive
+  }",safe,89,vulnerable,0.7875449005889971,false_positive
 semgrep:javascript/express/security/audit/express-jwt-not-revoked.js:L4,Semgrep Community Rules,JavaScript,"var jwt = require('express-jwt');
 var blacklist = require('express-jwt-blacklist');
 
@@ -1524,7 +1800,7 @@ app.get('/ok-protected', jwt({ secret: REDACTED }), function(req, res) {
 });
 
 let configSecret = REDACTED'secret')
-const opts = Object.assign({issuer: 'http://issuer'}, {secret: REDACTED",vulnerable,522,safe,0.2637375419245805,false_negative
+const opts = Object.assign({issuer: 'http://issuer'}, {secret: REDACTED",vulnerable,522,safe,0.3037830982195481,false_negative
 semgrep:javascript/express/security/audit/express-jwt-not-revoked.js:L12,Semgrep Community Rules,JavaScript,"});
 
 let configSecret = REDACTED'secret')
@@ -1532,14 +1808,14 @@ const opts = Object.assign({issuer: 'http://issuer'}, {secret: REDACTED
 app.get('/ok-protected', jwt(opts), function(req, res) {
     if (!req.user.admin) return res.sendStatus(401);
     res.sendStatus(200);
-});",vulnerable,522,safe,0.28821325099664585,false_negative
-semgrep:javascript/express/security/audit/remote-property-injection.js:L21,Semgrep Community Rules,JavaScript,"})
+});",vulnerable,522,safe,0.31493121268606034,false_negative
+semgrep:javascript/express/security/audit/xss/mustache/escape-function-overwrite.js:L22,Semgrep Community Rules,JavaScript,"let html = template.render(blogItem, { });
+}
 
-app.get('/okTest', function(req, res) {
-  var prop = ""$"" + req.query.userControlled
-  myObj[prop] = function() {}
-  res.send('ok')
-})",safe,522,vulnerable,0.5375538603094767,false_positive
+function ok() {
+  const template = require(""mustache"");
+  let html = template.render(blogItem, { });
+}",safe,79,vulnerable,0.713862602182619,false_positive
 semgrep:javascript/express/security/express-xml2json-xxe.js:L9,Semgrep Community Rules,JavaScript,"const port = 3000
 
     app.get('/', (req, res) => {
@@ -1549,7 +1825,7 @@ semgrep:javascript/express/security/express-xml2json-xxe.js:L9,Semgrep Community
     })
 
     app.listen(port, () => console.log(`Example app listening at http://localhost:${port}`))
-}",vulnerable,611,safe,0.1631448568158878,false_negative
+}",vulnerable,611,safe,0.12023484442637006,false_negative
 semgrep:javascript/express/security/express-xml2json-xxe.js:L24,Semgrep Community Rules,JavaScript,"const app = express()
     const port = 3000
 
@@ -1559,14 +1835,7 @@ semgrep:javascript/express/security/express-xml2json-xxe.js:L24,Semgrep Communit
     })
 
     app.listen(port, () => console.log(`Example app listening at http://localhost:${port}`))
-}",vulnerable,611,safe,0.2609008445301434,false_negative
-semgrep:javascript/fbjs/security/audit/insecure-createnodesfrommarkup.js:L3,Semgrep Community Rules,JavaScript,"function ok1() {
-  createNodesFromMarkup('<div></div', function () {
-    handleIt();
-  })
-}
-
-function bad1(input) {",safe,79,vulnerable,0.6404718415091899,false_positive
+}",vulnerable,611,safe,0.2237635023562946,false_negative
 semgrep:javascript/jsonwebtoken/security/audit/jwt-decode-without-verify.js:L4,Semgrep Community Rules,JavaScript,"const jwt = require('jsonwebtoken');
 
 function notOk(token) {
@@ -1575,7 +1844,7 @@ function notOk(token) {
   }
 }
 
-function ok(token, key) {",vulnerable,345,safe,0.28702293312058347,false_negative
+function ok(token, key) {",vulnerable,345,safe,0.23896050118577494,false_negative
 semgrep:javascript/jsonwebtoken/security/audit/jwt-decode-without-verify.js:L19,Semgrep Community Rules,JavaScript,"}
 }
 
@@ -1584,7 +1853,16 @@ const ok2 = (token, key) => {
   if (jwt.verify(token, true).param === true) {
     console.log('token is valid');
   }
-};",safe,345,vulnerable,0.7849990675325723,false_positive
+};",safe,345,vulnerable,0.6541915943404298,false_positive
+semgrep:javascript/jsonwebtoken/security/audit/jwt-decode-without-verify.jsx:L4,Semgrep Community Rules,JavaScript,"const jwt = require('jsonwebtoken');
+
+const bad = (token) => {
+  if (jwt.decode(token, true).param === true) {
+    console.log('token is valid');
+  }
+};
+
+const ok = (token, key) => {",vulnerable,345,safe,0.48957170703625,false_negative
 semgrep:javascript/jsonwebtoken/security/audit/jwt-decode-without-verify.jsx:L11,Semgrep Community Rules,JavaScript,"}
 };
 
@@ -1593,7 +1871,7 @@ const ok = (token, key) => {
   if (jwt.decode(token, true).param === true) {
     console.log('token is valid');
   }
-};",safe,345,vulnerable,0.7381464969189765,false_positive
+};",safe,345,vulnerable,0.5765548407547971,false_positive
 semgrep:javascript/jsonwebtoken/security/audit/jwt-exposed-data.js:L14,Semgrep Community Rules,JavaScript,"});
 });
 
@@ -1603,7 +1881,7 @@ User.findOne({name: req.body.name}, function(err, user){
     return token;
 });
 
-User.findOne({name: req.body.name}, function(err, user){",safe,522,vulnerable,0.6641226849251622,false_positive
+User.findOne({name: req.body.name}, function(err, user){",safe,522,vulnerable,0.6747572083154824,false_positive
 semgrep:javascript/jsonwebtoken/security/audit/jwt-exposed-data.js:L21,Semgrep Community Rules,JavaScript,"return token;
 });
 
@@ -1611,14 +1889,14 @@ User.findOne({name: req.body.name}, function(err, user){
     const {name, email} = user
     var token = REDACTED, email}, key, {expiresIn: 60*60*10});
     return token;
-});",safe,522,vulnerable,0.5784633851787641,false_positive
+});",safe,522,vulnerable,0.5959168945362243,false_positive
 semgrep:javascript/jsonwebtoken/security/jwt-none-alg.js:L10,Semgrep Community Rules,JavaScript,"console.log(payload);
     });
 }
 
 const jwt = require(""jsonwebtoken"");
 const secret = 'REDACTED';
-const payload = jwt.verify('token-here', secret, { algorithms: ['RS256', 'HS256'] });",safe,327,vulnerable,0.9124848218809208,false_positive
+const payload = jwt.verify('token-here', secret, { algorithms: ['RS256', 'HS256'] });",safe,327,vulnerable,0.8420793907368764,false_positive
 semgrep:javascript/lang/security/audit/detect-non-literal-fs-filename.js:L20,Semgrep Community Rules,JavaScript,"}
 
 function test3(fileName) {
@@ -1629,7 +1907,7 @@ function test3(fileName) {
   });
 }
 
-function okTest1(data) {",vulnerable,22,safe,0.28356554124469935,false_negative
+function okTest1(data) {",vulnerable,22,safe,0.2138810891605264,false_negative
 semgrep:javascript/lang/security/audit/prototype-pollution/prototype-pollution-loop.js:L55,Semgrep Community Rules,JavaScript,"const segs = split(prop);
   const last = segs.pop();
   while (segs.length) {
@@ -1640,7 +1918,7 @@ semgrep:javascript/lang/security/audit/prototype-pollution/prototype-pollution-l
 }
 
 function okTest1(name) {
-  if (name.indexOf('.') === -1) {",vulnerable,915,safe,0.2097268733538193,false_negative
+  if (name.indexOf('.') === -1) {",vulnerable,915,safe,0.21861026916348,false_negative
 semgrep:javascript/lang/security/audit/prototype-pollution/prototype-pollution-loop.js:L83,Semgrep Community Rules,JavaScript,"name = name.split('.');
 
   const length = name.length;
@@ -1648,16 +1926,23 @@ semgrep:javascript/lang/security/audit/prototype-pollution/prototype-pollution-l
     config = config[i];
   }
   return this;
-}",safe,915,vulnerable,0.6933077082126557,false_positive
+}",safe,915,vulnerable,0.7351355613102301,false_positive
 semgrep:javascript/lang/security/audit/spawn-shell-true.js:L3,Semgrep Community Rules,JavaScript,"const {exec, spawnSync} = require('child_process');
 
-const ls = spawn('ls', ['-lh', '/usr'], {shell:true});",vulnerable,78,safe,0.3462040791384542,false_negative
+const ls = spawn('ls', ['-lh', '/usr'], {shell:true});",vulnerable,78,safe,0.3120858828062546,false_negative
 semgrep:javascript/lang/security/audit/spawn-shell-true.js:L6,Semgrep Community Rules,JavaScript,"const ls = spawn('ls', ['-lh', '/usr'], {shell:true});
 
-const pid = spawnSync('ls', ['-lh', '/usr'], {shell: '/bin/sh'});",vulnerable,78,safe,0.2534339125761132,false_negative
-semgrep:javascript/lang/security/detect-eval-with-expression.js:L4,Semgrep Community Rules,JavaScript,"eval('alert')
+const pid = spawnSync('ls', ['-lh', '/usr'], {shell: '/bin/sh'});",vulnerable,78,safe,0.18794162749237467,false_negative
+semgrep:javascript/lang/security/audit/sqli/node-mysql-sqli.js:L8,Semgrep Community Rules,JavaScript,"async function test2(req,res,next) {
 
-window.eval('alert')",safe,95,vulnerable,0.6633927866204105,false_positive
+    var createStmt = 'create temporary table ' + req.body.foo + '_jointemp (temp_seq int, '+ a + ' varchar(100)); ';
+  // diff rule
+  await conn.query(createStmt);
+
+}
+async function test1(input) {
+  var secretsManager = new AWS.SecretsManager();
+  var secretId = REDACTED;",safe,89,vulnerable,0.9685384184088883,false_positive
 semgrep:javascript/lang/security/insecure-object-assign.js:L9,Semgrep Community Rules,JavaScript,"}
 
 function test2(untrustedInput) {
@@ -1667,7 +1952,7 @@ function test2(untrustedInput) {
 }
 
 function okTest1() {
-  const jsonData = JSON.parse('{""one"": 1}')",vulnerable,601,safe,0.48784006065076996,false_negative
+  const jsonData = JSON.parse('{""one"": 1}')",vulnerable,601,safe,0.46674946795216427,false_negative
 semgrep:javascript/sequelize/security/audit/sequelize-tls-disabled-cert-validation.js:L58,Semgrep Community Rules,JavaScript,"// Example for postgresql
 module.exports = {
 
@@ -1677,89 +1962,66 @@ module.exports = {
     dialect: ""postgres"",
     host: ""127.0.0.1"",
   }
-};",safe,94,vulnerable,0.6591268564785059,false_positive
-semgrep:javascript/xml2json/security/audit/xml2json-xxe.js:L2,Semgrep Community Rules,JavaScript,"function test1(body) {
-    const xml2json = require('xml2json')
-    const result = xml2json.toJson(body, { object: true, arrayNotation: true })
-    return result
+};",safe,94,vulnerable,0.6360325161399271,false_positive
+semgrep:javascript/vm2/security/audit/vm2-code-injection.js:L48,Semgrep Community Rules,JavaScript,"}
+  };
+
+  const nodeVM = new NodeVM({timeout: 40 * 1000, sandbox});
+  const script = new VMScript(`console.log(${input})`)
+  return nodeVM.run(script)
 }
 
-function okTest1() {",vulnerable,611,safe,0.4790802598715187,false_negative
-semgrep:python/aws-lambda/security/dynamodb-filter-injection.py:L23,Semgrep Community Rules,Python,"client = boto3.client('dynamodb')
+async function okTest1(code) {
+  code = `
+    console.log(""Hello world"")",vulnerable,94,safe,0.3750728680156991,false_negative
+semgrep:python/aws-lambda/security/mysql-sqli.py:L13,Semgrep Community Rules,Python,"def lambda_handler(event, context):
+    publicIP=event[""queryStringParameters""][""publicIP""]
+    sql = """"""UPDATE `EC2ServerPublicIP` SET %s = '%s' WHERE %s = %d"""""" % (""publicIP"",publicIP,""ID"", 1)
+    mydbCursor.execute(sql)",vulnerable,89,safe,0.42241074904719306,false_negative
+semgrep:python/aws-lambda/security/sqlalchemy-sqli.py:L45,Semgrep Community Rules,Python,"def handler(event, context):
+    logger.debug(""connecting to db..."")
+    with engine.connect() as connection:
+        try:
+            connection.execute(f""SELECT * FROM foobar WHERE id = '{event['id']}'"")",vulnerable,89,safe,0.41815630384795943,false_negative
+semgrep:python/cryptography/security/insecure-cipher-mode-ecb.py:L12,Semgrep Community Rules,Python,"mode = ECB(iv)
 
-  client.scan(
-    Select = 'ALL_ATTRIBUTES', 
-    ScanFilter = event.body.filter
-  )
+# Secure cipher and mode
+cipher = AES.new(key, blockalgo.MODE_CTR, iv)
 
-  client.query(
-    Select = 'ALL_ATTRIBUTES',",vulnerable,943,safe,0.3764601120912701,false_negative
-semgrep:python/aws-lambda/security/tainted-html-response.py:L5,Semgrep Community Rules,Python,"def lambda_handler(event, context):
-	html = f""<div>{event['input']}</div>""
+# Secure mode",safe,327,vulnerable,0.9971816109328968,false_positive
+semgrep:python/django/security/audit/avoid-mark-safe.py:L20,Semgrep Community Rules,Python,"return HttpResponse(template.render({""html_example"": not_actually_safe}, request))
 
-	foo = {
-		""data"": event['foo']
-	}
-	bar(foo)
+def fine(request):
+    template = loader.get_template('contents.html')
+    fine = mark_safe(
+        """"""
+        <div>
+            <p>Contents!</p>
+        </div>
+        """"""
+    )",safe,79,vulnerable,0.7001477602616084,false_positive
+semgrep:python/django/security/audit/avoid-mark-safe.py:L32,Semgrep Community Rules,Python,"return HttpResponse(template.render({""html_example"": fine}, request))
 
-	result = {
-		""statusCode"": 200,",safe,79,vulnerable,0.8780613047469775,false_positive
-semgrep:python/aws-lambda/security/tainted-html-response.py:L12,Semgrep Community Rules,Python,"bar(foo)
+def not_really_safe(request):
+    template = loader.get_template('contents.html')
+    this_is_ok = format_html(
+        """"""
+        <div>
+            <p>Contents! {}</p>
+        </div>
+        """""",
+        request.POST.get(""contents"")",safe,79,vulnerable,0.7467421180487616,false_positive
+semgrep:python/django/security/audit/query-set-extra.py:L10,Semgrep Community Rules,Python,"Entry.objects.update().extra()
 
-	result = {
-		""statusCode"": 200,
-		""body"": html,
-		""headers"": {
-			""Content-Type"": ""text/html""
-		}
-	}
-	return result",vulnerable,79,safe,0.22755980351523722,false_negative
-semgrep:python/cryptography/security/empty-aes-key.py:L4,Semgrep Community Rules,Python,"from Crypto.Ciphers import AES
+Entry.objects.filter().update().extra()",vulnerable,89,safe,0.4429181019874135,false_negative
+semgrep:python/django/security/audit/query-set-extra.py:L13,Semgrep Community Rules,Python,"Entry.objects.filter().update().extra()
 
-def bad1():
-    cipher = AES.new("""", AES.MODE_CFB, iv)
-    msg = iv + cipher.encrypt(b'Attack at dawn')
+Entry.objects.get({}).filter().update().extra()",vulnerable,89,safe,0.475557989216924,false_negative
+semgrep:python/django/security/audit/raw-query.py:L14,Semgrep Community Rules,Python,"# OK
+RawSQL(""testing"")
 
-def ok1(key):",vulnerable,327,safe,0.4925528314261875,false_negative
-semgrep:python/cryptography/security/insecure-hash-algorithms-md5.py:L7,Semgrep Community Rules,Python,"hashes.MD5()
-hashes.SHA256()",safe,327,vulnerable,0.5559513453966239,false_positive
-semgrep:python/cryptography/security/insufficient-dsa-key-size.fixed.py:L8,Semgrep Community Rules,Python,"dsa.generate_private_key(key_size=2048,
-                         backend=backends.default_backend())
-
-dsa.generate_private_key(2048,
-                         backend=backends.default_backend())",safe,326,vulnerable,0.5997761544960443,false_positive
-semgrep:python/distributed/security.fixed.py:L54,Semgrep Community Rules,Python,"security = Security(
-                tls_client_key=self.tls_key,
-                tls_client_cert=self.tls_cert,
-                tls_ca_file=self.tls_ca,
-                require_encryption=True,
-            )
-        else:
-            security = None
-
-        self.client = distributed.Client(self.cluster_address, security=security)
-        self.futures = {}",vulnerable,319,safe,0.2594530099819726,false_negative
-semgrep:python/distributed/security.py:L54,Semgrep Community Rules,Python,"security = Security(
-                tls_client_key=self.tls_key,
-                tls_client_cert=self.tls_cert,
-                tls_ca_file=self.tls_ca,
-                require_encryption=False,
-            )
-        else:
-            security = None
-
-        self.client = distributed.Client(self.cluster_address, security=security)
-        self.futures = {}",vulnerable,319,safe,0.4214493337350601,false_negative
-semgrep:python/django/security/audit/custom-expression-as-sql.py:L34,Semgrep Community Rules,Python,"if self.has_condition:
-            self.sql_template = self.conditional_template
-            self.extra['condition'] = self._condition_as_sql(qn, connection)
-
-        return super(SqlAggregate, self).as_sql(qn, connection)
-
-    @property
-    def has_condition(self):
-        # Warning: bool(QuerySet) will hit the database
-        return self.condition is not None",vulnerable,89,safe,0.43755570743264427,false_negative
+from django.db.models.expressions import RawSQL
+queryset.annotate(val=RawSQL(""select col from sometable where othercol = %s"", (someparam,)))",vulnerable,89,safe,0.38043117479472344,false_negative
 semgrep:python/django/security/audit/unvalidated-password.fixed.py:L27,Semgrep Community Rules,Python,"try:
         validate_password(password)
     except ValidationError as e:
@@ -1769,7 +2031,7 @@ semgrep:python/django/security/audit/unvalidated-password.fixed.py:L27,Semgrep C
 
     user_profile.assertIsNotNone(EmailAuthBackend().authenticate(username=user_profile.example_email('hamlet'), password=REDACTED
 
-def other(user_profile: UserProfile) -> None:",safe,521,vulnerable,0.6303233777598005,false_positive
+def other(user_profile: UserProfile) -> None:",safe,521,vulnerable,0.5846997312669339,false_positive
 semgrep:python/django/security/audit/unvalidated-password.fixed.py:L61,Semgrep Community Rules,Python,"user = UserModel._default_manager.get_by_natural_key(username)
         except UserModel.DoesNotExist:
             # Run the default password hasher once to reduce the timing
@@ -1777,64 +2039,100 @@ semgrep:python/django/security/audit/unvalidated-password.fixed.py:L61,Semgrep C
             UserModel().set_password(password)
         else:
             if user.check_password(password) and self.user_can_authenticate(user):
-                return user",safe,521,vulnerable,0.6671047751140692,false_positive
-semgrep:python/django/security/audit/xss/context-autoescape-off.fixed.py:L14,Semgrep Community Rules,Python,"# adapted from https://github.com/mpirnat/lets-be-bad-guys/blob/7cbf11014bfc6dc9e199dc0b8a64e4597bc2338f/badguys/vulnerable/views.py#L95
-
-def file_access(request):
-    msg = request.GET.get('msg', '')
-    return render(request, 'vulnerable/injection/file_access.html',
-            {'msg': msg})
-
-## 03 - XSS
-
-def xss_form(request):",safe,79,vulnerable,0.7236839913025204,false_positive
+                return user",safe,521,vulnerable,0.655862412329747,false_positive
 semgrep:python/django/security/audit/xss/direct-use-of-httpresponse.py:L13,Semgrep Community Rules,Python,"def search_certificates(request):
     user_filter = request.GET.get(""user"", """")
     if not user_filter:
         return HttpResponseBadRequest(""user was not given"")
 
     user = User.objects.get(Q(email=user_filter) | Q(username=user_filter))
-    if user.DoesNotExist:",safe,79,vulnerable,0.8643319765655573,false_positive
+    if user.DoesNotExist:",safe,79,vulnerable,0.8110014075558896,false_positive
 semgrep:python/django/security/audit/xss/direct-use-of-httpresponse.py:L32,Semgrep Community Rules,Python,"return HttpResponse('', status=204)
             return HttpResponse(_res)
         return manageNoEngine()
     except Exception as e:
         return genericApiException(e, engines[uid])
     finally:
-        engines[uid].stoppable = False",vulnerable,79,safe,0.3065744465440396,false_negative
+        engines[uid].stoppable = False",vulnerable,79,safe,0.4795415218402451,false_negative
 semgrep:python/django/security/audit/xss/direct-use-of-httpresponse.py:L53,Semgrep Community Rules,Python,"""This view can not handle method {0}\n"".format(request.method), status=405
         )
 
 def endpoint():
     return HttpResponse(json.dumps({ 'status': 'ERROR', 'error': str(e) }), content_type='text/json')
 
-def dangerous_endpoint():",safe,79,vulnerable,0.6206810582593899,false_positive
-semgrep:python/django/security/audit/xss/direct-use-of-httpresponse.py:L58,Semgrep Community Rules,Python,"return HttpResponse(json.dumps({ 'status': 'ERROR', 'error': str(e) }), content_type='text/json')
+def dangerous_endpoint():",safe,79,vulnerable,0.6926846729424977,false_positive
+semgrep:python/django/security/audit/xss/filter-with-is-safe.py:L19,Semgrep Community Rules,Python,")
 
-def dangerous_endpoint():
-    return HttpResponse(json.dumps({ 'status': 'ERROR', 'error': str(e) }), content_type='text/html')",vulnerable,79,safe,0.39194667805830324,false_negative
-semgrep:python/django/security/audit/xss/html-magic-method.py:L10,Semgrep Community Rules,Python,"# cf. https://github.com/django/django/blob/d17b380653da5f95885ce53468fe7aac60672841/tests/utils_tests/test_safestring.py#L8
-class customescape(str):
-    def __html__(self):
-        # Implement specific and wrong escaping in order to be able to detect
-        # when it runs.
-        return self.replace('<', '<<').replace('>', '>>')
+register = template.Library()
 
-class someotherclass(str):",vulnerable,79,safe,0.12467222129165577,false_negative
-semgrep:python/django/security/globals-as-template-context.py:L15,Semgrep Community Rules,Python,"# adapted from https://github.com/mpirnat/lets-be-bad-guys/blob/7cbf11014bfc6dc9e199dc0b8a64e4597bc2338f/badguys/vulnerable/views.py#L95
+@register.filter(is_safe=True)
+def ordinal(value):
+    """"""
+    Convert an integer to its ordinal as a string. 1 is '1st', 2 is '2nd',
+    3 is '3rd', etc. Works for any integer.
+    """"""
+    try:",vulnerable,79,safe,0.2513332322696167,false_negative
+semgrep:python/django/security/audit/xss/filter-with-is-safe.py:L60,Semgrep Community Rules,Python,"value = templates[value % 10].format(value)
+    # Mark value safe so i18n does not break with <sup> or <sub> see #19988
+    return mark_safe(value)
 
-def file_access(request):
-    msg = request.GET.get('msg', '')
-    return render(request, 'vulnerable/injection/file_access.html',
-            {'msg': msg})
+@register.filter(is_safe=True)
+def intcomma(value, use_l10n=True):
+    """"""
+    Convert an integer to a string containing commas every three digits.
+    For example, 3000 becomes '3,000' and 45000 becomes '45,000'.
+    """"""
+    if use_l10n:",vulnerable,79,safe,0.47744394562873843,false_negative
+semgrep:python/django/security/audit/xss/filter-with-is-safe.py:L98,Semgrep Community Rules,Python,"(33, lambda number: ngettext('%(value)s decillion', '%(value)s decillion', number)),
+    (100, lambda number: ngettext('%(value)s googol', '%(value)s googol', number)),
+)
 
-def bad1(request):",safe,96,vulnerable,0.8319015512418659,false_positive
-semgrep:python/django/security/injection/command/command-injection-os-system.py:L19,Semgrep Community Rules,Python,"url = request.GET['url']
-    os.system(""nslookup "" + url)
+@register.filter(is_safe=False)
+def intword(value):
+    """"""
+    Convert a large integer to a friendly text representation. Works best
+    for numbers over 1 million. For example, 1000000 becomes '1.0 million',
+    1200000 becomes '1.2 million' and '1200000000' becomes '1.2 billion'.
+    """"""",safe,79,vulnerable,0.7711373553169414,false_positive
+semgrep:python/django/security/audit/xss/filter-with-is-safe.py:L125,Semgrep Community Rules,Python,"'value': defaultfilters.floatformat(new_value, 1),
+            }
+    return value
 
-def ok(request):
-    url = request.GET['url']
-    os.system(""echo 'hello'"")",safe,78,vulnerable,0.6350799902419878,false_positive
+@register.filter(is_safe=True)
+def apnumber(value):
+    """"""
+    For numbers 1-9, return the number spelled out. Otherwise, return the
+    number. This follows Associated Press style.
+    """"""
+    try:",vulnerable,79,safe,0.3504636104229958,false_negative
+semgrep:python/django/security/audit/xss/filter-with-is-safe.py:L144,Semgrep Community Rules,Python,"# Perform the comparison in the default time zone when USE_TZ = True
+# (unless a specific time zone has been applied with the |timezone filter).
+@register.filter(expects_localtime=True)
+def naturalday(value, arg=None):
+    """"""
+    For date values that are tomorrow, today or yesterday compared to
+    present day return representing string. Otherwise, return a string
+    formatted according to settings.DATE_FORMAT.
+    """"""",safe,79,vulnerable,0.6616863132278938,false_positive
+semgrep:python/django/security/audit/xss/filter-with-is-safe.py:L171,Semgrep Community Rules,Python,"# This filter doesn't require expects_localtime=True because it deals properly
+# with both naive and aware datetimes. Therefore avoid the cost of conversion.
+@register.filter
+def naturaltime(value):
+    """"""
+    For date and time values show how many seconds, minutes, or hours ago
+    compared to current timestamp return representing string.
+    """"""
+    return NaturalTimeFormatter.string_for(value)",safe,79,vulnerable,0.771812445559587,false_positive
+semgrep:python/django/security/audit/xss/global-autoescape-off.fixed.py:L60,Semgrep Community Rules,Python,"ROOT_URLCONF = 'config.urls'
+
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [str(BASE_DIR.joinpath('templates'))], # new
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.debug',",safe,79,vulnerable,0.8505625268485123,false_positive
 semgrep:python/django/security/injection/mass-assignment.py:L7,Semgrep Community Rules,Python,"# Test cases borrowed from https://gist.github.com/jsocol/3217262
 
 def create_whatzit(request):
@@ -1842,7 +2140,7 @@ def create_whatzit(request):
     return render(request, 'created.html')
 
 def update_whatzit(request, id):
-    whatzit = Whatzit.objects.filter(pk=id)",vulnerable,915,safe,0.2206031631973547,false_negative
+    whatzit = Whatzit.objects.filter(pk=id)",vulnerable,915,safe,0.27865844754760044,false_negative
 semgrep:python/django/security/injection/mass-assignment.py:L13,Semgrep Community Rules,Python,"return render(request, 'created.html')
 
 def update_whatzit(request, id):
@@ -1851,7 +2149,16 @@ def update_whatzit(request, id):
     whatzit.save()
     return render(request, 'saved.html')
 
-def good_whatzit(request):",vulnerable,915,safe,0.17325700250800616,false_negative
+def good_whatzit(request):",vulnerable,915,safe,0.25994601490782515,false_negative
+semgrep:python/django/security/injection/mass-assignment.py:L19,Semgrep Community Rules,Python,"whatzit.save()
+    return render(request, 'saved.html')
+
+def good_whatzit(request):
+    Whatzit.objects.create(
+        name=request.POST.get('name'),
+        dob=request.POST.get('dob')
+    )
+    return render(request, 'created.html')",safe,915,vulnerable,0.5305178723440597,false_positive
 semgrep:python/django/security/injection/path-traversal/path-traversal-file-name.py:L40,Semgrep Community Rules,Python,"print(""foo"")
 
 def post3(request, format=None):
@@ -1862,7 +2169,7 @@ def post3(request, format=None):
       connect = connect_init(host)
       commands = ""find %s -name '*.log'"" % (app_log_path)
       result = connect.run(commands).stdout
-      res = []",safe,22,vulnerable,0.7826849076611622,false_positive
+      res = []",safe,22,vulnerable,0.6882176241233411,false_positive
 semgrep:python/django/security/injection/path-traversal/path-traversal-file-name.py:L57,Semgrep Community Rules,Python,"except:
       print(""foo"")
 
@@ -1871,32 +2178,55 @@ def post4(request, format=None):
     host = request.data['host']
     commands = ""find %s -name ."" % (filename)
     result = subprocess.check_output(commands)
-    logging.info(""{} ran command: {}"".format(host, commands))",safe,22,vulnerable,0.9297793253050709,false_positive
-semgrep:python/flask/security/audit/debug-enabled.py:L14,Semgrep Community Rules,Python,"app.run()
+    logging.info(""{} ran command: {}"".format(host, commands))",safe,22,vulnerable,0.912031041757759,false_positive
+semgrep:python/django/security/injection/sql/sql-injection-using-db-cursor-execute.py:L8,Semgrep Community Rules,Python,"cursor.execute(f""SELECT foo FROM bar WHERE baz = {request.data.get('baz')}"")
+      cursor.execute(""SELECT foo FROM bar WHERE baz = %s"" % request.data.get('baz'))",vulnerable,89,safe,0.3363208163810988,false_negative
+semgrep:python/django/security/injection/sql/sql-injection-using-db-cursor-execute.py:L10,Semgrep Community Rules,Python,"cursor.execute(""SELECT foo FROM bar WHERE baz = %s"" % request.data.get('baz'))
+      cursor.execute(""SELECT foo FROM bar WHERE baz = %s"".format(request.data.get('baz')))
+      row = cursor.fetchone()
+  return row
 
-def env():
-    app.run(""0.0.0.0"", debug=os.environ.get(""DEBUG"", False))
+def fetch_name_1(request):",vulnerable,89,safe,0.4255584983933984,false_negative
+semgrep:python/django/security/injection/sql/sql-injection-using-db-cursor-execute.py:L16,Semgrep Community Rules,Python,"row = cursor.fetchone()
+  return row
 
-if __name__ == ""__main__"":",safe,489,vulnerable,0.792589864729017,false_positive
+def fetch_name_1(request):
+  baz = request.data.get(""baz"")
+  with connection.cursor() as cursor:
+      cursor.execute(f""UPDATE bar SET foo = 1 WHERE baz = {baz}"")
+      cursor.execute(f""SELECT foo FROM bar WHERE baz = {baz}"")
+      row = cursor.fetchone()
+  return row",vulnerable,89,safe,0.3553773013258438,false_negative
+semgrep:python/django/security/injection/sql/sql-injection-using-db-cursor-execute.py:L25,Semgrep Community Rules,Python,"row = cursor.fetchone()
+  return row
+
+def fetch_name_2(request):
+  baz = request.data.get(""baz"")
+  with connection.cursor() as cursor:
+      cursor.execute(""SELECT foo FROM bar WHERE baz = %s"" % baz)
+      row = cursor.fetchone()
+  return row
+
+def fetch_name_3(request):",vulnerable,89,safe,0.4635332584243297,false_negative
 semgrep:python/flask/security/xss/audit/explicit-unescape-with-markup.py:L17,Semgrep Community Rules,Python,"search_query = '""""'
 
     playlist = request.args.get('p')
     if playlist:
         playlist = Markup('""{0}""').format(playlist.replace('\""', '\\\""').strip())
     else:
-        playlist = '""""'",safe,79,vulnerable,0.9301301725631675,false_positive
+        playlist = '""""'",safe,79,vulnerable,0.9180327420899843,false_positive
 semgrep:python/flask/security/xss/audit/explicit-unescape-with-markup.py:L33,Semgrep Community Rules,Python,"@app.route('/markupsafe')
 def markupsafe_test():
     search_query = request.args.get('q')
-    playlist = Markup(""<i>empty</i>"")",safe,79,vulnerable,0.9409617211999086,false_positive
-semgrep:python/jwt/security/jwt-none-alg.py:L9,Semgrep Community Rules,Python,"encoded = jwt.encode({'some': 'payload'}, None, algorithm='none')
-    return encoded
+    playlist = Markup(""<i>empty</i>"")",safe,79,vulnerable,0.926017205980292,false_positive
+semgrep:python/jinja2/security/audit/missing-autoescape-disabled.fixed.py:L19,Semgrep Community Rules,Python,"Environment(loader=templateLoader, load=templateLoader, autoescape=something)
 
-def bad2(encoded):
-    jwt.decode(encoded, None, algorithms=['none'])
-    return encoded
+templateEnv = jinja2.Environment(autoescape=False, loader=templateLoader )",safe,116,vulnerable,0.7883003622377874,false_positive
+semgrep:python/jinja2/security/audit/missing-autoescape-disabled.fixed.py:L23,Semgrep Community Rules,Python,"templateEnv = jinja2.Environment(autoescape=False, loader=templateLoader )
 
-def ok(secret_key):",vulnerable,327,safe,0.4376332815228276,false_negative
+Environment(loader=templateLoader,
+            load=templateLoader,
+            autoescape=False)",safe,116,vulnerable,0.8672889618202807,false_positive
 semgrep:python/lang/security/audit/conn_recv.py:L7,Semgrep Community Rules,Python,"rx = multiprocessing.connection.Client(('localhost', 12345)).recv()
 
 connection = multiprocessing.connection.Client(
@@ -1904,79 +2234,72 @@ connection = multiprocessing.connection.Client(
 )
 
 output = {}
-connection.send(output)",vulnerable,502,safe,0.3527524202050895,false_negative
-semgrep:python/lang/security/audit/dangerous-asyncio-shell-audit.py:L29,Semgrep Community Rules,Python,"transport.close()
+connection.send(output)",vulnerable,502,safe,0.41013142219344223,false_negative
+semgrep:python/lang/security/audit/mako-templates-detected.py:L10,Semgrep Community Rules,Python,"template.Template(""hern"")
+Template(""hello"")",vulnerable,79,safe,0.28278605744090785,false_negative
+semgrep:python/lang/security/audit/paramiko/paramiko-exec-command.py:L13,Semgrep Community Rules,Python,"client.exec_command(""ls -r /"")
 
-def vuln2(shell_command):
-    with AsyncEventLoop() as loop:
-        proc = loop.run_until_complete(asyncio.subprocess.create_subprocess_shell(shell_command))
-        loop.run_until_complete(proc.wait())
+client.exec_command(user_input)
 
-def ok1():
-    shell_command = 'echo ""Hello world""'
+client2 = client.SSHClient()
+client2.connect(""somehost"")",vulnerable,78,safe,0.22533712129937758,false_negative
+semgrep:python/lang/security/audit/paramiko/paramiko-exec-command.py:L22,Semgrep Community Rules,Python,"client2.exec_command(""ls -r /"")
 
-    with AsyncEventLoop() as loop:",vulnerable,78,safe,0.4640357230912205,false_negative
-semgrep:python/lang/security/audit/dangerous-testcapi-run-in-subinterp-audit.py:L13,Semgrep Community Rules,Python,"support.run_in_subinterp(payload)
+client2.exec_command(user_input)",vulnerable,78,safe,0.40251255607640896,false_negative
+semgrep:python/lang/security/audit/sha224-hash.py:L3,Semgrep Community Rules,Python,"import hashlib
 
-def okTest(payload: str) -> None:
-    _testcapi.run_in_subinterp(""print('Hello world')"")",safe,95,vulnerable,0.502635818344558,false_positive
-semgrep:python/lang/security/audit/formatted-sql-query.py:L38,Semgrep Community Rules,Python,"str_query = ""SELECT first_name, last_name, username FROM customer WHERE username = '%s';"".format(search_term)
-                    # mycust = Customer.query.filter_by(username = search_term).first()
-                    # return jsonify({'Customer': mycust.username, 'First Name': mycust.first_name}),200
+hashlib.sha224(b""1"")",vulnerable,327,safe,0.02687423430323169,false_negative
+semgrep:python/lang/security/audit/sha224-hash.py:L6,Semgrep Community Rules,Python,"hashlib.sha224(b""1"")
 
-                    search_query = db.engine.execute(str_query)
-                    for result in search_query:
-                        results.append(list(result))
-                    print(results)
-                    return jsonify(results),200
-                except Exception as e:
-                    template = '''<html>",vulnerable,89,safe,0.4444364976687198,false_negative
-semgrep:python/lang/security/audit/insecure-transport/ftplib/use-ftp-tls.py:L5,Semgrep Community Rules,Python,"import ftplib
-import ssl
-
-def bad():
-    ftpc = ftplib.FTP(""example.com"", ""user"", ""pass"")
-
-def ok():",vulnerable,319,safe,0.4608155607999914,false_negative
-semgrep:python/lang/security/audit/insecure-transport/ssl/no-set-ciphers.py:L7,Semgrep Community Rules,Python,"context = ssl.create_default_context()
-
-# cf. https://stackoverflow.com/questions/49774366/how-to-set-ciphers-in-ssl-python-socket
-cipher = 'DHE-RSA-AES128-SHA:DHE-RSA-AES256-SHA:ECDHE-ECDSA-AES128-GCM-SHA256'
-context.set_ciphers(cipher)",vulnerable,326,safe,0.36276909725631573,false_negative
-semgrep:python/lang/security/audit/insecure-transport/ssl/no-set-ciphers.py:L10,Semgrep Community Rules,Python,"context.set_ciphers(cipher)
-
-print(context.get_ciphers())",safe,326,vulnerable,0.8028115706958382,false_positive
+hashlib.sha3_224(b""1"")",vulnerable,327,safe,0.012767480801811617,false_negative
 semgrep:python/lang/security/deserialization/avoid-unsafe-ruamel.py:L12,Semgrep Community Rules,Python,"y3 = YAML(typ='safe')
 
-y3 = YAML(typ='unsafe')",vulnerable,502,safe,0.08255947975856609,false_negative
+y3 = YAML(typ='unsafe')",vulnerable,502,safe,0.08070502483760283,false_negative
 semgrep:python/lang/security/deserialization/avoid-unsafe-ruamel.py:L15,Semgrep Community Rules,Python,"y3 = YAML(typ='unsafe')
 
-y4 = YAML(typ='base')",vulnerable,502,safe,0.3537511524338051,false_negative
-semgrep:python/lang/security/insecure-uuid-version.py:L18,Semgrep Community Rules,Python,"uuid = uuid1() 
-
-import uuid
-def unrelated_function():
-    uuid = uuid4()",safe,330,vulnerable,0.842140952486892,false_positive
+y4 = YAML(typ='base')",vulnerable,502,safe,0.3556270354257293,false_negative
 semgrep:python/lang/security/unverified-ssl-context.py:L4,Semgrep Community Rules,Python,"import ssl
 import httplib.client
 
 context = ssl.create_default_context()
-conn = httplib.client.HTTPSConnection(""123.123.21.21"", context=context)",safe,295,vulnerable,0.7485268174803636,false_positive
-semgrep:python/lang/security/use-defused-xml-parse.fixed.py:L2,Semgrep Community Rules,Python,"def bad(input_string):
-    import xml",safe,611,vulnerable,0.9006517278518118,false_positive
-semgrep:python/lang/security/use-defused-xml-parse.fixed.py:L4,Semgrep Community Rules,Python,"import xml
-    from xml.etree import ElementTree
-    tree = ElementTree.parse('country_data.xml')
-    root = tree.getroot()",safe,611,vulnerable,0.8138622124250195,false_positive
-semgrep:python/lang/security/use-defused-xml-parse.fixed.py:L15,Semgrep Community Rules,Python,"import defusedxml
-    from defusedxml.etree import ElementTree
-    tree = ElementTree.parse('country_data.xml')
-    root = tree.getroot()",safe,611,vulnerable,0.8540084358636282,false_positive
-semgrep:python/lang/security/use-defused-xml-parse.fixed.py:L20,Semgrep Community Rules,Python,"from defusedxml.etree import ElementTree
-    tree = ElementTree.parse('country_data.xml')
-    root = tree.getroot()
+conn = httplib.client.HTTPSConnection(""123.123.21.21"", context=context)",safe,295,vulnerable,0.7082827326646571,false_positive
+semgrep:python/pycryptodome/security/insecure-hash-algorithm-md2.py:L14,Semgrep Community Rules,Python,"from Cryptodome.Hash import MD5 as pycryptodomex_md5
+from Cryptodome.Hash import SHA as pycryptodomex_sha
+from Crypto.Hash import SHA3_256
 
-    tree = ElementTree.parse(input_string)",safe,611,vulnerable,0.8310768731576107,false_positive
+h_obj = SHA3_256.new()
+h_obj.update(b'Some data')
+print(h_obj.hexdigest())",safe,327,vulnerable,0.9951930352168586,false_positive
+semgrep:python/pyramid/security/sqlalchemy-sql-injection.py:L72,Semgrep Community Rules,Python,"@view_config(route_name='home_ok1', renderer='my_app:templates/mytemplate.jinja2')
+def my_ok_home1(request):
+    try:
+        query = request.dbsession.query(models.MyModel)
+        one = query.filter(models.MyModel.name == 'one').one()
+    except SQLAlchemyError:
+        return Response(""Database error"", content_type='text/plain', status=500)
+    return {'one': one, 'project': 'my_proj'}
+
+@view_config(route_name='home_ok2', renderer='my_app:templates/mytemplate.jinja2')
+def my_ok_home2(request):",safe,89,vulnerable,0.5238285927070745,false_positive
+semgrep:python/pyramid/security/sqlalchemy-sql-injection.py:L83,Semgrep Community Rules,Python,"def my_ok_home2(request):
+    try:
+        param = request.params['foo']
+        query = request.dbsession.query(models.MyModel)
+        one = query.filter(""oops{}"".bindparams(param)).one()
+    except SQLAlchemyError:
+        return Response(""Database error"", content_type='text/plain', status=500)
+    return {'one': one, 'project': 'my_proj'}
+
+def not_a_view(something):
+    try:",safe,89,vulnerable,0.5411628570118974,false_positive
+semgrep:python/pyramid/security/sqlalchemy-sql-injection.py:L93,Semgrep Community Rules,Python,"def not_a_view(something):
+    try:
+        foo = something.params['foo']
+        query = something.dbsession.query(models.MyModel)
+        one = query.filter(""{}"".format(foo)).one()
+    except SQLAlchemyError:
+        return Response(""Database error"", content_type='text/plain', status=500)
+    return {'one': one, 'project': 'my_proj'}",safe,89,vulnerable,0.5697992988691423,false_positive
 semgrep:yaml/argo/security/argo-workflow-parameter-command-injection.test.yaml:L115,Semgrep Community Rules,Configuration,"env:
           name: MESSAGE
           value: ""{{inputs.parameters.message}}""
@@ -1987,78 +2310,70 @@ semgrep:yaml/argo/security/argo-workflow-parameter-command-injection.test.yaml:L
       inputs:
         parameters:
         - name: message
-      container:",safe,78,vulnerable,0.8902813641785454,false_positive
+      container:",safe,78,vulnerable,0.9312763657608115,false_positive
 semgrep:yaml/argo/security/argo-workflow-parameter-command-injection.test.yaml:L128,Semgrep Community Rules,Configuration,"env:
           - name: MESSAGE
             value: ""{{inputs.parameters.message}}""
         command: [sh, -c]
-        args: [""echo result was: $MESSAGE""]",safe,78,vulnerable,0.7899052634949449,false_positive
+        args: [""echo result was: $MESSAGE""]",safe,78,vulnerable,0.850363995077529,false_positive
 semgrep:yaml/docker-compose/security/no-new-privileges.test.yaml:L3,Semgrep Community Rules,Configuration,"version: ""3.9""
 services:
   web:
-    image: nginx:alpine",vulnerable,732,safe,0.37763310549023515,false_negative
+    image: nginx:alpine",vulnerable,732,safe,0.35032416292898266,false_negative
 semgrep:yaml/docker-compose/security/no-new-privileges.test.yaml:L6,Semgrep Community Rules,Configuration,"web:
     image: nginx:alpine
   worker:
     image: my-worker-image:latest
     security_opt:
-      - label:user:testuser",vulnerable,732,safe,0.3825979207258963,false_negative
-semgrep:yaml/github-actions/security/secrets-inherit.test.yaml:L10,Semgrep Community Rules,Configuration,"jobs:
-  call-reusable-inherit:
-    uses: octo-org/example-repo/.github/workflows/reusable.yml@main
-    secrets: REDACTED
+      - label:user:testuser",vulnerable,732,safe,0.3837661736880328,false_negative
+semgrep:yaml/github-actions/security/gha-workflow-env-secret.test.yaml:L9,Semgrep Community Rules,Configuration,"branches: [develop]
 
-  call-reusable-inherit-no-with:
-    uses: ./.github/workflows/local-reusable.yml",vulnerable,250,safe,0.16938024330729368,false_negative
-semgrep:yaml/github-actions/security/secrets-inherit.test.yaml:L15,Semgrep Community Rules,Configuration,"secrets: REDACTED
+# TP: workflow-level env exposes secret to all jobs
+env:
+  TOKEN: ${{ secrets.MY_TOKEN }}
 
-  call-reusable-inherit-no-with:
-    uses: ./.github/workflows/local-reusable.yml
-    secrets: REDACTED
-
-  call-reusable-inherit-with-inputs:
-    uses: octo-org/example-repo/.github/workflows/reusable.yml@v1
-    with:
-      config-path: .github/labeler.yml",vulnerable,250,safe,0.15703488236968738,false_negative
-semgrep:yaml/github-actions/security/secrets-inherit.test.yaml:L22,Semgrep Community Rules,Configuration,"call-reusable-inherit-with-inputs:
-    uses: octo-org/example-repo/.github/workflows/reusable.yml@v1
-    with:
-      config-path: .github/labeler.yml
-    secrets: REDACTED
-
-  call-reusable-explicit-secrets:
-    uses: octo-org/example-repo/.github/workflows/reusable.yml@main",vulnerable,250,safe,0.23832652939396642,false_negative
-semgrep:yaml/kubernetes/security/allow-privilege-escalation-no-securitycontext.fixed.test.yaml:L10,Semgrep Community Rules,Configuration,"- securityContext:
-        allowPrivilegeEscalation: false
-      name: nginx
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # TN: job-level env — inside jobs, not workflow-level
+    env:",vulnerable,732,safe,0.28777408057292997,false_negative
+semgrep:yaml/kubernetes/security/run-as-non-root-container-level.fixed.test.yaml:L29,Semgrep Community Rules,Configuration,"- name: nginx
+      image: nginx
+    - name: postgres
+      image: postgres
+      securityContext:
+        runAsNonRoot: true #:
+        runAsUser: 1000
+        runAsGroup: 3000
+        fsGroup: 2000
+    - name: haproxy
+      image: haproxy",vulnerable,250,safe,0.17776581304236155,false_negative
+semgrep:yaml/kubernetes/security/run-as-non-root-container-level.test.yaml:L29,Semgrep Community Rules,Configuration,"- name: nginx
       image: nginx
     - name: postgres
       image: postgres
       securityContext:
         runAsUser: 1000
         runAsGroup: 3000
-        fsGroup: 2000",safe,732,vulnerable,0.7052867193956014,false_positive
-semgrep:yaml/kubernetes/security/allow-privilege-escalation-no-securitycontext.fixed.test.yaml:L17,Semgrep Community Rules,Configuration,"securityContext:
+        fsGroup: 2000
+    - name: haproxy
+      image: haproxy",vulnerable,250,safe,0.11239287819283222,false_negative
+semgrep:yaml/kubernetes/security/run-as-non-root-security-context-pod-level.test.yaml:L41,Semgrep Community Rules,Configuration,"---
+apiVersion: v1
+kind: Pod
+spec:
+  securityContext:
+    runAsGroup: 3000
+  containers:
+    - name: nginx
+      image: nginx
+    - name: postgres
+      image: postgres",vulnerable,250,safe,0.31609727315948066,false_negative
+semgrep:yaml/kubernetes/security/writable-filesystem-container.test.yaml:L15,Semgrep Community Rules,Configuration,"securityContext:
         runAsUser: 1000
         runAsGroup: 3000
         fsGroup: 2000
     - name: redis
       image: redis
       securityContext:
-        allowPrivilegeEscalation: true",safe,732,vulnerable,0.6118690989792501,false_positive
-semgrep:yaml/kubernetes/security/allow-privilege-escalation-no-securitycontext.test.yaml:L8,Semgrep Community Rules,Configuration,"- name: nginx
-      image: nginx
-    - name: postgres
-      image: postgres
-      securityContext:
-        runAsUser: 1000
-        runAsGroup: 3000
-        fsGroup: 2000",safe,732,vulnerable,0.6897035688484008,false_positive
-semgrep:yaml/kubernetes/security/writable-filesystem-container.test.yaml:L20,Semgrep Community Rules,Configuration,"- name: redis
-      image: redis
-      securityContext:
-        readOnlyRootFilesystem: false
-    - name: haproxy
-      image: haproxy
-      securityContext:
-        readOnlyRootFilesystem: true",safe,732,vulnerable,0.5571823530783895,false_positive
+        readOnlyRootFilesystem: false",vulnerable,732,safe,0.40630610869920686,false_negative
