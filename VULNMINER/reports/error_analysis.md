@@ -6,64 +6,60 @@ Generado por `scripts/analyze_errors.py` a partir de `reports/assessment.json` y
 
 | Métrica | Valor |
 |---|---|
-| Registros de prueba | 1041 |
-| Exactitud | 0.8665 |
-| F1 macro | 0.8657 |
-| Recall vulnerable | 0.8660 |
-| Errores | 139 |
-| Falsos positivos | 63 |
-| Falsos negativos | 76 |
-| Tasa de error | 0.1335 |
+| Registros de prueba | 1306 |
+| Exactitud | 0.8492 |
+| F1 macro | 0.8467 |
+| Recall vulnerable | 0.8564 |
+| Errores | 197 |
+| Falsos positivos | 90 |
+| Falsos negativos | 107 |
+| Tasa de error | 0.1508 |
 
 ## Errores por lenguaje
 
 | Lenguaje | Soporte | F1 macro | FP | FN | Tasa de error |
 |---|---|---|---|---|---|
-| Configuration | 30 | 0.6652 | 2 | 8 | 0.3333 |
-| JavaScript | 105 | 0.6483 | 15 | 20 | 0.3333 |
+| Scala | 12 | 0.5804 | 3 | 2 | 0.4167 |
+| Configuration | 30 | 0.5971 | 6 | 5 | 0.3667 |
 | TypeScript | 3 | 0.4000 | 0 | 1 | 0.3333 |
-| Python | 406 | 0.8517 | 29 | 31 | 0.1478 |
-| Java | 497 | 0.9334 | 17 | 16 | 0.0664 |
+| PHP | 36 | 0.7243 | 6 | 3 | 0.2500 |
+| JavaScript | 105 | 0.7437 | 12 | 13 | 0.2381 |
+| C# | 17 | 0.7167 | 3 | 1 | 0.2353 |
+| Ruby | 86 | 0.7790 | 12 | 7 | 0.2209 |
+| Go | 70 | 0.6559 | 13 | 2 | 0.2143 |
+| Python | 406 | 0.8325 | 23 | 45 | 0.1675 |
+| Terraform | 41 | 0.6095 | 1 | 4 | 0.1220 |
+| Java | 497 | 0.9294 | 11 | 24 | 0.0704 |
+| Kotlin | 3 | 1.0000 | 0 | 0 | 0.0000 |
 
 ## Errores por procedencia
 
 | Procedencia | Soporte | F1 macro | FP | FN | Tasa de error |
 |---|---|---|---|---|---|
-| Semgrep Community Rules | 449 | 0.7235 | 53 | 62 | 0.2561 |
-| OWASP Benchmark Python 0.1 | 183 | 0.9165 | 6 | 8 | 0.0765 |
-| OWASP Benchmark Java 1.2 | 409 | 0.9755 | 4 | 6 | 0.0244 |
+| Semgrep Community Rules | 714 | 0.7402 | 80 | 89 | 0.2367 |
+| OWASP Benchmark Python 0.1 | 183 | 0.9039 | 6 | 10 | 0.0874 |
+| OWASP Benchmark Java 1.2 | 409 | 0.9706 | 4 | 8 | 0.0293 |
 
 ## CWE con más errores
 
 | CWE | Errores | FP | FN |
 |---|---|---|---|
-| CWE-79 | 26 | 14 | 12 |
-| CWE-89 | 23 | 13 | 10 |
-| CWE-327 | 8 | 6 | 2 |
+| CWE-79 | 25 | 13 | 12 |
+| CWE-89 | 24 | 6 | 18 |
+| CWE-327 | 18 | 13 | 5 |
+| CWE-611 | 14 | 3 | 11 |
+| CWE-94 | 14 | 10 | 4 |
+| CWE-22 | 9 | 5 | 4 |
+| CWE-502 | 8 | 2 | 6 |
 | CWE-614 | 8 | 4 | 4 |
-| CWE-78 | 7 | 3 | 4 |
-| CWE-611 | 6 | 2 | 4 |
-| CWE-502 | 5 | 1 | 4 |
-| CWE-915 | 5 | 2 | 3 |
-| CWE-522 | 4 | 2 | 2 |
-| CWE-326 | 4 | 1 | 3 |
+| CWE-250 | 6 | 3 | 3 |
+| CWE-522 | 5 | 4 | 1 |
 
 ## Ejemplos
 
 ### Falsos positivos
 
-**semgrep:java/lang/security/audit/xxe/saxparserfactory-disallow-doctype-decl-missing.java:L61** · Java · CWE-611 · probabilidad 0.5029
-
-```
-private static SAXParserFactory spf = SAXParserFactory.newInstance();
-
-    static {
-        spf.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-        spf.newSAXParser();
-...
-```
-
-**BenchmarkTest00618** · Java · CWE-327 · probabilidad 0.5153
+**BenchmarkTest00618** · Java · CWE-327 · probabilidad 0.5013
 
 ```
 import java.io.IOException;
@@ -74,48 +70,75 @@ import javax.servlet.http.HttpServletRequest;
 ...
 ```
 
-**semgrep:python/pyramid/security/sqlalchemy-sql-injection.py:L72** · Python · CWE-89 · probabilidad 0.5238
+**BenchmarkTest00349** · Python · CWE-502 · probabilidad 0.5080
 
 ```
-@view_config(route_name='home_ok1', renderer='my_app:templates/mytemplate.jinja2')
-def my_ok_home1(request):
-    try:
-        query = request.dbsession.query(models.MyModel)
-        one = query.filter(models.MyModel.name == 'one').one()
+from flask import redirect, url_for, request, make_response, render_template
+from helpers.utils import escape_for_html
+
+def init(app):
+
 ...
 ```
 
-**semgrep:javascript/angular/security/detect-angular-element-taint.js:L7** · JavaScript · CWE-79 · probabilidad 0.5275
+**semgrep:go/lang/security/audit/xss/no-fprintf-to-responsewriter.go:L30** · Go · CWE-79 · probabilidad 0.5142
 
 ```
-angular.element('div').html(a)
-    let b = $sanitize(unescape(window.location.href))
-    angular.element('div').html(b)
-    let b = window.location.href
+func dirList(w http.ResponseWriter, r *http.Request, f http.File) {
+	dirs, err := f.Readdir(-1)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		fmt.Fprint(w, "Error reading directory")
+...
+```
+
+**semgrep:javascript/jsonwebtoken/security/audit/jwt-decode-without-verify.js:L19** · JavaScript · CWE-345 · probabilidad 0.5273
+
+```
+}
+}
+
+const ok2 = (token, key) => {
+  const value = jwt.decode(token, key).param;
+...
 ```
 
 ### Falsos negativos
 
-**semgrep:javascript/audit/detect-replaceall-sanitization.ts:L3** · TypeScript · CWE-79 · probabilidad 0.4945
+**semgrep:go/aws-lambda/security/tainted-sql-string.go:L57** · Go · CWE-89 · probabilidad 0.4915
 
 ```
-function encodeProductDescription (tableData: any[]) {
-  for (let i = 0; i < tableData.length; i++) {
-    tableData[i].description = tableData[i].description.replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-
-    // ok
+if err != nil {
+		log.Fatal(err)
+	}
+	defer results.Close()
+	_, err = db.Exec(` 
 ...
 ```
 
-**semgrep:javascript/aws-lambda/security/tainted-eval.js:L5** · JavaScript · CWE-95 · probabilidad 0.4931
+**BenchmarkTest01041** · Python · CWE-330 · probabilidad 0.4894
 
 ```
-eval('alert')
+from flask import redirect, url_for, request, make_response, render_template
+from helpers.utils import escape_for_html
 
-    eval(event['smth'])
+def init(app):
+
+...
 ```
 
-**BenchmarkTest01781** · Java · CWE-330 · probabilidad 0.4914
+**semgrep:yaml/kubernetes/security/env/flask-debugging-enabled.test.yaml:L21** · Configuration · CWE-489 · probabilidad 0.4893
+
+```
+valueFrom:
+                secretKeyRef:
+                  name: backend-secrets
+                  key: SQLALCHEMY_DATABASE_URI
+            - name: FLASK_ENV
+...
+```
+
+**BenchmarkTest01781** · Java · CWE-330 · probabilidad 0.4882
 
 ```
 import java.io.IOException;
@@ -123,17 +146,6 @@ import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
-...
-```
-
-**semgrep:javascript/jsonwebtoken/security/audit/jwt-decode-without-verify.jsx:L4** · JavaScript · CWE-345 · probabilidad 0.4896
-
-```
-const jwt = require('jsonwebtoken');
-
-const bad = (token) => {
-  if (jwt.decode(token, true).param === true) {
-    console.log('token is valid');
 ...
 ```
 

@@ -70,9 +70,11 @@ personal.
 
 ## Dataset, entrenamiento y evaluación
 
-El corpus depurado tiene **7.183 registros** (3.904 vulnerables, 3.279 seguros) y
-la partición reproducible está en [`data/splits.csv`](data/splits.csv). Las fuentes
-y la política de limpieza están en [`docs/FUENTES.md`](docs/FUENTES.md).
+El corpus depurado y ampliado tiene **9.312 registros** (5.208 vulnerables,
+4.104 seguros) en **14 lenguajes** y frameworks inferidos; la partición está en
+[`data/splits.csv`](data/splits.csv). Las fuentes, la limpieza y la ampliación
+están en [`docs/FUENTES.md`](docs/FUENTES.md) y
+[`docs/COVERAGE.md`](docs/COVERAGE.md).
 
 ```bash
 # Opcional, solo si se reconstruye el dataset desde las fuentes:
@@ -81,6 +83,7 @@ python scripts/explore.py
 python scripts/train.py
 python scripts/analyze_errors.py
 python scripts/ablation.py --train-no-signals
+python scripts/coverage_report.py
 python scripts/plots.py
 python scripts/build_report.py
 python -m unittest discover -s tests -v
@@ -100,11 +103,11 @@ aproximadamente 9–20 minutos según la CPU. En Google Colab siga
 
 | Tarea | Resultado en prueba |
 |---|---|
-| Clasificación binaria | Accuracy 0,8665 · F1 macro 0,8657 · recall vulnerable 0,8660 |
-| OWASP Top 10:2025 | 6 categorías evaluadas · F1 micro 0,9106 · F1 macro activo 0,8441 |
-| OWASP API Security 2023 | 4 categorías evaluadas · F1 micro 0,7258 · F1 macro activo 0,6786 |
-| Ablación binaria | +0,4170 de F1 macro frente a la línea base de señales |
-| Ablación sin variables estáticas | −0,0308 de F1 macro frente al modelo completo |
+| Clasificación binaria | Accuracy 0,8492 · F1 macro 0,8467 · recall vulnerable 0,8564 |
+| OWASP Top 10:2025 | 6 categorías evaluadas · F1 micro 0,8896 · F1 macro activo 0,8397 |
+| OWASP API Security 2023 | 4 categorías evaluadas · F1 micro 0,7500 · F1 macro activo 0,6543 |
+| Ablación binaria | +0,3810 de F1 macro frente a la línea base de señales |
+| Ablación sin variables estáticas | −0,0200 de F1 macro frente al modelo completo |
 
 `API3:2023` se declara `no evaluada` porque su F1 fue 0,13 en validación y 0,12 en
 prueba; no se presenta una categoría cercana al azar. Los detalles están en
@@ -115,8 +118,10 @@ prueba; no se presenta una categoría cercana al azar. Los detalles están en
 
 La validación externa está en [`docs/VALIDACION_EXTERNA.md`](docs/VALIDACION_EXTERNA.md):
 Spring PetClinic (control seguro) produjo 1 falso positivo; en OWASP crAPI se
-revisó una muestra de 12 de 80 candidatos (6 TP y 6 FP), con 68 pendientes. La
-herramienta es útil como triaje, no como confirmación automática.
+revisó una muestra de 12 de 80 candidatos (6 TP y 6 FP), con 68 pendientes. Es un
+snapshot del modelo anterior a la ampliación; debe revalidarse si se usa el modelo
+actual para afirmar generalización. La herramienta es útil como triaje, no como
+confirmación automática.
 
 ## Demostración
 
@@ -150,6 +155,7 @@ VULNMINER/
 - [`docs/VALIDACION_EXTERNA.md`](docs/VALIDACION_EXTERNA.md) — validación y errores.
 - [`docs/COLAB.md`](docs/COLAB.md) — entrenamiento en Colab.
 - [`docs/GITHUB_ACTIONS.md`](docs/GITHUB_ACTIONS.md) — escaneo de PRs y comentario automático.
+- [`docs/COVERAGE.md`](docs/COVERAGE.md) — lenguajes y frameworks reconocidos/validados.
 - [`docs/INFORME_TECNICO.md`](docs/INFORME_TECNICO.md) — informe consolidado.
 
 ## Pruebas
@@ -159,8 +165,9 @@ python -m unittest discover -s tests -v
 ```
 
 Cubren catálogos, mínimos del dataset, integridad de la partición, cobertura de
-categorías, evidencia/CWE, descubrimiento de servicios con Compose, tecnologías,
-campos obligatorios del reporte y la demostración 5 + 4.
+categorías y lenguajes, evidencia/CWE, descubrimiento de servicios con Compose,
+tecnologías, campos obligatorios del reporte, escaneo de archivos cambiados,
+Markdown de PR y la demostración 5 + 4.
 
 ## Límites
 

@@ -1,0 +1,144 @@
+framework,language,split,label,records
+,JavaScript,train,vulnerable,5
+,Python,train,vulnerable,5
+Angular,TypeScript,train,safe,3
+Angular,TypeScript,train,vulnerable,5
+Bash,Bash,train,safe,8
+Bash,Bash,train,vulnerable,19
+Bash,Bash,val,safe,1
+Bash,Bash,val,vulnerable,4
+C#,C#,test,safe,6
+C#,C#,test,vulnerable,11
+C#,C#,train,safe,53
+C#,C#,train,vulnerable,92
+C#,C#,val,safe,19
+C#,C#,val,vulnerable,21
+Configuration,Configuration,test,safe,11
+Configuration,Configuration,test,vulnerable,18
+Configuration,Configuration,train,safe,55
+Configuration,Configuration,train,vulnerable,126
+Configuration,Configuration,val,safe,12
+Configuration,Configuration,val,vulnerable,33
+Django,Python,test,safe,15
+Django,Python,test,vulnerable,56
+Django,Python,train,safe,45
+Django,Python,train,vulnerable,100
+Django,Python,val,safe,14
+Django,Python,val,vulnerable,31
+Express,JavaScript,test,safe,5
+Express,JavaScript,test,vulnerable,10
+Express,JavaScript,train,safe,48
+Express,JavaScript,train,vulnerable,90
+Express,JavaScript,val,safe,8
+Express,JavaScript,val,vulnerable,19
+Express,TypeScript,train,safe,17
+Express,TypeScript,train,vulnerable,21
+FastAPI,Python,train,safe,1
+FastAPI,Python,train,vulnerable,2
+FastAPI,Python,val,safe,2
+FastAPI,Python,val,vulnerable,2
+Flask,Python,test,safe,6
+Flask,Python,test,vulnerable,11
+Flask,Python,train,safe,66
+Flask,Python,train,vulnerable,149
+Flask,Python,val,safe,2
+Flask,Python,val,vulnerable,12
+Go,Go,test,safe,19
+Go,Go,test,vulnerable,51
+Go,Go,train,safe,124
+Go,Go,train,vulnerable,246
+Go,Go,val,safe,12
+Go,Go,val,vulnerable,58
+Java,Java,test,safe,28
+Java,Java,test,vulnerable,46
+Java,Java,train,safe,138
+Java,Java,train,vulnerable,224
+Java,Java,val,safe,28
+Java,Java,val,vulnerable,52
+Java Servlet,Java,test,safe,198
+Java Servlet,Java,test,vulnerable,211
+Java Servlet,Java,train,safe,925
+Java Servlet,Java,train,vulnerable,990
+Java Servlet,Java,val,safe,198
+Java Servlet,Java,val,vulnerable,214
+JavaScript,JavaScript,test,safe,33
+JavaScript,JavaScript,test,vulnerable,57
+JavaScript,JavaScript,train,safe,159
+JavaScript,JavaScript,train,vulnerable,190
+JavaScript,JavaScript,val,safe,31
+JavaScript,JavaScript,val,vulnerable,50
+Kotlin,Kotlin,test,safe,1
+Kotlin,Kotlin,test,vulnerable,2
+Kotlin,Kotlin,train,safe,15
+Kotlin,Kotlin,train,vulnerable,19
+Kotlin,Kotlin,val,safe,3
+Kotlin,Kotlin,val,vulnerable,7
+Laravel,PHP,train,safe,13
+Laravel,PHP,train,vulnerable,17
+Laravel,PHP,val,safe,6
+Laravel,PHP,val,vulnerable,6
+Next.js,JavaScript,train,safe,1
+Next.js,JavaScript,train,vulnerable,2
+PHP,PHP,test,safe,14
+PHP,PHP,test,vulnerable,22
+PHP,PHP,train,safe,73
+PHP,PHP,train,vulnerable,100
+PHP,PHP,val,safe,18
+PHP,PHP,val,vulnerable,21
+Pyramid,Python,test,safe,2
+Pyramid,Python,test,vulnerable,16
+Pyramid,Python,train,safe,13
+Pyramid,Python,train,vulnerable,16
+Pyramid,Python,val,safe,11
+Pyramid,Python,val,vulnerable,19
+Python,Python,test,safe,49
+Python,Python,test,vulnerable,68
+Python,Python,train,safe,276
+Python,Python,train,vulnerable,395
+Python,Python,val,safe,51
+Python,Python,val,vulnerable,88
+Python Web,Python,test,safe,117
+Python Web,Python,test,vulnerable,66
+Python Web,Python,train,safe,544
+Python Web,Python,train,vulnerable,316
+Python Web,Python,val,safe,117
+Python Web,Python,val,vulnerable,70
+Rails,Ruby,test,safe,18
+Rails,Ruby,test,vulnerable,21
+Rails,Ruby,train,safe,121
+Rails,Ruby,train,vulnerable,139
+Rails,Ruby,val,safe,19
+Rails,Ruby,val,vulnerable,25
+Ruby,Ruby,test,safe,27
+Ruby,Ruby,test,vulnerable,20
+Ruby,Ruby,train,safe,78
+Ruby,Ruby,train,vulnerable,122
+Ruby,Ruby,val,safe,18
+Ruby,Ruby,val,vulnerable,28
+Scala,Scala,test,safe,6
+Scala,Scala,test,vulnerable,6
+Scala,Scala,train,safe,44
+Scala,Scala,train,vulnerable,44
+Scala,Scala,val,safe,11
+Scala,Scala,val,vulnerable,9
+Spring Boot,Configuration,test,vulnerable,1
+Spring Boot,Configuration,train,safe,3
+Spring Boot,Configuration,train,vulnerable,3
+Spring Boot,Java,test,safe,4
+Spring Boot,Java,test,vulnerable,10
+Spring Boot,Java,train,safe,20
+Spring Boot,Java,train,vulnerable,79
+Spring Boot,Java,val,safe,6
+Spring Boot,Java,val,vulnerable,8
+Swift,Swift,train,vulnerable,6
+Terraform,Terraform,test,safe,2
+Terraform,Terraform,test,vulnerable,39
+Terraform,Terraform,train,safe,83
+Terraform,Terraform,train,vulnerable,113
+Terraform,Terraform,val,safe,11
+Terraform,Terraform,val,vulnerable,32
+TypeScript,TypeScript,test,vulnerable,3
+TypeScript,TypeScript,train,safe,14
+TypeScript,TypeScript,train,vulnerable,11
+TypeScript,TypeScript,val,safe,5
+TypeScript,TypeScript,val,vulnerable,8

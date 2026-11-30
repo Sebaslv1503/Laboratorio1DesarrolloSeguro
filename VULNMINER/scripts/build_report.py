@@ -384,7 +384,12 @@ def build(reports: Path = ROOT / "reports", output: Path = ROOT / "docs/INFORME_
     not_evaluated_owasp = assessment.get("not_evaluated_owasp", [])
     not_evaluated_api = assessment.get("not_evaluated_api", [])
     excluded = assessment.get("excluded_categories", {})
-    records = assessment.get("public_records", quality.get("output_records", "—"))
+    records = expansion.get(
+        "output_records",
+        quality.get("output_records", assessment.get("public_records", "—")),
+    )
+    removed_initial = int(quality.get("removed_records", 0) or 0)
+    removed_expansion = int(expansion.get("cleanup", {}).get("removed_records", 0) or 0)
     excluded_text = (
         "\n".join(f"- `{code}`: {reason}" for code, reason in excluded.items())
         if excluded
@@ -455,8 +460,8 @@ confundir rendimiento sobre el corpus con generalización a repositorios reales.
 
 El corpus se construyó a partir de OWASP Benchmark Java 1.2, OWASP Benchmark
 Python 0.1, el corpus público de pruebas de `semgrep-rules` (sin ejecutar el motor
-Semgrep), 10 muestras deduplicadas del docente y 9 pares controlados de
-configuración. Se normalizó el código, se agruparon los fragmentos por forma
+Semgrep), 10 muestras deduplicadas del docente, 9 pares de configuración y 6
+casos controlados de framework. Se normalizó el código, se agruparon los fragmentos por forma
 canónica y se excluyeron los grupos con etiqueta o CWE contradictorios. El
 detalle de la limpieza queda en `reports/dataset_quality.json`.
 
@@ -531,7 +536,7 @@ La confianza del modelo no se usa como severidad. Todos los hallazgos quedan com
 - **Semgrep Community Rules:** 3.198 fragmentos etiquetados extraídos de archivos de
   prueba; el motor Semgrep no se ejecuta.
 - **Docente:** 10 fragmentos únicos, solo entrenamiento.
-- **Configuraciones controladas:** 9 pares, solo entrenamiento.
+- **Configuraciones controladas:** 9 pares de configuración y 6 casos de framework (Next.js/FastAPI), solo entrenamiento.
 
 Procedencia, lenguaje, CWE, categorías y `split_group` se conservan para
 trazabilidad. La partición no comparte códigos entre train/val/test; el test sigue

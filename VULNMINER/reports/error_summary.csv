@@ -1,9 +1,16 @@
 dimension,value,support,f1_macro,false_positives,false_negatives,errors,error_rate
-language,Configuration,30,0.6651785714285714,2,8,10,0.3333
-language,Java,497,0.9333901918976546,17,16,33,0.0664
-language,JavaScript,105,0.6482917025552684,15,20,35,0.3333
-language,Python,406,0.8516985267259223,29,31,60,0.1478
+language,C#,17,0.7166666666666667,3,1,4,0.2353
+language,Configuration,30,0.5970695970695971,6,5,11,0.3667
+language,Go,70,0.655850540806293,13,2,15,0.2143
+language,Java,497,0.9294128627253655,11,24,35,0.0704
+language,JavaScript,105,0.7436773752563226,12,13,25,0.2381
+language,Kotlin,3,1.0,0,0,0,0.0
+language,PHP,36,0.7242553191489361,6,3,9,0.25
+language,Python,406,0.8324757281553398,23,45,68,0.1675
+language,Ruby,86,0.7790398918187965,12,7,19,0.2209
+language,Scala,12,0.5804195804195804,3,2,5,0.4167
+language,Terraform,41,0.6095238095238096,1,4,5,0.122
 language,TypeScript,3,0.4,0,1,1,0.3333
-provenance,OWASP Benchmark Java 1.2,409,0.9755324240248864,4,6,10,0.0244
-provenance,OWASP Benchmark Python 0.1,183,0.9164928292046937,6,8,14,0.0765
-provenance,Semgrep Community Rules,449,0.7234584960126822,53,62,115,0.2561
+provenance,OWASP Benchmark Java 1.2,409,0.970645933014354,4,8,12,0.0293
+provenance,OWASP Benchmark Python 0.1,183,0.9038865546218487,6,10,16,0.0874
+provenance,Semgrep Community Rules,714,0.7401830642921277,80,89,169,0.2367

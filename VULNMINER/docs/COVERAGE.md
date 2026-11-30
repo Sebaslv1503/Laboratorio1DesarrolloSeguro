@@ -10,24 +10,24 @@ La cobertura distingue tres cosas que no son equivalentes:
 
 ## Lenguajes
 
-| Lenguaje | Registros | Scanner | Estado |
-|---|---:|---|---|
-| Java | 3.379 | sí | validado (F1 alto) |
-| Python | 2.753 | sí | validado |
-| JavaScript | 708 | sí | validado parcialmente |
-| Ruby | 636 | sí | reconocido; soporte de prueba limitado |
-| Go | 510 | sí | reconocido; soporte de prueba limitado |
-| PHP | 290 | sí | reconocido; soporte de prueba limitado |
-| Terraform | 280 | sí | reconocido; soporte de prueba limitado |
-| Configuration | 262 | sí | validado parcialmente |
-| C# | 202 | sí | reconocido; soporte de prueba limitado |
-| Scala | 120 | sí | reconocido; soporte de prueba limitado |
-| TypeScript | 87 | sí | reconocido; solo 3 casos de prueba |
-| Kotlin | 47 | sí | reconocido; sin prueba independiente |
-| Bash | 32 | sí | reconocido; sin prueba independiente |
-| Swift | 6 | sí | reconocido; sin prueba independiente |
-| Rust | 0 | sí | reconocido por extensión; sin datos etiquetados |
-| C/C++ | 0 | sí | reconocido por extensión; sin datos etiquetados |
+| Lenguaje | Registros | Scanner | Test F1 | Estado |
+|---|---:|---|---:|---|
+| Java | 3.379 | sí | 0,929 | validado |
+| Python | 2.753 | sí | 0,832 | validado |
+| JavaScript | 708 | sí | 0,744 | validado parcialmente |
+| Ruby | 636 | sí | 0,779 | soporte de prueba limitado |
+| Go | 510 | sí | 0,656 | soporte de prueba limitado |
+| PHP | 290 | sí | 0,724 | soporte de prueba limitado |
+| Terraform | 280 | sí | 0,610 | soporte de prueba limitado |
+| Configuration | 262 | sí | 0,597 | validado parcialmente |
+| C# | 202 | sí | 0,717 | soporte de prueba limitado |
+| Scala | 120 | sí | 0,580 | soporte de prueba limitado |
+| TypeScript | 87 | sí | 0,400 | solo 3 casos de prueba |
+| Kotlin | 47 | sí | 1,000 | solo 3 casos de prueba |
+| Bash | 32 | sí | — | sin prueba independiente |
+| Swift | 6 | sí | — | sin prueba independiente |
+| Rust | 0 | sí | — | reconocido; sin datos etiquetados |
+| C/C++ | 0 | sí | — | reconocido; sin datos etiquetados |
 
 Los recuentos salen de `reports/expansion_report.json` y
 `reports/coverage_languages.csv`. La F1 por lenguaje está en

@@ -33,9 +33,10 @@ El script ejecuta, en orden:
 3. `scripts/analyze_errors.py`: análisis de falsos positivos/negativos.
 4. `scripts/ablation.py --train-no-signals`: comparación contra la línea base de
    señales y ablación de las 24 variables estáticas.
-5. `scripts/plots.py`: matrices, F1 por categoría, particiones y sensibilidad al umbral.
-6. `scripts/build_report.py`: genera `docs/INFORME_TECNICO.md` con las métricas reales.
-7. `python -m unittest discover -s tests`: verifica dataset, particiones, reportes,
+5. `scripts/coverage_report.py`: matriz de cobertura por lenguaje y framework.
+6. `scripts/plots.py`: matrices, F1 por categoría, particiones y sensibilidad al umbral.
+7. `scripts/build_report.py`: genera `docs/INFORME_TECNICO.md` con las métricas reales.
+8. `python -m unittest discover -s tests`: verifica dataset, particiones, reportes,
    descubrimiento de servicios y cobertura 5 + 4.
 
 ## Ejecución por pasos
@@ -47,6 +48,7 @@ python scripts/explore.py
 python scripts/train.py
 python scripts/analyze_errors.py
 python scripts/ablation.py --train-no-signals
+python scripts/coverage_report.py
 python scripts/plots.py
 python scripts/build_report.py
 python -m unittest discover -s tests
