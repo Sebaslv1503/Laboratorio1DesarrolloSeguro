@@ -180,7 +180,7 @@ def _coverage_section(exploration: dict, assessment: dict) -> str:
             _table(["Lenguaje", "Registros", "Soporte test", "F1 macro test"], language_rows),
             "",
             "### Frameworks",
-            _table(["Framework", "Registros", "Soporte test", "F1 macro test"], framework_rows[:24]),
+            _table(["Framework", "Registros", "Soporte test", "F1 macro test"], framework_rows),
             "",
             "Next.js, los casos de framework controlados y algunos lenguajes nuevos son "
             "ejemplos sintéticos de entrenamiento: no tienen soporte de prueba independiente. "

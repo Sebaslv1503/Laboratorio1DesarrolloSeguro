@@ -276,6 +276,8 @@ La cobertura de lenguajes y frameworks distingue entre **reconocido** y **valida
 | Bash | 32 | 0 | no evaluado |
 | Angular | 8 | 0 | no evaluado |
 | FastAPI | 7 | 0 | no evaluado |
+| Swift | 6 | 0 | no evaluado |
+| Next.js | 3 | 0 | no evaluado |
 
 Next.js, los casos de framework controlados y algunos lenguajes nuevos son ejemplos sintéticos de entrenamiento: no tienen soporte de prueba independiente. La tabla lo muestra como `no evaluado`.
 
