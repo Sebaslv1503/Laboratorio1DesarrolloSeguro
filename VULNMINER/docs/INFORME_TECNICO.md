@@ -2,7 +2,7 @@
 
 **Asignatura:** Desarrollo de Software Seguro · **Laboratorio 1**
 **Tema:** Minería de datos aplicada a la clasificación de vulnerabilidades en arquitecturas de microservicios
-**Repositorio:** VULNMINER · **Dataset:** `data/vulnerabilities.csv` · **Commit:** `d833eb90e05eccdaa9cab8fcf5f9519cdae05f8d`
+**Repositorio:** VULNMINER · **Dataset:** `data/vulnerabilities.csv` · **Commit:** `c1678f374091504b01a65093ba5f3b2c18105988`
 **Generado:** `2026-11-30T22:30:34.412477+00:00` con Python `3.13.18` y scikit-learn `1.9.1`.
 
 > Documento generado por `scripts/build_report.py` a partir de los artefactos de
