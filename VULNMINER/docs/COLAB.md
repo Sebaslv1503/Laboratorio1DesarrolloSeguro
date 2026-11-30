@@ -1,0 +1,74 @@
+# Entrenamiento en Google Colab
+
+El repositorio está preparado para ejecutar todo el pipeline en CPU. No se
+necesita GPU. Una sesión de Colab Pro con 8 GB de RAM es suficiente; el
+entrenamiento completo tarda aproximadamente 15–25 minutos y el resto del
+pipeline unos 5 minutos más.
+
+## Preparación
+
+1. Suba el repositorio a Colab (o clónelo desde su Git remoto) y entre a
+   `Laboratorio1DesarrolloSeguro/VULNMINER`.
+2. Instale el paquete y las dependencias:
+
+```bash
+python -m pip install -q -e .
+```
+
+`data/vulnerabilities.csv` y `data/splits.csv` ya están versionados. No hace
+falta descargar OWASP Benchmark ni Semgrep para entrenar.
+
+## Ejecución completa
+
+```bash
+bash scripts/run_all.sh
+```
+
+El script ejecuta, en orden:
+
+1. `scripts/clean_dataset.py`: verifica la limpieza y regenera `data/splits.csv`.
+2. `scripts/explore.py`: estadísticas, tablas y gráficos exploratorios.
+3. `scripts/train.py`: 38 pruebas de validación, modelos finales y serialización
+   en `models/vulnminer.joblib`.
+4. `scripts/analyze_errors.py`: análisis de falsos positivos/negativos.
+5. `scripts/ablation.py --train-no-signals`: comparación contra la línea base de
+   señales y ablación de las 24 variables estáticas.
+6. `scripts/plots.py`: matrices, F1 por categoría, particiones y sensibilidad al umbral.
+7. `scripts/build_report.py`: genera `docs/INFORME_TECNICO.md` con las métricas reales.
+8. `python -m unittest discover -s tests`: verifica dataset, particiones, reportes,
+   descubrimiento de servicios y cobertura 5 + 4.
+
+## Ejecución por pasos
+
+Si la sesión se interrumpe, ejecute cada paso por separado:
+
+```bash
+python scripts/clean_dataset.py
+python scripts/explore.py
+python scripts/train.py
+python scripts/analyze_errors.py
+python scripts/ablation.py --train-no-signals
+python scripts/plots.py
+python scripts/build_report.py
+python -m unittest discover -s tests
+```
+
+## Descargar los artefactos
+
+Al terminar, descargue:
+
+- `models/vulnminer.joblib`
+- `reports/` completo (métricas, gráficos y análisis de errores)
+- `docs/INFORME_TECNICO.md`
+
+En el repositorio local, reemplace el modelo y los reportes por los generados
+en Colab y vuelva a ejecutar los tests. La CLI no reentrena: carga el bundle.
+
+## Notas
+
+- El modelo se serializa con la versión de scikit-learn instalada en Colab. Si el
+  entorno local usa otra versión, reentrene localmente o fije la misma versión en
+  `requirements.txt`.
+- Si ejecuta la CLI desde el directorio raíz de un proyecto analizado, use
+  `vulnminer scan . ...` o `python -m vulnminer scan . ...` con el paquete instalado.
+- La variable `VULNMINER_MODEL` permite apuntar a un modelo fuera del repositorio.

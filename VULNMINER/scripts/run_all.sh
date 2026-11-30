@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+python scripts/clean_dataset.py
+python scripts/explore.py
+python scripts/train.py
+python scripts/analyze_errors.py
+python scripts/ablation.py --train-no-signals
+python scripts/plots.py
+python scripts/build_report.py
+python -m unittest discover -s tests
