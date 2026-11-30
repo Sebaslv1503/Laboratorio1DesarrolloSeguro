@@ -48,6 +48,26 @@ vistas por servicio, tabla de cobertura OWASP y categorías demostradas. Las
 categorías sin soporte o con capacidad de detección insuficiente se declaran
 `no evaluada`.
 
+### Escaneo de cambios y pull requests
+
+Para analizar solo los archivos modificados y generar un comentario de PR:
+
+```bash
+vulnminer scan . \
+  --changed-only \
+  --base-ref origin/main \
+  --format json,html,markdown \
+  --output reports/pr \
+  --author tu-usuario \
+  --pr-number 123 \
+  --pr-title "Mi cambio"
+```
+
+El Markdown (`reports/pr/analysis.md`) tiene el formato del comentario que publica
+el workflow de GitHub Actions. Consulte
+[`docs/GITHUB_ACTIONS.md`](docs/GITHUB_ACTIONS.md) para copiarlo a un repositorio
+personal.
+
 ## Dataset, entrenamiento y evaluación
 
 El corpus depurado tiene **7.183 registros** (3.904 vulnerables, 3.279 seguros) y
@@ -129,6 +149,7 @@ VULNMINER/
 - [`docs/DEMO.md`](docs/DEMO.md) — guion de la demostración funcional.
 - [`docs/VALIDACION_EXTERNA.md`](docs/VALIDACION_EXTERNA.md) — validación y errores.
 - [`docs/COLAB.md`](docs/COLAB.md) — entrenamiento en Colab.
+- [`docs/GITHUB_ACTIONS.md`](docs/GITHUB_ACTIONS.md) — escaneo de PRs y comentario automático.
 - [`docs/INFORME_TECNICO.md`](docs/INFORME_TECNICO.md) — informe consolidado.
 
 ## Pruebas

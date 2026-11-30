@@ -154,9 +154,38 @@ def is_candidate(path: Path) -> bool:
     return path.suffix.lower() in SOURCE_EXTENSIONS or path.name.lower() in CONFIG_NAMES
 
 
-def iter_files(root: Path, output: Path | None = None):
+def iter_files(
+    root: Path,
+    output: Path | None = None,
+    only_files: list[Path | str] | None = None,
+):
     root = root.resolve()
     excluded = output.resolve() if output else None
+    if only_files is not None:
+        seen: set[Path] = set()
+        for value in only_files:
+            path = Path(value)
+            if not path.is_absolute():
+                path = root / path
+            try:
+                path = path.resolve()
+            except OSError:
+                continue
+            if path in seen:
+                continue
+            seen.add(path)
+            if not path.is_file() or not is_candidate(path):
+                continue
+            try:
+                if path.stat().st_size > 1_000_000:
+                    continue
+                path.relative_to(root)
+            except (OSError, ValueError):
+                continue
+            if excluded and (path == excluded or excluded in path.parents):
+                continue
+            yield path
+        return
     for current, dirs, files in os.walk(root):
         current_path = Path(current)
         dirs[:] = [d for d in dirs if d.lower() not in IGNORE_NAMES and not d.startswith(".")]
@@ -425,6 +454,8 @@ def scan(
     model_path: Path,
     standards: set[str] | None = None,
     output: Path | None = None,
+    only_files: list[Path | str] | None = None,
+    pr_metadata: dict | None = None,
 ) -> dict:
     root = Path(root).resolve()
     if not root.is_dir():
@@ -445,7 +476,7 @@ def scan(
 
     standards = standards or {"owasp2025", "api2023"}
     compose_mapping = _compose_mapping(root)
-    files = list(iter_files(root, output))
+    files = list(iter_files(root, output, only_files))
     findings: list[dict] = []
     service_dirs: dict[str, Path] = {}
     service_files: Counter[str] = Counter()
@@ -608,6 +639,7 @@ def scan(
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "project_root": str(root),
         "project_name": root.name,
+        "pr": pr_metadata or {},
         "standards": sorted(standards),
         "summary": {
             "microservices": len(services_payload),
@@ -795,6 +827,98 @@ small{color:#475569}
     return "\n".join(body)
 
 
+def _markdown_escape(value: object) -> str:
+    return str(value).replace("|", "\\|").replace("\n", " ")
+
+
+def _markdown_code(value: object) -> str:
+    text = str(value).replace("~~~", "''")
+    return f"~~~text\n{text}\n~~~"
+
+
+def _markdown_document(report: dict) -> str:
+    pr = report.get("pr") or {}
+    author = str(pr.get("author") or "").strip()
+    number = str(pr.get("number") or "").strip()
+    title = str(pr.get("title") or "").strip()
+    if author:
+        headline = f"La solicitud/PR de @{author} ha sido analizada."
+    else:
+        headline = "La solicitud/PR ha sido analizada."
+    if number:
+        headline += f" (#{number})"
+    if title:
+        headline += f" — {_markdown_escape(title)}"
+    summary = report["summary"]
+    demonstrated = summary.get("categories_demonstrated", {})
+    findings = report["findings"]
+    lines = [
+        "<!-- vulnminer-pr-comment -->",
+        "# VULNMINER — análisis de seguridad del PR",
+        "",
+        headline,
+        "",
+        "| Métrica | Valor |",
+        "|---|---:|",
+        f"| Microservicios | {summary['microservices']} |",
+        f"| Archivos analizados | {summary['files_analyzed']} |",
+        f"| Hallazgos potenciales | {summary['potential_findings']} |",
+        f"| OWASP 2025 demostradas | {len(demonstrated.get('owasp_top10_2025', {}))}/10 |",
+        f"| API 2023 demostradas | {len(demonstrated.get('owasp_api_2023', {}))}/10 |",
+        "",
+        _escape(report.get("support_notice", "")),
+        "",
+        "> Los hallazgos son candidatos: requieren verificación manual. La confianza no "
+        "equivale a severidad.",
+        "",
+    ]
+    if not findings:
+        lines.extend(["No se encontraron candidatos en los archivos modificados.", ""])
+    for index, finding in enumerate(findings[:20], 1):
+        line = finding.get("line")
+        location = f"{finding['file']}:{line}" if line else finding["file"]
+        owasp = ", ".join(item["code"] for item in finding["owasp_top10_2025"]) or "—"
+        api = ", ".join(item["code"] for item in finding["owasp_api_2023"]) or "—"
+        lines.extend(
+            [
+                f"### {index}. `{finding['microservice']}` — `{location}`",
+                "",
+                f"- **Problema:** {_markdown_escape(finding['problem'])}",
+                f"- **OWASP Top 10:2025:** {_markdown_escape(owasp)}",
+                f"- **OWASP API 2023:** {_markdown_escape(api)}",
+                f"- **CWE:** {_markdown_escape(finding.get('cwe') or '—')}",
+                f"- **Confianza del modelo:** {finding['confidence']:.2f}",
+                f"- **Severidad estimada:** {_markdown_escape(finding['severity_estimate'])} — "
+                f"{_markdown_escape(finding['severity_basis'])}",
+                f"- **Estado:** {_markdown_escape(finding['status'])}",
+                "",
+                f"**Evidencia:** {_markdown_escape(finding['evidence']['description'])}",
+            ]
+        )
+        excerpt = finding["evidence"].get("line_excerpt")
+        if excerpt:
+            lines.extend(["", _markdown_code(excerpt)])
+        lines.extend(
+            [
+                "",
+                f"**Recomendación:** {_markdown_escape('; '.join(finding['recommendations']))}",
+                "",
+            ]
+        )
+    if len(findings) > 20:
+        lines.append(
+            f"_Se muestran 20 de {len(findings)} hallazgos; el resto está en `analysis.json`._"
+        )
+        lines.append("")
+    document = "\n".join(lines)
+    if len(document) > 60_000:
+        document = (
+            document[:60_000].rsplit("\n", 1)[0]
+            + "\n\n_Comentario truncado por longitud; consulte los artefactos adjuntos._\n"
+        )
+    return document
+
+
 def write_reports(report: dict, output: Path, formats: set[str]) -> list[Path]:
     output.mkdir(parents=True, exist_ok=True)
     written = []
@@ -807,5 +931,9 @@ def write_reports(report: dict, output: Path, formats: set[str]) -> list[Path]:
     if "html" in formats:
         target = output / "analysis.html"
         target.write_text(_html_document(report), encoding="utf-8")
+        written.append(target)
+    if "markdown" in formats or "md" in formats:
+        target = output / "analysis.md"
+        target.write_text(_markdown_document(report), encoding="utf-8")
         written.append(target)
     return written

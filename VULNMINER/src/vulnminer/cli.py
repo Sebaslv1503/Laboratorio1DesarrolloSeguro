@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import subprocess
 from pathlib import Path
 
 from . import __version__
@@ -29,6 +30,34 @@ def default_model_path() -> Path:
     return candidates[1]
 
 
+def changed_files(base_ref: str) -> list[str]:
+    """Archivos modificados entre base_ref y HEAD, relativos a la raíz del proyecto."""
+    try:
+        result = subprocess.run(
+            [
+                "git",
+                "diff",
+                "--name-only",
+                "--diff-filter=ACMRT",
+                f"{base_ref}...HEAD",
+            ],
+            cwd=Path.cwd(),
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=60,
+        )
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+        raise SystemExit(
+            f"No se pudieron obtener los archivos modificados desde {base_ref}: {exc}"
+        ) from exc
+    return [
+        line.strip()
+        for line in result.stdout.splitlines()
+        if line.strip()
+    ]
+
+
 def parser() -> argparse.ArgumentParser:
     cli = argparse.ArgumentParser(
         prog="vulnminer",
@@ -46,7 +75,7 @@ def parser() -> argparse.ArgumentParser:
     cmd.add_argument(
         "--format",
         default="json,html",
-        help="formatos de salida: json,html",
+        help="formatos de salida: json,html,markdown",
     )
     cmd.add_argument(
         "--output",
@@ -60,6 +89,30 @@ def parser() -> argparse.ArgumentParser:
         default=None,
         help="ruta del modelo serializado; por defecto se busca en VULNMINER_MODEL, "
         "el paquete y models/vulnminer.joblib",
+    )
+    cmd.add_argument(
+        "--files",
+        nargs="*",
+        default=None,
+        help="analiza solo estos archivos (rutas relativas a la raíz del proyecto)",
+    )
+    cmd.add_argument(
+        "--changed-only",
+        action="store_true",
+        help="analiza solo los archivos modificados respecto de --base-ref",
+    )
+    cmd.add_argument(
+        "--base-ref",
+        default="origin/main",
+        help="referencia base para --changed-only (por defecto origin/main)",
+    )
+    cmd.add_argument("--author", default="", help="autor del PR para el resumen markdown")
+    cmd.add_argument("--pr-number", default="", help="número del PR para el resumen markdown")
+    cmd.add_argument("--pr-title", default="", help="título del PR para el resumen markdown")
+    cmd.add_argument(
+        "--fail-on-findings",
+        action="store_true",
+        help="termina con código 2 si se reportan hallazgos",
     )
     return cli
 
@@ -100,14 +153,37 @@ def main() -> int:
     args = parser().parse_args()
     standards = {value.strip().lower() for value in args.standards.split(",") if value.strip()}
     formats = {value.strip().lower() for value in args.format.split(",") if value.strip()}
+    if "md" in formats:
+        formats.discard("md")
+        formats.add("markdown")
     unknown = standards - {"owasp2025", "api2023"}
-    bad_formats = formats - {"json", "html"}
+    bad_formats = formats - {"json", "html", "markdown"}
     if unknown or not standards:
         raise SystemExit(f"Estándares no válidos: {', '.join(sorted(unknown)) or '(vacío)'}")
     if bad_formats or not formats:
         raise SystemExit(f"Formatos no válidos: {', '.join(sorted(bad_formats)) or '(vacío)'}")
+
+    only_files: list[str] | None = None
+    if args.files is not None or args.changed_only:
+        selected = list(args.files or [])
+        if args.changed_only:
+            selected.extend(changed_files(args.base_ref))
+        only_files = list(dict.fromkeys(selected))
+
+    pr_metadata = {
+        "author": args.author,
+        "number": args.pr_number,
+        "title": args.pr_title,
+    }
     model_path = args.model or default_model_path()
-    report = scan(args.path, model_path, standards, args.output)
+    report = scan(
+        args.path,
+        model_path,
+        standards,
+        args.output,
+        only_files=only_files,
+        pr_metadata=pr_metadata,
+    )
     paths = write_reports(report, args.output, formats)
 
     summary = report["summary"]
@@ -133,4 +209,6 @@ def main() -> int:
     for path in paths:
         print(f"  {path}")
     print("=" * 48)
+    if args.fail_on_findings and summary["potential_findings"]:
+        return 2
     return 0

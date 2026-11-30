@@ -8,3 +8,6 @@ reportes/
 # Scratch externo y estado de entrenamiento
 .scratch-ext/
 .train_status
+
+# Reportes de PR generados por GitHub Actions
+reports/pr/

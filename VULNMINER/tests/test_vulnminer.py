@@ -78,6 +78,44 @@ class VULNMINERTests(unittest.TestCase):
             )
         )
 
+    def test_scan_only_changed_files(self):
+        report = scan(
+            ROOT / "examples/demo-microservices",
+            ROOT / "models/vulnminer.joblib",
+            only_files=[
+                "api-gateway/src/proxy.js",
+                "auth-service/src/auth.js",
+            ],
+        )
+        self.assertEqual(report["summary"]["files_analyzed"], 2)
+        self.assertGreater(report["summary"]["potential_findings"], 0)
+
+    def test_scan_empty_changed_file_list_scans_nothing(self):
+        report = scan(
+            ROOT / "examples/demo-microservices",
+            ROOT / "models/vulnminer.joblib",
+            only_files=[],
+        )
+        self.assertEqual(report["summary"]["files_analyzed"], 0)
+        self.assertEqual(report["summary"]["potential_findings"], 0)
+
+    def test_markdown_pr_report_contains_author_and_fragments(self):
+        report = scan(
+            ROOT / "examples/demo-microservices",
+            ROOT / "models/vulnminer.joblib",
+            only_files=["api-gateway/src/proxy.js"],
+            pr_metadata={"author": "alice", "number": "7", "title": "Prueba"},
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            paths = write_reports(report, Path(temporary), {"json", "markdown"})
+            markdown = (Path(temporary) / "analysis.md").read_text(encoding="utf-8")
+        self.assertEqual(len(paths), 2)
+        self.assertTrue(markdown.startswith("<!-- vulnminer-pr-comment -->"))
+        self.assertIn("La solicitud/PR de @alice ha sido analizada.", markdown)
+        self.assertIn("Evidencia", markdown)
+        self.assertIn("CWE", markdown)
+        self.assertIn("Recomendación", markdown)
+
     def test_report_contains_mandatory_fields_and_html_columns(self):
         report = scan(ROOT / "examples/demo-microservices", ROOT / "models/vulnminer.joblib")
         required = {
