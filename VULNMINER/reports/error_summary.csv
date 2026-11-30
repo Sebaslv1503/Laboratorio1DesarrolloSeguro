@@ -1,0 +1,9 @@
+dimension,value,support,f1_macro,false_positives,false_negatives,errors,error_rate
+language,Configuration,30,0.6651785714285714,2,8,10,0.3333
+language,Java,497,0.9333901918976546,17,16,33,0.0664
+language,JavaScript,105,0.6482917025552684,15,20,35,0.3333
+language,Python,406,0.8516985267259223,29,31,60,0.1478
+language,TypeScript,3,0.4,0,1,1,0.3333
+provenance,OWASP Benchmark Java 1.2,409,0.9755324240248864,4,6,10,0.0244
+provenance,OWASP Benchmark Python 0.1,183,0.9164928292046937,6,8,14,0.0765
+provenance,Semgrep Community Rules,449,0.7234584960126822,53,62,115,0.2561

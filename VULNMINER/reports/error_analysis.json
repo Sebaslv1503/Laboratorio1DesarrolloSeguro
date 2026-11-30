@@ -1,0 +1,223 @@
+{
+  "summary": {
+    "test_records": 1041,
+    "accuracy": 0.866474543707973,
+    "precision_macro": 0.8651120467905619,
+    "recall_macro": 0.8665249034447347,
+    "f1_macro": 0.8656812846416115,
+    "recall_vulnerable": 0.8659611992945326,
+    "total_errors": 139,
+    "false_positives": 63,
+    "false_negatives": 76,
+    "error_rate": 0.1335
+  },
+  "by_language": {
+    "Configuration": {
+      "support": 30,
+      "f1_macro": 0.6651785714285714,
+      "false_positives": 2,
+      "false_negatives": 8,
+      "errors": 10,
+      "error_rate": 0.3333
+    },
+    "Java": {
+      "support": 497,
+      "f1_macro": 0.9333901918976546,
+      "false_positives": 17,
+      "false_negatives": 16,
+      "errors": 33,
+      "error_rate": 0.0664
+    },
+    "JavaScript": {
+      "support": 105,
+      "f1_macro": 0.6482917025552684,
+      "false_positives": 15,
+      "false_negatives": 20,
+      "errors": 35,
+      "error_rate": 0.3333
+    },
+    "Python": {
+      "support": 406,
+      "f1_macro": 0.8516985267259223,
+      "false_positives": 29,
+      "false_negatives": 31,
+      "errors": 60,
+      "error_rate": 0.1478
+    },
+    "TypeScript": {
+      "support": 3,
+      "f1_macro": 0.4,
+      "false_positives": 0,
+      "false_negatives": 1,
+      "errors": 1,
+      "error_rate": 0.3333
+    }
+  },
+  "by_provenance": {
+    "OWASP Benchmark Java 1.2": {
+      "support": 409,
+      "f1_macro": 0.9755324240248864,
+      "false_positives": 4,
+      "false_negatives": 6,
+      "errors": 10,
+      "error_rate": 0.0244
+    },
+    "OWASP Benchmark Python 0.1": {
+      "support": 183,
+      "f1_macro": 0.9164928292046937,
+      "false_positives": 6,
+      "false_negatives": 8,
+      "errors": 14,
+      "error_rate": 0.0765
+    },
+    "Semgrep Community Rules": {
+      "support": 449,
+      "f1_macro": 0.7234584960126822,
+      "false_positives": 53,
+      "false_negatives": 62,
+      "errors": 115,
+      "error_rate": 0.2561
+    }
+  },
+  "top_cwe": [
+    {
+      "cwe": "CWE-79",
+      "errors": 26,
+      "false_positives": 14,
+      "false_negatives": 12
+    },
+    {
+      "cwe": "CWE-89",
+      "errors": 23,
+      "false_positives": 13,
+      "false_negatives": 10
+    },
+    {
+      "cwe": "CWE-327",
+      "errors": 8,
+      "false_positives": 6,
+      "false_negatives": 2
+    },
+    {
+      "cwe": "CWE-614",
+      "errors": 8,
+      "false_positives": 4,
+      "false_negatives": 4
+    },
+    {
+      "cwe": "CWE-78",
+      "errors": 7,
+      "false_positives": 3,
+      "false_negatives": 4
+    },
+    {
+      "cwe": "CWE-611",
+      "errors": 6,
+      "false_positives": 2,
+      "false_negatives": 4
+    },
+    {
+      "cwe": "CWE-502",
+      "errors": 5,
+      "false_positives": 1,
+      "false_negatives": 4
+    },
+    {
+      "cwe": "CWE-915",
+      "errors": 5,
+      "false_positives": 2,
+      "false_negatives": 3
+    },
+    {
+      "cwe": "CWE-522",
+      "errors": 4,
+      "false_positives": 2,
+      "false_negatives": 2
+    },
+    {
+      "cwe": "CWE-326",
+      "errors": 4,
+      "false_positives": 1,
+      "false_negatives": 3
+    }
+  ],
+  "examples": {
+    "false_positives": [
+      {
+        "source_id": "semgrep:java/lang/security/audit/xxe/saxparserfactory-disallow-doctype-decl-missing.java:L61",
+        "language": "Java",
+        "provenance": "Semgrep Community Rules",
+        "cwe": "CWE-611",
+        "prediction": "vulnerable",
+        "probability_vulnerable": 0.5029,
+        "code": "private static SAXParserFactory spf = SAXParserFactory.newInstance();\n\n    static {\n        spf.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true);\n        spf.newSAXParser();\n..."
+      },
+      {
+        "source_id": "BenchmarkTest00618",
+        "language": "Java",
+        "provenance": "OWASP Benchmark Java 1.2",
+        "cwe": "CWE-327",
+        "prediction": "vulnerable",
+        "probability_vulnerable": 0.5153,
+        "code": "import java.io.IOException;\nimport javax.servlet.ServletException;\nimport javax.servlet.annotation.WebServlet;\nimport javax.servlet.http.HttpServlet;\nimport javax.servlet.http.HttpServletRequest;\n..."
+      },
+      {
+        "source_id": "semgrep:python/pyramid/security/sqlalchemy-sql-injection.py:L72",
+        "language": "Python",
+        "provenance": "Semgrep Community Rules",
+        "cwe": "CWE-89",
+        "prediction": "vulnerable",
+        "probability_vulnerable": 0.5238,
+        "code": "@view_config(route_name='home_ok1', renderer='my_app:templates/mytemplate.jinja2')\ndef my_ok_home1(request):\n    try:\n        query = request.dbsession.query(models.MyModel)\n        one = query.filter(models.MyModel.name == 'one').one()\n..."
+      },
+      {
+        "source_id": "semgrep:javascript/angular/security/detect-angular-element-taint.js:L7",
+        "language": "JavaScript",
+        "provenance": "Semgrep Community Rules",
+        "cwe": "CWE-79",
+        "prediction": "vulnerable",
+        "probability_vulnerable": 0.5275,
+        "code": "angular.element('div').html(a)\n    let b = $sanitize(unescape(window.location.href))\n    angular.element('div').html(b)\n    let b = window.location.href"
+      }
+    ],
+    "false_negatives": [
+      {
+        "source_id": "semgrep:javascript/audit/detect-replaceall-sanitization.ts:L3",
+        "language": "TypeScript",
+        "provenance": "Semgrep Community Rules",
+        "cwe": "CWE-79",
+        "prediction": "safe",
+        "probability_vulnerable": 0.4945,
+        "code": "function encodeProductDescription (tableData: any[]) {\n  for (let i = 0; i < tableData.length; i++) {\n    tableData[i].description = tableData[i].description.replaceAll('<', '&lt;').replaceAll('>', '&gt;')\n\n    // ok\n..."
+      },
+      {
+        "source_id": "semgrep:javascript/aws-lambda/security/tainted-eval.js:L5",
+        "language": "JavaScript",
+        "provenance": "Semgrep Community Rules",
+        "cwe": "CWE-95",
+        "prediction": "safe",
+        "probability_vulnerable": 0.4931,
+        "code": "eval('alert')\n\n    eval(event['smth'])"
+      },
+      {
+        "source_id": "BenchmarkTest01781",
+        "language": "Java",
+        "provenance": "OWASP Benchmark Java 1.2",
+        "cwe": "CWE-330",
+        "prediction": "safe",
+        "probability_vulnerable": 0.4914,
+        "code": "import java.io.IOException;\nimport javax.servlet.ServletException;\nimport javax.servlet.annotation.WebServlet;\nimport javax.servlet.http.HttpServlet;\nimport javax.servlet.http.HttpServletRequest;\n..."
+      },
+      {
+        "source_id": "semgrep:javascript/jsonwebtoken/security/audit/jwt-decode-without-verify.jsx:L4",
+        "language": "JavaScript",
+        "provenance": "Semgrep Community Rules",
+        "cwe": "CWE-345",
+        "prediction": "safe",
+        "probability_vulnerable": 0.4896,
+        "code": "const jwt = require('jsonwebtoken');\n\nconst bad = (token) => {\n  if (jwt.decode(token, true).param === true) {\n    console.log('token is valid');\n..."
+      }
+    ]
+  },
+  "interpretation": "Los falsos negativos concentran el riesgo operativo (vulnerabilidades no reportadas); los falsos positivos afectan la confianza y deben revisarse. La brecha entre OWASP Benchmark y Semgrep (0.98 vs 0.75 F1 macro en la ejecución de referencia) muestra que el rendimiento depende de la familia de datos; por eso se exige la validación externa."
+}

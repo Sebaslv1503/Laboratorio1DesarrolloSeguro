@@ -54,10 +54,18 @@ def pattern_features(texts):
     return output
 
 
-def make_vectorizer():
-    token_pattern = r"(?u)\b\w+\b|==|!=|<=|>=|&&|\|\||[{}()\[\];=+\-*/<>.'\"]"
+TOKEN_PATTERN = r"(?u)\b\w+\b|==|!=|<=|>=|&&|\|\||[{}()\[\];=+\-*/<>.'\"]"
+
+
+def make_text_vectorizer() -> FeatureUnion:
+    """Solo señales textuales; se usa en la ablación para aislar las variables estáticas."""
     return FeatureUnion([
-        ("word", TfidfVectorizer(lowercase=True, token_pattern=token_pattern, ngram_range=(1, 2), min_df=2, max_features=60000, sublinear_tf=True)),
+        ("word", TfidfVectorizer(lowercase=True, token_pattern=TOKEN_PATTERN, ngram_range=(1, 2), min_df=2, max_features=60000, sublinear_tf=True)),
         ("char", TfidfVectorizer(analyzer="char", lowercase=True, ngram_range=(3, 5), min_df=2, max_features=50000, sublinear_tf=True)),
-        ("signals", Pipeline([("flags", FunctionTransformer(pattern_features, validate=False)), ("dict", DictVectorizer())])),
     ])
+
+
+def make_vectorizer() -> FeatureUnion:
+    parts = list(make_text_vectorizer().transformer_list)
+    parts.append(("signals", Pipeline([("flags", FunctionTransformer(pattern_features, validate=False)), ("dict", DictVectorizer())])))
+    return FeatureUnion(parts)
