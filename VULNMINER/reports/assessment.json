@@ -45,7 +45,7 @@
   "dataset_sha256": "efd50bdeed8ec06d90dfcf1b7274507bdcd57ede93531cb401d651460d7228e6",
   "splits_sha256": "d7b161eee19bf1e596c094e36b37effc8574368fa85dbab984b3cfac3262e805",
   "generated_at": "2026-11-30T19:52:36.183300+00:00",
-  "git_commit": "e4f2cea8cf1eb7e545883870762309ae7605872f",
+  "git_commit": "d54ea92452c8610ff1e30599068c22d8b6a46819",
   "excluded_categories": {
     "API3:2023": "Soporte público suficiente, pero F1 de validación 0.13 y de prueba 0.12: el clasificador no distingue esta categoría con evidencia suficiente. Se excluye del modelo final y se declara no evaluada; requiere datos adicionales o validación contextual."
   },

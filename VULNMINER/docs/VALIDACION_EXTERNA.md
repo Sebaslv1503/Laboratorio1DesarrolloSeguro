@@ -82,10 +82,16 @@ ejecutar el comando anterior. No se debe afirmar generalización sin este result
 | Spring PetClinic Microservices | `e20f0ec1d4d9073ce08001c2abb98b6c53fcfda0` | 137 | 1 | 1 | 0 | 1 | 0 |
 | OWASP crAPI | `b5fc307f3e5f875809b095b771108ef342a33724` | 376 | 80 | 12 | 6 | 6 | 68 |
 
-Los detalles completos están en `reports/external_validation.json`,
-`reports/external_validation_crapi.json` y los reportes HTML/JSON de
-`reports/external_validation/`. Las revisiones manuales están en
-`reports/reviews/`.
+Los repositorios usados son
+[spring-petclinic-microservices](https://github.com/spring-petclinic/spring-petclinic-microservices)
+y [OWASP/crAPI](https://github.com/OWASP/crAPI). Los detalles completos están en
+`reports/external_validation.json`, `reports/external_validation_crapi.json` y los
+reportes HTML/JSON de `reports/external_validation/`. Las revisiones manuales
+están en `reports/reviews/`.
+
+> Este snapshot corresponde al modelo versionado en el commit de entrenamiento.
+> Si reentrena, vuelva a ejecutar el escaneo y actualice la revisión; no copie
+> estas cifras a un modelo distinto.
 
 ### Spring PetClinic (control seguro)
 

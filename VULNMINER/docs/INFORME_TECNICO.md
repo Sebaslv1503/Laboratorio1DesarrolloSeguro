@@ -2,7 +2,7 @@
 
 **Asignatura:** Desarrollo de Software Seguro · **Laboratorio 1**
 **Tema:** Minería de datos aplicada a la clasificación de vulnerabilidades en arquitecturas de microservicios
-**Repositorio:** VULNMINER · **Dataset:** `data/vulnerabilities.csv` · **Commit:** `e4f2cea8cf1eb7e545883870762309ae7605872f`
+**Repositorio:** VULNMINER · **Dataset:** `data/vulnerabilities.csv` · **Commit:** `d54ea92452c8610ff1e30599068c22d8b6a46819`
 **Generado:** `2026-11-30T19:52:36.183300+00:00` con Python `3.14.10` y scikit-learn `1.9.1`.
 
 > Documento generado por `scripts/build_report.py` a partir de los artefactos de
@@ -336,8 +336,7 @@ en producción.
 ```bash
 cd Laboratorio1DesarrolloSeguro/VULNMINER
 python -m pip install -e .
-# Opcional, solo si se reconstruye el dataset:
-# python scripts/clean_dataset.py
+python scripts/clean_dataset.py
 python scripts/explore.py
 python scripts/train.py
 python scripts/analyze_errors.py
