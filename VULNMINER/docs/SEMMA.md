@@ -1,8 +1,10 @@
 # SEMMA: ejecución, ajuste de hiperparámetros y resultados
 
+> **Nota de transición:** el corpus se depuró después de la ejecución de referencia (7.221 → 7.183 filas; se excluyeron 19 grupos ambiguos). Los conteos de datos de las secciones 1-2 y la partición de la sección 4 ya reflejan la versión limpia; las métricas de las secciones 4-5 corresponden al modelo de referencia anterior y deben regenerarse con `python scripts/train.py` en la ejecución final. Los reportes de `reports/` se regeneran completos con el mismo comando.
+
 ## 1. Sample
 
-`scripts/build_dataset.py` integra tres fuentes públicas etiquetadas con CWE (**OWASP Benchmark Java 1.2**, **OWASP Benchmark Python 0.1** y el corpus público de casos de prueba **Semgrep Community Rules** — sin ejecutar el motor Semgrep), más las 10 muestras deduplicadas del docente y 9 pares controlados de configuración (`synthetic=true`). Conserva procedencia, CWE, lenguaje y `split_group`. Salida: `data/vulnerabilities.csv` (7.221 registros únicos: 3.915 vulnerables y 3.306 seguros; 0 duplicados exactos).
+`scripts/build_dataset.py` integra tres fuentes públicas etiquetadas con CWE (**OWASP Benchmark Java 1.2**, **OWASP Benchmark Python 0.1** y el corpus público de casos de prueba **Semgrep Community Rules** — sin ejecutar el motor Semgrep), más las 10 muestras deduplicadas del docente y 9 pares controlados de configuración (`synthetic=true`). Conserva procedencia, CWE, lenguaje y `split_group`. `scripts/clean_dataset.py` normaliza el código, fusiona duplicados idénticos y excluye grupos con etiqueta o CWE contradictorios (19 grupos, 38 filas, registrados en `reports/dataset_quality.json`). Salida: `data/vulnerabilities.csv` (7.183 registros únicos: 3.904 vulnerables y 3.279 seguros; 0 códigos duplicados) y `data/splits.csv`.
 
 ## 2. Explore
 
@@ -10,7 +12,7 @@
 python scripts/explore.py
 ```
 
-Produce `reports/exploration.json` y gráficos exploratorios en `reports/`. El corpus público cubre Java (3.395), Python (2.757), JavaScript (704), Configuration (259) y TypeScript (87).
+Produce `reports/exploration.json` y gráficos exploratorios en `reports/`. El corpus cubre Java (3.379), Python (2.750), JavaScript (705), Configuration (262) y TypeScript (87). Las cifras se recalculan desde el CSV limpio y el manifiesto de particiones.
 
 ## 3. Modify
 
@@ -23,7 +25,7 @@ Las señales actúan exclusivamente como variables de entrada del modelo supervi
 
 ## 4. Model (comparación experimental y ajuste de hiperparámetros)
 
-`scripts/train.py` divide los 7.202 registros públicos en **70% entrenamiento (5.060) / 15% validación (1.096) / 15% prueba (1.046)** mediante partición estratificada y agrupada por `split_group` (`random_state=42`, cero fuga de archivos entre particiones). Las muestras docentes y sintéticas se agregan exclusivamente a entrenamiento.
+`scripts/train.py` carga la partición persistida en `data/splits.csv` y, si no existe, la genera con la misma semilla: **70% entrenamiento (5.051) / 15% validación (1.091) / 15% prueba (1.041)** sobre 7.164 registros públicos, estratificada por fuente/lenguaje/categoría y agrupada por `split_group` (`random_state=42`, sin códigos compartidos entre conjuntos). Las muestras docentes y sintéticas se agregan exclusivamente a entrenamiento.
 
 Todas las pruebas de validación quedan registradas en `reports/model_comparison.csv` (38 configuraciones evaluadas).
 

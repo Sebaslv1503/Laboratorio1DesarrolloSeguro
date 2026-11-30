@@ -39,31 +39,32 @@ El conjunto de datos (`data/vulnerabilities.csv`) integra múltiples repositorio
 - 9 pares controlados (5 vulnerables, 4 seguros) de archivos `application.yml`, `application.properties` y `docker-compose.yml` con `synthetic=true`.
 - Se usan únicamente en entrenamiento y quedan **excluidos del conjunto de prueba independiente**.
 
-## Distribución actual (verificada en `reports/exploration.json`)
+## Distribución actual (verificada en `reports/dataset_quality.json` y `data/splits.csv`)
 
-- **Total deduplicado:** 7.221 registros (`3.915` vulnerables, `3.306` seguros; `0` duplicados exactos por `code`/`label`/`cwe`).
+- **Total depurado:** 7.183 registros (`3.904` vulnerables, `3.279` seguros; `0` códigos duplicados).
+- **Depuración:** 19 grupos (38 filas) se excluyeron por etiquetas contradictorias o CWE contradictorio; el detalle queda en `reports/dataset_quality.json`. Al fusionar por código canónico no quedan duplicados exactos.
 - **Por fuente:**
-  - `Semgrep Community Rules`: 3.236
+  - `Semgrep Community Rules`: 3.198
   - `OWASP Benchmark Java 1.2`: 2.736
   - `OWASP Benchmark Python 0.1`: 1.230
   - `Dataset profesor (muestra deduplicada)`: 10
   - `synthetic-controlled`: 9
 - **Por lenguaje:**
-  - `Java`: 3.395
-  - `Python`: 2.762
-  - `JavaScript`: 709
-  - `Configuration`: 268
+  - `Java`: 3.379
+  - `Python`: 2.750
+  - `JavaScript`: 705
+  - `Configuration`: 262
   - `TypeScript`: 87
 
 ## Procedimiento de muestreo y partición
 
-1. Todos los registros se deduplican por `(code, label, cwe)`.
-2. Los 7.202 registros de fuentes públicas (`OWASP Benchmark Java 1.2`, `OWASP Benchmark Python 0.1` y `Semgrep Community Rules`) se dividen en **70% entrenamiento (5.060) / 15% validación (1.096) / 15% prueba (1.046)** mediante partición estratificada por `(fuente, lenguaje, categoría)` y **agrupada por `split_group`**, garantizando cero solapamiento de archivos de prueba/regla entre particiones (`random_state=42`).
+1. Los registros se normalizan por código canónico (saltos de línea, espacios finales y líneas en blanco) y se agrupan por ese código. Los grupos con más de una fila se fusionan si coinciden etiqueta y CWE; si no, se excluyen y quedan registrados en `reports/dataset_quality.json`.
+2. Los registros públicos (`OWASP Benchmark Java 1.2`, `OWASP Benchmark Python 0.1` y `Semgrep Community Rules`) se dividen en **70% entrenamiento (5.051) / 15% validación (1.091) / 15% prueba (1.041)** mediante partición estratificada por `(fuente, lenguaje, categoría)` y **agrupada por `split_group`** (`random_state=42`). La asignación se persiste en `data/splits.csv` (`record_id,split`) para que sea auditable sin reejecutar el entrenamiento; la partición no comparte códigos entre conjuntos.
 3. Las 10 muestras del docente y los 9 casos controlados de configuración se agregan exclusivamente a entrenamiento; la validación y la prueba contienen únicamente datos públicos no vistos.
-4. Solo se entrenan y evalúan categorías con soporte público suficiente (`>= 15` en entrenamiento público y `>= 3` en prueba pública): **6 categorías de OWASP Top 10:2025** (`A01, A02, A04, A05, A07, A08`) y **5 categorías de OWASP API Security Top 10:2023** (`API2, API3, API7, API8, API10`). Las 9 categorías restantes se declaran explícitamente como **`no evaluada`**.
+4. Solo se entrenan y evalúan categorías con soporte público suficiente (`>= 15` en entrenamiento público y `>= 3` en prueba pública): **6 categorías de OWASP Top 10:2025** (`A01, A02, A04, A05, A07, A08`) y **5 categorías de OWASP API Security Top 10:2023** (`API2, API3, API7, API8, API10`). Las 9 categorías restantes se declaran explícitamente como **`no evaluada`**. La partición sigue siendo agrupada por archivo/regla, no por proyecto de origen; la validación externa es obligatoria para afirmar generalización.
 
 ## Limitaciones de las fuentes
 
 - Los benchmarks OWASP y los archivos de prueba de `semgrep-rules` consisten en casos curados más cortos y regulares que repositorios productivos completos; por ello la evaluación sobre proyectos de microservicios externos sigue siendo indispensable.
-- TypeScript (87 registros en total, 3 en prueba) y Configuration (268 en total, 31 en prueba) tienen menor volumen que Java/Python.
+- TypeScript (87 registros en total, 3 en prueba) y Configuration (262 en total, 30 en prueba) tienen menor volumen que Java/Python.
 - Categorías dependientes de autorización por objeto/función (`API1`, `API5`), lógica de negocio (`A06`, `API6`), inventario (`API9`), cadena de suministro (`A03`), logging (`A09`), condiciones excepcionales (`A10`) o límites de consumo (`API4`) quedan declaradas como `no evaluada` al no contar con soporte público suficiente en prueba.

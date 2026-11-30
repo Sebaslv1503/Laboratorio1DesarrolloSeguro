@@ -13,20 +13,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from vulnminer.catalog import API_CWE, OWASP_CWE
-
-SCHEMA = [
-    "record_id",
-    "code",
-    "language",
-    "label",
-    "cwe",
-    "owasp_categories",
-    "api_categories",
-    "provenance",
-    "source_id",
-    "split_group",
-    "synthetic",
-]
+from vulnminer.dataset import SCHEMA, clean_dataset
 
 SEMGREP_EXTENSIONS = {
     ".py": "Python",
@@ -439,10 +426,12 @@ def build(
             )
         )
 
-    data = (
-        pd.DataFrame(rows, columns=SCHEMA)
-        .drop_duplicates(subset=["code", "label", "cwe"], keep="first")
-        .reset_index(drop=True)
+    data, quality = clean_dataset(pd.DataFrame(rows, columns=SCHEMA))
+    print(
+        f"Descartados {quality['removed_records']} registros ambiguos "
+        f"({quality['label_conflict_groups']} grupos con etiquetas contradictorias, "
+        f"{quality['cwe_conflict_groups']} con CWE contradictorio).",
+        file=sys.stderr,
     )
     data.to_csv(output, index=False, encoding="utf-8")
     return data

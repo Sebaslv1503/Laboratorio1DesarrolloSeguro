@@ -1,0 +1,446 @@
+{
+  "input_records": 7221,
+  "output_records": 7183,
+  "removed_records": 38,
+  "duplicate_groups": 19,
+  "duplicate_rows_removed": 19,
+  "merged_duplicate_rows": 0,
+  "label_conflict_groups": 11,
+  "cwe_conflict_groups": 8,
+  "ambiguous_groups": 19,
+  "unique_codes": 7183,
+  "labels": {
+    "vulnerable": 3904,
+    "safe": 3279
+  },
+  "languages": {
+    "Java": 3379,
+    "Python": 2750,
+    "JavaScript": 705,
+    "Configuration": 262,
+    "TypeScript": 87
+  },
+  "provenance": {
+    "Semgrep Community Rules": 3198,
+    "OWASP Benchmark Java 1.2": 2736,
+    "OWASP Benchmark Python 0.1": 1230,
+    "Dataset profesor (muestra deduplicada)": 10,
+    "synthetic-controlled": 9
+  },
+  "dropped": [
+    {
+      "record_ids": [
+        "dfd1b398fc52c6bf",
+        "580cfe9a6ce41e0f"
+      ],
+      "reason": "CWE contradictorio",
+      "labels": [
+        "safe"
+      ],
+      "cwes": [
+        "327",
+        "798"
+      ],
+      "provenance": [
+        "Semgrep Community Rules"
+      ],
+      "source_ids": [
+        "semgrep:java/java-jwt/security/jwt-hardcode.java:L26",
+        "semgrep:java/java-jwt/security/jwt-none-alg.java:L35"
+      ]
+    },
+    {
+      "record_ids": [
+        "7728c25e85b025a8",
+        "3b2a0a801279e592"
+      ],
+      "reason": "CWE contradictorio",
+      "labels": [
+        "safe"
+      ],
+      "cwes": [
+        "326",
+        "327"
+      ],
+      "provenance": [
+        "Semgrep Community Rules"
+      ],
+      "source_ids": [
+        "semgrep:java/lang/security/audit/cbc-padding-oracle.fixed.java:L26",
+        "semgrep:java/lang/security/audit/crypto/des-is-deprecated.fixed.java:L33"
+      ]
+    },
+    {
+      "record_ids": [
+        "93cb5054535c2d1a",
+        "5ad017f371112953"
+      ],
+      "reason": "CWE contradictorio",
+      "labels": [
+        "safe"
+      ],
+      "cwes": [
+        "1004",
+        "614"
+      ],
+      "provenance": [
+        "Semgrep Community Rules"
+      ],
+      "source_ids": [
+        "semgrep:java/lang/security/audit/cookie-missing-httponly.java:L70",
+        "semgrep:java/lang/security/audit/cookie-missing-secure-flag.java:L69"
+      ]
+    },
+    {
+      "record_ids": [
+        "8a94dbf024267065",
+        "abc7cd544a3b33de"
+      ],
+      "reason": "etiquetas contradictorias",
+      "labels": [
+        "safe",
+        "vulnerable"
+      ],
+      "cwes": [
+        "328"
+      ],
+      "provenance": [
+        "Semgrep Community Rules"
+      ],
+      "source_ids": [
+        "semgrep:java/lang/security/audit/crypto/use-of-md5-digest-utils.fixed.java:L6",
+        "semgrep:java/lang/security/audit/crypto/use-of-md5.java:L6"
+      ]
+    },
+    {
+      "record_ids": [
+        "e83e15a5a79896ab",
+        "78985319f7d558ee"
+      ],
+      "reason": "etiquetas contradictorias",
+      "labels": [
+        "safe",
+        "vulnerable"
+      ],
+      "cwes": [
+        "89"
+      ],
+      "provenance": [
+        "Semgrep Community Rules"
+      ],
+      "source_ids": [
+        "semgrep:java/lang/security/audit/sqli/jpa-sqli.java:L45",
+        "semgrep:java/lang/security/audit/sqli/jpa-sqli.java:L56"
+      ]
+    },
+    {
+      "record_ids": [
+        "26a0e09c32f12305",
+        "3178a9d3f88ec462"
+      ],
+      "reason": "etiquetas contradictorias",
+      "labels": [
+        "safe",
+        "vulnerable"
+      ],
+      "cwes": [
+        "89"
+      ],
+      "provenance": [
+        "Semgrep Community Rules"
+      ],
+      "source_ids": [
+        "semgrep:java/lang/security/audit/sqli/tainted-sql-from-http-request.java:L57",
+        "semgrep:java/lang/security/audit/sqli/tainted-sql-from-http-request.java:L277"
+      ]
+    },
+    {
+      "record_ids": [
+        "0db8f133b145e372",
+        "d06f39404e9d64ce"
+      ],
+      "reason": "etiquetas contradictorias",
+      "labels": [
+        "safe",
+        "vulnerable"
+      ],
+      "cwes": [
+        "90"
+      ],
+      "provenance": [
+        "Semgrep Community Rules"
+      ],
+      "source_ids": [
+        "semgrep:java/lang/security/audit/tainted-ldapi-from-http-request.java:L167",
+        "semgrep:java/lang/security/audit/tainted-ldapi-from-http-request.java:L337"
+      ]
+    },
+    {
+      "record_ids": [
+        "83811d86b3320765",
+        "c0e8e008080c5233"
+      ],
+      "reason": "etiquetas contradictorias",
+      "labels": [
+        "safe",
+        "vulnerable"
+      ],
+      "cwes": [
+        "79"
+      ],
+      "provenance": [
+        "Semgrep Community Rules"
+      ],
+      "source_ids": [
+        "semgrep:java/spring/security/injection/tainted-html-string.java:L267",
+        "semgrep:java/spring/security/injection/tainted-html-string.java:L297"
+      ]
+    },
+    {
+      "record_ids": [
+        "a8ea2a22f277ea00",
+        "28bff3ff194caa93"
+      ],
+      "reason": "CWE contradictorio",
+      "labels": [
+        "safe"
+      ],
+      "cwes": [
+        "79",
+        "89"
+      ],
+      "provenance": [
+        "Semgrep Community Rules"
+      ],
+      "source_ids": [
+        "semgrep:javascript/express/security/injection/raw-html-format.js:L43",
+        "semgrep:javascript/express/security/injection/tainted-sql-string.js:L64"
+      ]
+    },
+    {
+      "record_ids": [
+        "9981e1704c086b55",
+        "50ee3e18eaf4c6b8"
+      ],
+      "reason": "CWE contradictorio",
+      "labels": [
+        "safe"
+      ],
+      "cwes": [
+        "79",
+        "89"
+      ],
+      "provenance": [
+        "Semgrep Community Rules"
+      ],
+      "source_ids": [
+        "semgrep:javascript/express/security/injection/raw-html-format.js:L48",
+        "semgrep:javascript/express/security/injection/tainted-sql-string.js:L69"
+      ]
+    },
+    {
+      "record_ids": [
+        "b00b83bd53888869",
+        "cdafc656d87680f1"
+      ],
+      "reason": "etiquetas contradictorias",
+      "labels": [
+        "safe",
+        "vulnerable"
+      ],
+      "cwes": [
+        "326"
+      ],
+      "provenance": [
+        "Semgrep Community Rules"
+      ],
+      "source_ids": [
+        "semgrep:python/cryptography/security/insufficient-dsa-key-size.fixed.py:L8",
+        "semgrep:python/cryptography/security/insufficient-dsa-key-size.fixed.py:L16"
+      ]
+    },
+    {
+      "record_ids": [
+        "d329526cb84f586b",
+        "dc703a6a9436872d"
+      ],
+      "reason": "CWE contradictorio",
+      "labels": [
+        "safe"
+      ],
+      "cwes": [
+        "79",
+        "918"
+      ],
+      "provenance": [
+        "Semgrep Community Rules"
+      ],
+      "source_ids": [
+        "semgrep:python/flask/security/injection/raw-html-concat.py:L16",
+        "semgrep:python/flask/security/injection/tainted-url-host.py:L24"
+      ]
+    },
+    {
+      "record_ids": [
+        "148f85500c45191e",
+        "c111944e41027051"
+      ],
+      "reason": "etiquetas contradictorias",
+      "labels": [
+        "safe",
+        "vulnerable"
+      ],
+      "cwes": [
+        "116"
+      ],
+      "provenance": [
+        "Semgrep Community Rules"
+      ],
+      "source_ids": [
+        "semgrep:python/jinja2/security/audit/autoescape-disabled-false.py:L15",
+        "semgrep:python/jinja2/security/audit/missing-autoescape-disabled.fixed.py:L15"
+      ]
+    },
+    {
+      "record_ids": [
+        "df5b38e8b5e5ea44",
+        "9786bdb0eac9ad8e"
+      ],
+      "reason": "etiquetas contradictorias",
+      "labels": [
+        "safe",
+        "vulnerable"
+      ],
+      "cwes": [
+        "116"
+      ],
+      "provenance": [
+        "Semgrep Community Rules"
+      ],
+      "source_ids": [
+        "semgrep:python/jinja2/security/audit/autoescape-disabled-false.py:L39",
+        "semgrep:python/jinja2/security/audit/missing-autoescape-disabled.fixed.py:L45"
+      ]
+    },
+    {
+      "record_ids": [
+        "5a48e91be766fc33",
+        "664b7c8b5a9032f1"
+      ],
+      "reason": "CWE contradictorio",
+      "labels": [
+        "safe"
+      ],
+      "cwes": [
+        "1004",
+        "614"
+      ],
+      "provenance": [
+        "Semgrep Community Rules"
+      ],
+      "source_ids": [
+        "semgrep:python/pyramid/audit/set-cookie-httponly-unsafe-default.py:L29",
+        "semgrep:python/pyramid/audit/set-cookie-secure-unsafe-default.py:L30"
+      ]
+    },
+    {
+      "record_ids": [
+        "26de36f9685cae64",
+        "55bea72c625c06a5"
+      ],
+      "reason": "CWE contradictorio",
+      "labels": [
+        "safe"
+      ],
+      "cwes": [
+        "1004",
+        "614"
+      ],
+      "provenance": [
+        "Semgrep Community Rules"
+      ],
+      "source_ids": [
+        "semgrep:python/pyramid/audit/set-cookie-httponly-unsafe-default.py:L47",
+        "semgrep:python/pyramid/audit/set-cookie-secure-unsafe-default.py:L48"
+      ]
+    },
+    {
+      "record_ids": [
+        "be676621643f06cb",
+        "d0ec704d7a86b5e4"
+      ],
+      "reason": "etiquetas contradictorias",
+      "labels": [
+        "safe",
+        "vulnerable"
+      ],
+      "cwes": [
+        "732"
+      ],
+      "provenance": [
+        "Semgrep Community Rules"
+      ],
+      "source_ids": [
+        "semgrep:yaml/kubernetes/security/allow-privilege-escalation-no-securitycontext.test.yaml:L5",
+        "semgrep:yaml/kubernetes/security/allow-privilege-escalation-true.fixed.test.yaml:L5"
+      ]
+    },
+    {
+      "record_ids": [
+        "8448956e7a76d272",
+        "7db73d05cd1b913c"
+      ],
+      "reason": "etiquetas contradictorias",
+      "labels": [
+        "safe",
+        "vulnerable"
+      ],
+      "cwes": [
+        "732"
+      ],
+      "provenance": [
+        "Semgrep Community Rules"
+      ],
+      "source_ids": [
+        "semgrep:yaml/kubernetes/security/allow-privilege-escalation-no-securitycontext.test.yaml:L8",
+        "semgrep:yaml/kubernetes/security/allow-privilege-escalation.test.yaml:L10"
+      ]
+    },
+    {
+      "record_ids": [
+        "dab0952676a4f911",
+        "8d9127f4ecc8f326"
+      ],
+      "reason": "etiquetas contradictorias",
+      "labels": [
+        "safe",
+        "vulnerable"
+      ],
+      "cwes": [
+        "250"
+      ],
+      "provenance": [
+        "Semgrep Community Rules"
+      ],
+      "source_ids": [
+        "semgrep:yaml/kubernetes/security/run-as-non-root-unsafe-value.fixed.test.yaml:L21",
+        "semgrep:yaml/kubernetes/security/run-as-non-root-unsafe-value.fixed.test.yaml:L36"
+      ]
+    }
+  ],
+  "splits": {
+    "total": 7183,
+    "counts": {
+      "train": 5051,
+      "val": 1091,
+      "test": 1041
+    },
+    "proportions": {
+      "train": 0.7032,
+      "val": 0.1519,
+      "test": 0.1449
+    },
+    "codes_in_multiple_splits": 0,
+    "train_only_records": 19
+  }
+}

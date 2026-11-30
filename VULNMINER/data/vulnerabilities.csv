@@ -282057,17 +282057,6 @@ fe3b23e466860520,"static String secret = ""REDACTED"";
         } catch (JWTCreationException exception){
             //Invalid Signing configuration / Couldn't convert Claims.
         }",Java,vulnerable,798,A07:2025,API2:2023,Semgrep Community Rules,semgrep:java/java-jwt/security/jwt-hardcode.java:L14,semgrep:java/java-jwt/security/jwt-hardcode.yaml,False
-dfd1b398fc52c6bf,"}
-
-    private static void ok1(String secretKey) {
-        try {
-            Algorithm algorithm = Algorithm.HMAC256(secretKey);
-            String token = REDACTED
-                .withIssuer(""auth0"")
-                .sign(algorithm);
-        } catch (JWTCreationException exception){
-            //Invalid Signing configuration / Couldn't convert Claims.
-        }",Java,safe,798,,,Semgrep Community Rules,semgrep:java/java-jwt/security/jwt-hardcode.java:L26,semgrep:java/java-jwt/security/jwt-hardcode.yaml,False
 427c49a7131e990f,"}
 
 abstract class App2
@@ -282101,17 +282090,6 @@ b6e06e1befd6bc26,"}
             //Invalid Signing configuration / Couldn't convert Claims.
         }
     }",Java,vulnerable,327,A04:2025,,Semgrep Community Rules,semgrep:java/java-jwt/security/jwt-none-alg.java:L24,semgrep:java/java-jwt/security/jwt-none-alg.yaml,False
-580cfe9a6ce41e0f,"}
-
-    private static void ok1(String secretKey) {
-        try {
-            Algorithm algorithm = Algorithm.HMAC256(secretKey);
-            String token = REDACTED
-                .withIssuer(""auth0"")
-                .sign(algorithm);
-        } catch (JWTCreationException exception){
-            //Invalid Signing configuration / Couldn't convert Claims.
-        }",Java,safe,327,,,Semgrep Community Rules,semgrep:java/java-jwt/security/jwt-none-alg.java:L35,semgrep:java/java-jwt/security/jwt-none-alg.yaml,False
 68c69d79b0c7e1e6,"public class PoC_resource {
   @POST
   @Path(""/concat"")
@@ -282307,15 +282285,6 @@ public class Cls {
     }
 
     protected void ok(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {",Java,vulnerable,327,A04:2025,,Semgrep Community Rules,semgrep:java/lang/security/audit/cbc-padding-oracle.fixed.java:L19,semgrep:java/lang/security/audit/cbc-padding-oracle.yaml,False
-7728c25e85b025a8,"byte[] cipherText = c.doFinal(plainText);
-    }
-
-    protected void ok(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        Cipher c = Cipher.getInstance(""AES/GCM/NoPadding"");
-        c.init(Cipher.ENCRYPT_MODE, k, iv);
-        byte[] cipherText = c.doFinal(plainText);
-    }
-}",Java,safe,327,,,Semgrep Community Rules,semgrep:java/lang/security/audit/cbc-padding-oracle.fixed.java:L26,semgrep:java/lang/security/audit/cbc-padding-oracle.yaml,False
 a6d869af8bbe7f00,"private static org.apache.log4j.Logger log = Logger.getLogger(Register.class);
 
     // cf. https://find-sec-bugs.github.io/bugs.htm#TDES_USAGE
@@ -282524,17 +282493,6 @@ faed98796d04a2cf,"@RequestMapping(value = ""/cookie4"", method = ""GET"")
         // we have an existing cookie on another path: clear it, and add a new cookie on root path
         existingCookie.setValue("""");
         existingCookie.setMaxAge(0);",Java,vulnerable,1004,A02:2025,API8:2023,Semgrep Community Rules,semgrep:java/lang/security/audit/cookie-missing-httponly.java:L64,semgrep:java/lang/security/audit/cookie-missing-httponly.yaml,False
-93cb5054535c2d1a,"} else {
-        // we have an existing cookie on another path: clear it, and add a new cookie on root path
-        existingCookie.setValue("""");
-        existingCookie.setMaxAge(0);
-        response.addCookie(existingCookie);
-
-        Cookie c = new Cookie(name, value);
-        c.setPath(Constant.cookiePath);
-        c.setMaxAge(expiration);
-        if (Constant.cookieHttpOnly) {
-          setHttpOnly(existingCookie);",Java,safe,1004,,,Semgrep Community Rules,semgrep:java/lang/security/audit/cookie-missing-httponly.java:L70,semgrep:java/lang/security/audit/cookie-missing-httponly.yaml,False
 69c19e9690f4a74a,"if (Constant.cookieDomain != null) {
           c.setDomain(Constant.cookieDomain);
         }
@@ -282625,17 +282583,6 @@ b2aa4794727855d1,"@RequestMapping(value = ""/cookie5"", method = ""GET"")
         // we have an existing cookie on another path: clear it, and add a new cookie on root path
         existingCookie.setValue("""");
         existingCookie.setMaxAge(0);",Java,safe,614,,,Semgrep Community Rules,semgrep:java/lang/security/audit/cookie-missing-secure-flag.java:L63,semgrep:java/lang/security/audit/cookie-missing-secure-flag.yaml,False
-5ad017f371112953,"} else {
-        // we have an existing cookie on another path: clear it, and add a new cookie on root path
-        existingCookie.setValue("""");
-        existingCookie.setMaxAge(0);
-        response.addCookie(existingCookie);
-
-        Cookie c = new Cookie(name, value);
-        c.setPath(Constant.cookiePath);
-        c.setMaxAge(expiration);
-        if (Constant.cookieHttpOnly) {
-          setHttpOnly(existingCookie);",Java,safe,614,,,Semgrep Community Rules,semgrep:java/lang/security/audit/cookie-missing-secure-flag.java:L69,semgrep:java/lang/security/audit/cookie-missing-secure-flag.yaml,False
 fd03fc08c773b5ab,"c.setSecure(Constant.cookieSecure);
         if (Constant.cookieDomain != null) {
           c.setDomain(Constant.cookieDomain);
@@ -282688,15 +282635,6 @@ acc4ee17ff7355e7,"byte[] cipherText = c.doFinal(plainText);
     }
 
     protected void ok(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {",Java,vulnerable,326,A04:2025,,Semgrep Community Rules,semgrep:java/lang/security/audit/crypto/des-is-deprecated.fixed.java:L26,semgrep:java/lang/security/audit/crypto/des-is-deprecated.yaml,False
-3b2a0a801279e592,"byte[] cipherText = c.doFinal(plainText);
-    }
-
-    protected void ok(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        Cipher c = Cipher.getInstance(""AES/GCM/NoPadding"");
-        c.init(Cipher.ENCRYPT_MODE, k, iv);
-        byte[] cipherText = c.doFinal(plainText);
-    }
-}",Java,safe,326,,,Semgrep Community Rules,semgrep:java/lang/security/audit/crypto/des-is-deprecated.fixed.java:L33,semgrep:java/lang/security/audit/crypto/des-is-deprecated.yaml,False
 537d631eee599955,"private static org.apache.log4j.Logger log = Logger.getLogger(Register.class);
 
     // cf. https://find-sec-bugs.github.io/bugs.htm#TDES_USAGE
@@ -283204,17 +283142,6 @@ fabb3aaec8a90773,"crypto.KeyGenerator.getInstance(""AES/CBC/PKCS7PADDING"");
     javax.crypto.KeyGenerator.getInstance(""AES/CBC/PKCS7PADDING"");
   }
 }",Java,safe,327,,,Semgrep Community Rules,semgrep:java/lang/security/audit/crypto/use-of-default-aes.java:L66,semgrep:java/lang/security/audit/crypto/use-of-default-aes.yaml,False
-8a94dbf024267065,"import org.apache.commons.codec.digest.DigestUtils;
-
-public class Bad{
-  public byte[] bad1(String password) {
-    MessageDigest md5Digest = MessageDigest.getInstance(""MD5"");
-    md5Digest.update(password.getBytes());
-    byte[] hashValue = md5Digest.digest();
-    return hashValue;
-  }
-
-  public byte[] bad2(String password) {",Java,safe,328,,,Semgrep Community Rules,semgrep:java/lang/security/audit/crypto/use-of-md5-digest-utils.fixed.java:L6,semgrep:java/lang/security/audit/crypto/use-of-md5-digest-utils.yaml,False
 137e6b809066788b,"return hashValue;
   }
 
@@ -283294,17 +283221,6 @@ d00103335ad75a72,"return hashValue;
     return hashValue;
   }
 }",Java,safe,328,,,Semgrep Community Rules,semgrep:java/lang/security/audit/crypto/use-of-md5.fixed.java:L50,semgrep:java/lang/security/audit/crypto/use-of-md5.yaml,False
-abc7cd544a3b33de,"import org.apache.commons.codec.digest.DigestUtils;
-
-public class Bad{
-  public byte[] bad1(String password) {
-    MessageDigest md5Digest = MessageDigest.getInstance(""MD5"");
-    md5Digest.update(password.getBytes());
-    byte[] hashValue = md5Digest.digest();
-    return hashValue;
-  }
-
-  public byte[] bad2(String password) {",Java,vulnerable,328,A04:2025,,Semgrep Community Rules,semgrep:java/lang/security/audit/crypto/use-of-md5.java:L6,semgrep:java/lang/security/audit/crypto/use-of-md5.yaml,False
 1ed174b367a6c24c,"return hashValue;
   }
 
@@ -284372,8 +284288,6 @@ a1d70ef49cb13d49,"}
     public void getUserWithNativeQueryUnsafe(EntityManager em, String password) {
         String sql = ""select * from Users where user = 'admin' and password='""+password+""'"";
         em.createNativeQuery(sql);",Java,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:java/lang/security/audit/sqli/jpa-sqli.java:L43,semgrep:java/lang/security/audit/sqli/jpa-sqli.yaml,False
-e83e15a5a79896ab,"em.createNativeQuery(sql);
-        em.createNativeQuery(sql,""testcode.sqli.UserEntity"");",Java,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:java/lang/security/audit/sqli/jpa-sqli.java:L45,semgrep:java/lang/security/audit/sqli/jpa-sqli.yaml,False
 c520243ee2e37b49,"em.createNativeQuery(sql,""testcode.sqli.UserEntity"");
         em.createNativeQuery(sql, UserEntity.class);
 
@@ -284386,22 +284300,10 @@ c520243ee2e37b49,"em.createNativeQuery(sql,""testcode.sqli.UserEntity"");
     public void getUserWithNativeQuerySafe(EntityManager em) {
         String sql = ""select * from Users where user = 'admin'"";
         em.createNativeQuery(sql);",Java,safe,89,,,Semgrep Community Rules,semgrep:java/lang/security/audit/sqli/jpa-sqli.java:L54,semgrep:java/lang/security/audit/sqli/jpa-sqli.yaml,False
-78985319f7d558ee,"em.createNativeQuery(sql);
-        em.createNativeQuery(sql,""testcode.sqli.UserEntity"");",Java,safe,89,,,Semgrep Community Rules,semgrep:java/lang/security/audit/sqli/jpa-sqli.java:L56,semgrep:java/lang/security/audit/sqli/jpa-sqli.yaml,False
 15452175c90ce459,"em.createNativeQuery(sql,""testcode.sqli.UserEntity"");
         em.createNativeQuery(sql, UserEntity.class);
     }
 }",Java,safe,89,,,Semgrep Community Rules,semgrep:java/lang/security/audit/sqli/jpa-sqli.java:L58,semgrep:java/lang/security/audit/sqli/jpa-sqli.yaml,False
-26a0e09c32f12305,"try {
-            java.sql.Connection connection =
-                    org.owasp.benchmark.helpers.DatabaseHelper.getSqlConnection();
-            java.sql.CallableStatement statement = connection.prepareCall(sql);
-            java.sql.ResultSet rs = statement.executeQuery();
-            org.owasp.benchmark.helpers.DatabaseHelper.printResults(rs, sql, response);
-
-        } catch (java.sql.SQLException e) {
-            if (org.owasp.benchmark.helpers.DatabaseHelper.hideSQLErrors) {
-                response.getWriter().println(""Error processing request."");",Java,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:java/lang/security/audit/sqli/tainted-sql-from-http-request.java:L57,semgrep:java/lang/security/audit/sqli/tainted-sql-from-http-request.yaml,False
 9ade801205d65003,"String sql = ""INSERT INTO users (username, password) VALUES ('foo','"" + param + ""')"";
 
         try {
@@ -284444,16 +284346,6 @@ c520243ee2e37b49,"em.createNativeQuery(sql,""testcode.sqli.UserEntity"");
             //		System.out.println(""Your results are"");
             while (results.next()) {
                 response.getWriter()",Java,vulnerable,89,A05:2025,,Semgrep Community Rules,semgrep:java/lang/security/audit/sqli/tainted-sql-from-http-request.java:L223,semgrep:java/lang/security/audit/sqli/tainted-sql-from-http-request.yaml,False
-3178a9d3f88ec462,"try {
-            java.sql.Connection connection =
-                    org.owasp.benchmark.helpers.DatabaseHelper.getSqlConnection();
-            java.sql.CallableStatement statement = connection.prepareCall(sql);
-            java.sql.ResultSet rs = statement.executeQuery();
-            org.owasp.benchmark.helpers.DatabaseHelper.printResults(rs, sql, response);
-
-        } catch (java.sql.SQLException e) {
-            if (org.owasp.benchmark.helpers.DatabaseHelper.hideSQLErrors) {
-                response.getWriter().println(""Error processing request."");",Java,safe,89,,,Semgrep Community Rules,semgrep:java/lang/security/audit/sqli/tainted-sql-from-http-request.java:L277,semgrep:java/lang/security/audit/sqli/tainted-sql-from-http-request.yaml,False
 a6bc19fc684b125f,"public class TurbineSql {
 
     public void injection111(BasePeer peer1, String injection) {
@@ -284646,17 +284538,6 @@ a5aeb9df16399662,"javax.naming.directory.InitialDirContext idc =
                 javax.naming.directory.Attributes attrs = sr.getAttributes();
 
                 javax.naming.directory.Attribute attr = attrs.get(""uid"");",Java,vulnerable,90,A05:2025,,Semgrep Community Rules,semgrep:java/lang/security/audit/tainted-ldapi-from-http-request.java:L68,semgrep:java/lang/security/audit/tainted-ldapi-from-http-request.yaml,False
-0db8f133b145e372,"Object[] filters = new Object[] {""The streetz 4 Ms bar""};
-            // System.out.println(""Filter "" + filter);
-            boolean found = false;
-            javax.naming.NamingEnumeration<javax.naming.directory.SearchResult> results =
-                    ctx.search(base, filter, filters, sc);
-            while (results.hasMore()) {
-                javax.naming.directory.SearchResult sr =
-                        (javax.naming.directory.SearchResult) results.next();
-                javax.naming.directory.Attributes attrs = sr.getAttributes();
-
-                javax.naming.directory.Attribute attr = attrs.get(""uid"");",Java,vulnerable,90,A05:2025,,Semgrep Community Rules,semgrep:java/lang/security/audit/tainted-ldapi-from-http-request.java:L167,semgrep:java/lang/security/audit/tainted-ldapi-from-http-request.yaml,False
 e27dfd8516b4ad6d,"javax.naming.directory.InitialDirContext idc =
                     (javax.naming.directory.InitialDirContext) ctx;
             boolean found = false;
@@ -284667,17 +284548,6 @@ e27dfd8516b4ad6d,"javax.naming.directory.InitialDirContext idc =
                 javax.naming.directory.SearchResult sr =
                         (javax.naming.directory.SearchResult) results.next();
                 javax.naming.directory.Attributes attrs = sr.getAttributes();",Java,vulnerable,90,A05:2025,,Semgrep Community Rules,semgrep:java/lang/security/audit/tainted-ldapi-from-http-request.java:L263,semgrep:java/lang/security/audit/tainted-ldapi-from-http-request.yaml,False
-d06f39404e9d64ce,"Object[] filters = new Object[] {""The streetz 4 Ms bar""};
-            // System.out.println(""Filter "" + filter);
-            boolean found = false;
-            javax.naming.NamingEnumeration<javax.naming.directory.SearchResult> results =
-                    ctx.search(base, filter, filters, sc);
-            while (results.hasMore()) {
-                javax.naming.directory.SearchResult sr =
-                        (javax.naming.directory.SearchResult) results.next();
-                javax.naming.directory.Attributes attrs = sr.getAttributes();
-
-                javax.naming.directory.Attribute attr = attrs.get(""uid"");",Java,safe,90,,,Semgrep Community Rules,semgrep:java/lang/security/audit/tainted-ldapi-from-http-request.java:L337,semgrep:java/lang/security/audit/tainted-ldapi-from-http-request.yaml,False
 f035840359072b4c,"}
         }
 
@@ -286801,26 +286671,6 @@ bb5ef5cf41337db0,"String.format(
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
     }",Java,vulnerable,79,A05:2025,,Semgrep Community Rules,semgrep:java/spring/security/injection/tainted-html-string.java:L238,semgrep:java/spring/security/injection/tainted-html-string.yaml,False
-83811d86b3320765,"|| allowedValues.contains(imageLocation)) {
-
-            vulnerablePayloadWithPlaceHolder += imageLocation;
-
-            return new ResponseEntity<Success>(vulnerablePayloadWithPlaceHolder, HttpStatus.OK);
-
-        } else {
-            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-        }
-    }",Java,vulnerable,79,A05:2025,,Semgrep Community Rules,semgrep:java/spring/security/injection/tainted-html-string.java:L267,semgrep:java/spring/security/injection/tainted-html-string.yaml,False
-c0e8e008080c5233,"|| allowedValues.contains(imageLocation)) {
-
-            vulnerablePayloadWithPlaceHolder += imageLocation;
-
-            return new ResponseEntity<Success>(vulnerablePayloadWithPlaceHolder, HttpStatus.OK);
-
-        } else {
-            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-        }
-    }",Java,safe,79,,,Semgrep Community Rules,semgrep:java/spring/security/injection/tainted-html-string.java:L297,semgrep:java/spring/security/injection/tainted-html-string.yaml,False
 77244abe18628775,"HtmlUtils.htmlEscapeHex(imageLocation));
 
             String cleaned = Encode.forHtml(payload);
@@ -289583,24 +289433,6 @@ app.get('/ok', async (req, res) => {
 })
 
 app.post('/ok2', async (req, res) => {",JavaScript,safe,79,,,Semgrep Community Rules,semgrep:javascript/express/security/injection/raw-html-format.js:L38,semgrep:javascript/express/security/injection/raw-html-format.yaml,False
-a8ea2a22f277ea00,"res.send(""message: "" + req.query.message);
-})
-
-app.post('/ok2', async (req, res) => {
-    res.send(`message: ${req.query.message}`);
-})
-
-app.post('/ok3', async (req, res) => {",JavaScript,safe,79,,,Semgrep Community Rules,semgrep:javascript/express/security/injection/raw-html-format.js:L43,semgrep:javascript/express/security/injection/raw-html-format.yaml,False
-9981e1704c086b55,"res.send(`message: ${req.query.message}`);
-})
-
-app.post('/ok3', async (req, res) => {
-    var data = ""message: "" + req.query.message;
-    res.send(data);
-})
-
-app.post('/ok4', async (req, res) => {
-    var data = ""message: """,JavaScript,safe,79,,,Semgrep Community Rules,semgrep:javascript/express/security/injection/raw-html-format.js:L48,semgrep:javascript/express/security/injection/raw-html-format.yaml,False
 d4cfe34bdc603268,"})
 
 app.post('/ok4', async (req, res) => {
@@ -289689,24 +289521,6 @@ app.get('/ok', async (req, res) => {
 })
 
 app.post('/ok2', async (req, res) => {",JavaScript,safe,89,,,Semgrep Community Rules,semgrep:javascript/express/security/injection/tainted-sql-string.js:L59,semgrep:javascript/express/security/injection/tainted-sql-string.yaml,False
-28bff3ff194caa93,"res.send(""message: "" + req.query.message);
-})
-
-app.post('/ok2', async (req, res) => {
-    res.send(`message: ${req.query.message}`);
-})
-
-app.post('/ok3', async (req, res) => {",JavaScript,safe,89,,,Semgrep Community Rules,semgrep:javascript/express/security/injection/tainted-sql-string.js:L64,semgrep:javascript/express/security/injection/tainted-sql-string.yaml,False
-50ee3e18eaf4c6b8,"res.send(`message: ${req.query.message}`);
-})
-
-app.post('/ok3', async (req, res) => {
-    var data = ""message: "" + req.query.message;
-    res.send(data);
-})
-
-app.post('/ok4', async (req, res) => {
-    var data = ""message: """,JavaScript,safe,89,,,Semgrep Community Rules,semgrep:javascript/express/security/injection/tainted-sql-string.js:L69,semgrep:javascript/express/security/injection/tainted-sql-string.yaml,False
 7a9f07f9c641dfca,"})
 
 app.post('/ok4', async (req, res) => {
@@ -293160,21 +292974,11 @@ from cryptography.hazmat.primitives.asymmetric import dsa
 
 dsa.generate_private_key(key_size=2048,
                          backend=backends.default_backend())",Python,safe,326,,,Semgrep Community Rules,semgrep:python/cryptography/security/insufficient-dsa-key-size.fixed.py:L4,semgrep:python/cryptography/security/insufficient-dsa-key-size.yaml,False
-b00b83bd53888869,"dsa.generate_private_key(key_size=2048,
-                         backend=backends.default_backend())
-
-dsa.generate_private_key(2048,
-                         backend=backends.default_backend())",Python,safe,326,,,Semgrep Community Rules,semgrep:python/cryptography/security/insufficient-dsa-key-size.fixed.py:L8,semgrep:python/cryptography/security/insufficient-dsa-key-size.yaml,False
 6c695a3e61e19a28,"dsa.generate_private_key(2048,
                          backend=backends.default_backend())
 
 dsa.generate_private_key(key_size=2048,
                          backend=backends.default_backend())",Python,vulnerable,326,A04:2025,,Semgrep Community Rules,semgrep:python/cryptography/security/insufficient-dsa-key-size.fixed.py:L12,semgrep:python/cryptography/security/insufficient-dsa-key-size.yaml,False
-cdafc656d87680f1,"dsa.generate_private_key(key_size=2048,
-                         backend=backends.default_backend())
-
-dsa.generate_private_key(2048,
-                         backend=backends.default_backend())",Python,vulnerable,326,A04:2025,,Semgrep Community Rules,semgrep:python/cryptography/security/insufficient-dsa-key-size.fixed.py:L16,semgrep:python/cryptography/security/insufficient-dsa-key-size.yaml,False
 e447da7fc1ae7991,"dsa.generate_private_key(2048,
                          backend=backends.default_backend())
 
@@ -296383,14 +296187,6 @@ def route_param(route_param):
 @app.route(""/route_param_ok/<route_param>"")
 def route_param_ok(route_param):
     print(""blah"")",Python,vulnerable,79,A05:2025,,Semgrep Community Rules,semgrep:python/flask/security/injection/raw-html-concat.py:L10,semgrep:python/flask/security/injection/raw-html-concat.yaml,False
-d329526cb84f586b,"@app.route(""/route_param_ok/<route_param>"")
-def route_param_ok(route_param):
-    print(""blah"")
-    return ""<a href='https://example.com'>Click me!</a>""
-
-@app.route(""/route_param_format/<route_param>"")
-def route_param_format(route_param):
-    print(""blah"")",Python,safe,79,,,Semgrep Community Rules,semgrep:python/flask/security/injection/raw-html-concat.py:L16,semgrep:python/flask/security/injection/raw-html-concat.yaml,False
 ef741e173e844aeb,"@app.route(""/route_param_format/<route_param>"")
 def route_param_format(route_param):
     print(""blah"")
@@ -296690,14 +296486,6 @@ def route_param(route_param):
 
 @app.route(""/route_param_ok/<route_param>"")
 def route_param_ok(route_param):",Python,vulnerable,918,A01:2025,API7:2023,Semgrep Community Rules,semgrep:python/flask/security/injection/tainted-url-host.py:L15,semgrep:python/flask/security/injection/tainted-url-host.yaml,False
-dc703a6a9436872d,"@app.route(""/route_param_ok/<route_param>"")
-def route_param_ok(route_param):
-    print(""blah"")
-    return ""<a href='https://example.com'>Click me!</a>""
-
-@app.route(""/route_param_format/<route_param>"")
-def route_param_format(route_param):
-    print(""blah"")",Python,safe,918,,,Semgrep Community Rules,semgrep:python/flask/security/injection/tainted-url-host.py:L24,semgrep:python/flask/security/injection/tainted-url-host.yaml,False
 2e6e234d7c9c4ff1,"@app.route(""/route_param_format/<route_param>"")
 def route_param_format(route_param):
     print(""blah"")
@@ -297386,10 +297174,6 @@ def fake_func():
     return 'foobar'
 
 Environment(loader=templateLoader, autoescape=True)",Python,vulnerable,116,A05:2025,,Semgrep Community Rules,semgrep:python/jinja2/security/audit/autoescape-disabled-false.fixed.py:L39,semgrep:python/jinja2/security/audit/autoescape-disabled-false.yaml,False
-148f85500c45191e,"templateEnv = jinja2.Environment(autoescape=True,
-        loader=templateLoader )
-
-Environment(loader=templateLoader, load=templateLoader, autoescape=something)",Python,vulnerable,116,A05:2025,,Semgrep Community Rules,semgrep:python/jinja2/security/audit/autoescape-disabled-false.py:L15,semgrep:python/jinja2/security/audit/autoescape-disabled-false.yaml,False
 896309e89ade7698,"Environment(loader=templateLoader, load=templateLoader, autoescape=something)
 
 templateEnv = jinja2.Environment(autoescape=False, loader=templateLoader )
@@ -297404,14 +297188,6 @@ Environment(loader=templateLoader,
 Environment(loader=templateLoader, autoescape=select_autoescape())
 
 Environment(loader=templateLoader,",Python,safe,116,,,Semgrep Community Rules,semgrep:python/jinja2/security/audit/autoescape-disabled-false.py:L29,semgrep:python/jinja2/security/audit/autoescape-disabled-false.yaml,False
-df5b38e8b5e5ea44,"def fake_func():
-    return 'foobar'
-
-Environment(loader=templateLoader, autoescape=fake_func())",Python,vulnerable,116,A05:2025,,Semgrep Community Rules,semgrep:python/jinja2/security/audit/autoescape-disabled-false.py:L39,semgrep:python/jinja2/security/audit/autoescape-disabled-false.yaml,False
-c111944e41027051,"templateEnv = jinja2.Environment(autoescape=True,
-        loader=templateLoader )
-
-Environment(loader=templateLoader, load=templateLoader, autoescape=something)",Python,safe,116,,,Semgrep Community Rules,semgrep:python/jinja2/security/audit/missing-autoescape-disabled.fixed.py:L15,semgrep:python/jinja2/security/audit/missing-autoescape-disabled.yaml,False
 257aa486d2c8834b,"Environment(loader=templateLoader, load=templateLoader, autoescape=something)
 
 templateEnv = jinja2.Environment(autoescape=False, loader=templateLoader )",Python,safe,116,,,Semgrep Community Rules,semgrep:python/jinja2/security/audit/missing-autoescape-disabled.fixed.py:L19,semgrep:python/jinja2/security/audit/missing-autoescape-disabled.yaml,False
@@ -297429,10 +297205,6 @@ e7424c98a259cab3,"Environment(loader=templateLoader,
             load=templateLoader, autoescape=True)
 
 Environment(loader=templateLoader, autoescape=select_autoescape())",Python,safe,116,,,Semgrep Community Rules,semgrep:python/jinja2/security/audit/missing-autoescape-disabled.fixed.py:L33,semgrep:python/jinja2/security/audit/missing-autoescape-disabled.yaml,False
-9786bdb0eac9ad8e,"def fake_func():
-    return 'foobar'
-
-Environment(loader=templateLoader, autoescape=fake_func())",Python,safe,116,,,Semgrep Community Rules,semgrep:python/jinja2/security/audit/missing-autoescape-disabled.fixed.py:L45,semgrep:python/jinja2/security/audit/missing-autoescape-disabled.yaml,False
 3df437dca2846f4c,"load=templateLoader,
             autoescape=False)
 
@@ -301708,15 +301480,6 @@ def my_bad_view2(request):
     return resp
 
 ### True negatives ###",Python,vulnerable,1004,A02:2025,API8:2023,Semgrep Community Rules,semgrep:python/pyramid/audit/set-cookie-httponly-unsafe-default.py:L18,semgrep:python/pyramid/audit/set-cookie-httponly-unsafe-default.yaml,False
-5a48e91be766fc33,"@view_config(route_name='my_view')
-def my_good_view1(request):
-    response = request.response
-    response.set_cookie('MY_COOKIE', value='MY_COOKIE_VALUE',
-                        secure=True, httponly=True)
-    return {'foo': 'bar'}
-
-@view_config(route_name='my_view')
-def my_good_view2(request):",Python,safe,1004,,,Semgrep Community Rules,semgrep:python/pyramid/audit/set-cookie-httponly-unsafe-default.py:L29,semgrep:python/pyramid/audit/set-cookie-httponly-unsafe-default.yaml,False
 14ec30adb206e8bb,"@view_config(route_name='my_view')
 def my_good_view2(request):
     resp = exc.HTTPFound(location=request.referer or request.application_url)
@@ -301726,12 +301489,6 @@ def my_good_view2(request):
 
 @view_config(route_name='my_view')
 def my_good_view3(request):",Python,safe,1004,,,Semgrep Community Rules,semgrep:python/pyramid/audit/set-cookie-httponly-unsafe-default.py:L38,semgrep:python/pyramid/audit/set-cookie-httponly-unsafe-default.yaml,False
-26de36f9685cae64,"@view_config(route_name='my_view')
-def my_good_view3(request):
-    resp = exc.HTTPFound(location=request.referer or request.application_url)
-    resp.set_cookie('MY_COOKIE', value='MY_COOKIE_VALUE',
-                    **global_cookie_flags)
-    return resp",Python,safe,1004,,,Semgrep Community Rules,semgrep:python/pyramid/audit/set-cookie-httponly-unsafe-default.py:L47,semgrep:python/pyramid/audit/set-cookie-httponly-unsafe-default.yaml,False
 e94b5aaaad50af6e,"@view_config(route_name='my_view')
 def my_bad_view1(request):
     response = request.response
@@ -301868,15 +301625,6 @@ def my_bad_view2(request):
     return resp
 
 ### True negatives ###",Python,vulnerable,614,A02:2025,API8:2023,Semgrep Community Rules,semgrep:python/pyramid/audit/set-cookie-secure-unsafe-default.py:L19,semgrep:python/pyramid/audit/set-cookie-secure-unsafe-default.yaml,False
-664b7c8b5a9032f1,"@view_config(route_name='my_view')
-def my_good_view1(request):
-    response = request.response
-    response.set_cookie('MY_COOKIE', value='MY_COOKIE_VALUE',
-                        secure=True, httponly=True)
-    return {'foo': 'bar'}
-
-@view_config(route_name='my_view')
-def my_good_view2(request):",Python,safe,614,,,Semgrep Community Rules,semgrep:python/pyramid/audit/set-cookie-secure-unsafe-default.py:L30,semgrep:python/pyramid/audit/set-cookie-secure-unsafe-default.yaml,False
 31a0a865f8dbebbc,"@view_config(route_name='my_view')
 def my_good_view2(request):
     resp = exc.HTTPFound(location=request.referer or request.application_url)
@@ -301886,12 +301634,6 @@ def my_good_view2(request):
 
 @view_config(route_name='my_view')
 def my_good_view3(request):",Python,safe,614,,,Semgrep Community Rules,semgrep:python/pyramid/audit/set-cookie-secure-unsafe-default.py:L39,semgrep:python/pyramid/audit/set-cookie-secure-unsafe-default.yaml,False
-55bea72c625c06a5,"@view_config(route_name='my_view')
-def my_good_view3(request):
-    resp = exc.HTTPFound(location=request.referer or request.application_url)
-    resp.set_cookie('MY_COOKIE', value='MY_COOKIE_VALUE',
-                    **global_cookie_flags)
-    return resp",Python,safe,614,,,Semgrep Community Rules,semgrep:python/pyramid/audit/set-cookie-secure-unsafe-default.py:L48,semgrep:python/pyramid/audit/set-cookie-secure-unsafe-default.yaml,False
 43523b7829bf3da5,"@view_config(route_name='my_view')
 def my_bad_view1(request):
     response = request.response
@@ -304301,26 +304043,6 @@ spec:
       image: haproxy
       securityContext:
         allowPrivilegeEscalation: false",Configuration,safe,732,,,Semgrep Community Rules,semgrep:yaml/kubernetes/security/allow-privilege-escalation-no-securitycontext.fixed.test.yaml:L22,semgrep:yaml/kubernetes/security/allow-privilege-escalation-no-securitycontext.yaml,False
-be676621643f06cb,"apiVersion: v1
-kind: Pod
-spec:
-  containers:
-    - name: nginx
-      image: nginx",Configuration,vulnerable,732,A01:2025,API8:2023,Semgrep Community Rules,semgrep:yaml/kubernetes/security/allow-privilege-escalation-no-securitycontext.test.yaml:L5,semgrep:yaml/kubernetes/security/allow-privilege-escalation-no-securitycontext.yaml,False
-8448956e7a76d272,"- name: nginx
-      image: nginx
-    - name: postgres
-      image: postgres
-      securityContext:
-        runAsUser: 1000
-        runAsGroup: 3000
-        fsGroup: 2000",Configuration,safe,732,,,Semgrep Community Rules,semgrep:yaml/kubernetes/security/allow-privilege-escalation-no-securitycontext.test.yaml:L8,semgrep:yaml/kubernetes/security/allow-privilege-escalation-no-securitycontext.yaml,False
-d0ec704d7a86b5e4,"apiVersion: v1
-kind: Pod
-spec:
-  containers:
-    - name: nginx
-      image: nginx",Configuration,safe,732,,,Semgrep Community Rules,semgrep:yaml/kubernetes/security/allow-privilege-escalation-true.fixed.test.yaml:L5,semgrep:yaml/kubernetes/security/allow-privilege-escalation-true.yaml,False
 4ec3c8642e479e52,"- name: nginx
       image: nginx
     - name: postgres
@@ -304407,14 +304129,6 @@ c6bad9f46674b549,"- name: nginx
       image: redis
       securityContext:
         allowPrivilegeEscalation: true",Configuration,safe,732,,,Semgrep Community Rules,semgrep:yaml/kubernetes/security/allow-privilege-escalation.fixed.test.yaml:L16,semgrep:yaml/kubernetes/security/allow-privilege-escalation.yaml,False
-7db73d05cd1b913c,"- name: nginx
-      image: nginx
-    - name: postgres
-      image: postgres
-      securityContext:
-        runAsUser: 1000
-        runAsGroup: 3000
-        fsGroup: 2000",Configuration,vulnerable,732,A01:2025,API8:2023,Semgrep Community Rules,semgrep:yaml/kubernetes/security/allow-privilege-escalation.test.yaml:L10,semgrep:yaml/kubernetes/security/allow-privilege-escalation.yaml,False
 2d7435215150ef19,"valueFrom:
                 secretKeyRef:
                   name: backend-secrets
@@ -304699,17 +304413,6 @@ apiVersion: v1
 kind: Pod
 spec:
   securityContext:",Configuration,safe,250,,,Semgrep Community Rules,semgrep:yaml/kubernetes/security/run-as-non-root-unsafe-value.fixed.test.yaml:L14,semgrep:yaml/kubernetes/security/run-as-non-root-unsafe-value.yaml,False
-dab0952676a4f911,"apiVersion: v1
-kind: Pod
-spec:
-  securityContext:
-    runAsNonRoot: true
-  containers:
-    - name: redis
-      image: redis
-    - name: haproxy
-      image: haproxy
-      securityContext:",Configuration,vulnerable,250,A02:2025,API8:2023,Semgrep Community Rules,semgrep:yaml/kubernetes/security/run-as-non-root-unsafe-value.fixed.test.yaml:L21,semgrep:yaml/kubernetes/security/run-as-non-root-unsafe-value.yaml,False
 8b4bdf159a1688ae,"image: redis
     - name: haproxy
       image: haproxy
@@ -304720,17 +304423,6 @@ apiVersion: v1
 kind: Pod
 spec:
   securityContext:",Configuration,safe,250,,,Semgrep Community Rules,semgrep:yaml/kubernetes/security/run-as-non-root-unsafe-value.fixed.test.yaml:L29,semgrep:yaml/kubernetes/security/run-as-non-root-unsafe-value.yaml,False
-8d9127f4ecc8f326,"apiVersion: v1
-kind: Pod
-spec:
-  securityContext:
-    runAsNonRoot: true
-  containers:
-    - name: redis
-      image: redis
-    - name: haproxy
-      image: haproxy
-      securityContext:",Configuration,safe,250,,,Semgrep Community Rules,semgrep:yaml/kubernetes/security/run-as-non-root-unsafe-value.fixed.test.yaml:L36,semgrep:yaml/kubernetes/security/run-as-non-root-unsafe-value.yaml,False
 377e584966b420b8,"image: redis
     - name: haproxy
       image: haproxy
