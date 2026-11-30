@@ -336,7 +336,8 @@ en producción.
 ```bash
 cd Laboratorio1DesarrolloSeguro/VULNMINER
 python -m pip install -e .
-python scripts/clean_dataset.py
+# Opcional, solo si se reconstruye el dataset:
+# python scripts/clean_dataset.py
 python scripts/explore.py
 python scripts/train.py
 python scripts/analyze_errors.py

@@ -15,8 +15,9 @@ pipeline unos 5 minutos más.
 python -m pip install -q -e .
 ```
 
-`data/vulnerabilities.csv` y `data/splits.csv` ya están versionados. No hace
-falta descargar OWASP Benchmark ni Semgrep para entrenar.
+`data/vulnerabilities.csv` y `data/splits.csv` ya están versionados y depurados.
+No hace falta descargar OWASP Benchmark ni Semgrep para entrenar. Solo ejecute
+`python scripts/clean_dataset.py` si reconstruye el dataset desde las fuentes.
 
 ## Ejecución completa
 
@@ -26,16 +27,15 @@ bash scripts/run_all.sh
 
 El script ejecuta, en orden:
 
-1. `scripts/clean_dataset.py`: verifica la limpieza y regenera `data/splits.csv`.
-2. `scripts/explore.py`: estadísticas, tablas y gráficos exploratorios.
-3. `scripts/train.py`: 38 pruebas de validación, modelos finales y serialización
+1. `scripts/explore.py`: estadísticas, tablas y gráficos exploratorios.
+2. `scripts/train.py`: 38 pruebas de validación, modelos finales y serialización
    en `models/vulnminer.joblib`.
-4. `scripts/analyze_errors.py`: análisis de falsos positivos/negativos.
-5. `scripts/ablation.py --train-no-signals`: comparación contra la línea base de
+3. `scripts/analyze_errors.py`: análisis de falsos positivos/negativos.
+4. `scripts/ablation.py --train-no-signals`: comparación contra la línea base de
    señales y ablación de las 24 variables estáticas.
-6. `scripts/plots.py`: matrices, F1 por categoría, particiones y sensibilidad al umbral.
-7. `scripts/build_report.py`: genera `docs/INFORME_TECNICO.md` con las métricas reales.
-8. `python -m unittest discover -s tests`: verifica dataset, particiones, reportes,
+5. `scripts/plots.py`: matrices, F1 por categoría, particiones y sensibilidad al umbral.
+6. `scripts/build_report.py`: genera `docs/INFORME_TECNICO.md` con las métricas reales.
+7. `python -m unittest discover -s tests`: verifica dataset, particiones, reportes,
    descubrimiento de servicios y cobertura 5 + 4.
 
 ## Ejecución por pasos
@@ -43,7 +43,6 @@ El script ejecuta, en orden:
 Si la sesión se interrumpe, ejecute cada paso por separado:
 
 ```bash
-python scripts/clean_dataset.py
 python scripts/explore.py
 python scripts/train.py
 python scripts/analyze_errors.py

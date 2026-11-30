@@ -55,7 +55,8 @@ la partición reproducible está en [`data/splits.csv`](data/splits.csv). Las fu
 y la política de limpieza están en [`docs/FUENTES.md`](docs/FUENTES.md).
 
 ```bash
-python scripts/clean_dataset.py
+# Opcional, solo si se reconstruye el dataset desde las fuentes:
+# python scripts/clean_dataset.py
 python scripts/explore.py
 python scripts/train.py
 python scripts/analyze_errors.py
