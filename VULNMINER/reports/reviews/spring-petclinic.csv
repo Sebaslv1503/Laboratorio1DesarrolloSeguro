@@ -1,2 +1,4 @@
 finding_id,verdict,notes
-2115EC36C516,fp,fetch a una URL construida por el cliente; no hay destino controlado por el atacante
+AB86C042147F,fp,Sin evidencia de destino controlado; configuración/plantilla no explotable en el contexto
+1C040778920D,fp,Sin evidencia de destino controlado; configuración/plantilla no explotable en el contexto
+2115EC36C516,fp,Sin evidencia de destino controlado; configuración/plantilla no explotable en el contexto

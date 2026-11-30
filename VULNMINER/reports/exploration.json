@@ -1,6 +1,6 @@
 {
-  "records": 9312,
-  "public_records": 9287,
+  "records": 10899,
+  "public_records": 10874,
   "teacher_records": 10,
   "synthetic_records": 15,
   "duplicates_exact": 0,
@@ -10,39 +10,46 @@
   "missing_code": 0,
   "missing_cwe": 0,
   "labels": {
-    "vulnerable": 5208,
-    "safe": 4104
+    "vulnerable": 5749,
+    "safe": 5150
   },
   "provenance": {
-    "Semgrep Community Rules": 5321,
+    "Semgrep Community Rules": 5347,
     "OWASP Benchmark Java 1.2": 2736,
+    "Juliet Test Suite 1.3": 1554,
     "OWASP Benchmark Python 0.1": 1230,
     "synthetic-controlled": 15,
-    "Dataset profesor (muestra deduplicada)": 10
+    "Dataset profesor (muestra deduplicada)": 10,
+    "Public framework examples": 7
   },
   "languages": {
     "Java": 3379,
-    "Python": 2753,
+    "Python": 2756,
+    "C": 1165,
     "JavaScript": 708,
     "Ruby": 636,
     "Go": 510,
+    "C++": 389,
     "PHP": 290,
     "Terraform": 280,
-    "Configuration": 262,
+    "Configuration": 266,
     "C#": 202,
     "Scala": 120,
     "TypeScript": 87,
     "Kotlin": 47,
     "Bash": 32,
+    "Rust": 26,
     "Swift": 6
   },
   "frameworks": {
     "Java Servlet": 2736,
     "Python Web": 1230,
+    "C": 1165,
     "Python": 927,
     "JavaScript": 520,
     "Java": 516,
     "Go": 510,
+    "C++": 389,
     "Rails": 343,
     "Ruby": 293,
     "Terraform": 280,
@@ -59,107 +66,108 @@
     "Laravel": 42,
     "TypeScript": 41,
     "Bash": 32,
+    "Rust": 26,
+    "FastAPI": 10,
     "Angular": 8,
-    "FastAPI": 7,
-    "Swift": 6,
-    "Next.js": 3
+    "Next.js": 7,
+    "Swift": 6
   },
   "public_owasp": {
-    "A05:2025": 2297,
-    "A04:2025": 1203,
-    "A01:2025": 819,
-    "A07:2025": 292,
+    "A05:2025": 2329,
+    "A04:2025": 1250,
+    "A01:2025": 826,
+    "A07:2025": 306,
     "A02:2025": 268,
     "A08:2025": 243,
-    "A03:2025": 28,
+    "A03:2025": 30,
     "A09:2025": 15,
-    "A10:2025": 3
+    "A10:2025": 10
   },
   "public_api": {
-    "API2:2023": 292,
+    "API2:2023": 313,
     "API8:2023": 288,
     "API7:2023": 190,
     "API3:2023": 87,
-    "API10:2023": 65,
-    "API4:2023": 34,
-    "API1:2023": 9,
-    "API5:2023": 7
+    "API10:2023": 73,
+    "API4:2023": 41,
+    "API1:2023": 10,
+    "API5:2023": 8
   },
   "all_owasp": {
-    "A05:2025": 2310,
-    "A04:2025": 1204,
-    "A01:2025": 819,
-    "A07:2025": 293,
+    "A05:2025": 2342,
+    "A04:2025": 1251,
+    "A01:2025": 826,
+    "A07:2025": 307,
     "A02:2025": 272,
     "A08:2025": 243,
-    "A03:2025": 28,
+    "A03:2025": 30,
     "A09:2025": 15,
-    "A10:2025": 3
+    "A10:2025": 10
   },
   "all_api": {
-    "API2:2023": 293,
+    "API2:2023": 314,
     "API8:2023": 292,
     "API7:2023": 190,
     "API3:2023": 87,
-    "API10:2023": 66,
-    "API4:2023": 34,
-    "API1:2023": 9,
-    "API5:2023": 7
+    "API10:2023": 74,
+    "API4:2023": 41,
+    "API1:2023": 10,
+    "API5:2023": 8
   },
   "signals": {
-    "sql_sink": 398,
+    "sql_sink": 399,
     "sql_parameterized": 125,
     "html_sink": 19,
     "safe_text_sink": 183,
     "shell_sink": 81,
     "shell_safe": 97,
-    "path_sink": 443,
+    "path_sink": 493,
     "path_guard": 61,
-    "weak_crypto": 432,
-    "safe_crypto": 228,
+    "weak_crypto": 440,
+    "safe_crypto": 231,
     "unsafe_deserialization": 79,
     "debug_enabled": 19,
     "external_request": 105,
     "insecure_tls": 6,
-    "hardcoded_secret": 203,
-    "owner_check": 13,
+    "hardcoded_secret": 215,
+    "owner_check": 14,
     "auth_check": 39,
     "resource_limit": 32,
     "mass_assignment": 1,
     "exception_suppressed": 141,
-    "dependency_source": 13,
+    "dependency_source": 39,
     "security_logging": 9,
     "has_http_endpoint": 1543
   },
   "imbalance": {
     "counts": {
-      "vulnerable": 5208,
-      "safe": 4104
+      "vulnerable": 5749,
+      "safe": 5150
     },
     "proportions": {
-      "vulnerable": 0.5593,
-      "safe": 0.4407
+      "vulnerable": 0.5275,
+      "safe": 0.4725
     },
     "owasp_public_support": {
-      "A05:2025": 2297,
-      "A04:2025": 1203,
-      "A01:2025": 819,
-      "A07:2025": 292,
+      "A05:2025": 2329,
+      "A04:2025": 1250,
+      "A01:2025": 826,
+      "A07:2025": 306,
       "A02:2025": 268,
       "A08:2025": 243,
-      "A03:2025": 28,
+      "A03:2025": 30,
       "A09:2025": 15,
-      "A10:2025": 3
+      "A10:2025": 10
     },
     "api_public_support": {
-      "API2:2023": 292,
+      "API2:2023": 313,
       "API8:2023": 288,
       "API7:2023": 190,
       "API3:2023": 87,
-      "API10:2023": 65,
-      "API4:2023": 34,
-      "API1:2023": 9,
-      "API5:2023": 7
+      "API10:2023": 73,
+      "API4:2023": 41,
+      "API1:2023": 10,
+      "API5:2023": 8
     }
   },
   "quality": {
@@ -618,20 +626,22 @@
   },
   "splits": {
     "counts": {
-      "train": 6586,
-      "val": 1420,
-      "test": 1306
+      "train": 7700,
+      "val": 1665,
+      "test": 1534
     },
     "by_label": {
-      "test|safe": 561,
-      "test|vulnerable": 745,
-      "train|safe": 2940,
-      "train|vulnerable": 3646,
-      "val|safe": 603,
-      "val|vulnerable": 817
+      "test|safe": 710,
+      "test|vulnerable": 824,
+      "train|safe": 3691,
+      "train|vulnerable": 4009,
+      "val|safe": 749,
+      "val|vulnerable": 916
     },
     "by_language": {
+      "test|C": 173,
       "test|C#": 17,
+      "test|C++": 54,
       "test|Configuration": 30,
       "test|Go": 70,
       "test|Java": 497,
@@ -640,54 +650,61 @@
       "test|PHP": 36,
       "test|Python": 406,
       "test|Ruby": 86,
+      "test|Rust": 1,
       "test|Scala": 12,
       "test|Terraform": 41,
       "test|TypeScript": 3,
       "train|Bash": 27,
+      "train|C": 814,
       "train|C#": 145,
-      "train|Configuration": 187,
+      "train|C++": 275,
+      "train|Configuration": 191,
       "train|Go": 370,
       "train|Java": 2376,
-      "train|JavaScript": 495,
+      "train|JavaScript": 493,
       "train|Kotlin": 34,
       "train|PHP": 203,
-      "train|Python": 1928,
+      "train|Python": 1931,
       "train|Ruby": 460,
+      "train|Rust": 18,
       "train|Scala": 88,
       "train|Swift": 6,
       "train|Terraform": 196,
-      "train|TypeScript": 71,
+      "train|TypeScript": 73,
       "val|Bash": 5,
+      "val|C": 178,
       "val|C#": 40,
+      "val|C++": 60,
       "val|Configuration": 45,
       "val|Go": 70,
       "val|Java": 506,
-      "val|JavaScript": 108,
+      "val|JavaScript": 110,
       "val|Kotlin": 10,
       "val|PHP": 51,
       "val|Python": 419,
       "val|Ruby": 90,
+      "val|Rust": 7,
       "val|Scala": 20,
       "val|Terraform": 43,
-      "val|TypeScript": 13
+      "val|TypeScript": 11
     }
   },
   "code_length": {
     "safe": {
-      "mean_chars": 1374.72,
-      "median_chars": 719.5,
-      "mean_lines": 39.41,
-      "median_lines": 32.0,
-      "mean_tokens": 126.12,
-      "median_tokens": 78.0
+      "mean_chars": 1218.46,
+      "median_chars": 451.5,
+      "mean_lines": 35.63,
+      "median_lines": 15.5,
+      "mean_tokens": 111.12,
+      "median_tokens": 47.0
     },
     "vulnerable": {
-      "mean_chars": 1073.39,
-      "median_chars": 287.0,
-      "mean_lines": 30.27,
+      "mean_chars": 1057.23,
+      "median_chars": 305.0,
+      "mean_lines": 30.15,
       "median_lines": 10.0,
-      "mean_tokens": 98.29,
-      "median_tokens": 31.0
+      "mean_tokens": 96.19,
+      "median_tokens": 33.0
     }
   }
 }

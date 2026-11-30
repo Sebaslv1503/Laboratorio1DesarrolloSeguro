@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -11,6 +12,14 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from vulnminer.scanner import scan, write_reports
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def _load_review(path: Path | None) -> dict[str, dict[str, str]]:
@@ -67,10 +76,14 @@ def run(
         "false_positives": sum(1 for item in details if item["verdict"] == "fp"),
         "uncertain": sum(1 for item in details if item["verdict"] not in {"tp", "fp"}),
     }
+    model_metadata = report.get("model_metadata", {})
     payload = {
         "project": name,
         "path": str(project),
         "commit": commit,
+        "model_sha256": _sha256(Path(model)),
+        "model_generated_at": model_metadata.get("generated_at"),
+        "model_dataset_sha256": model_metadata.get("dataset_sha256"),
         "command": (
             f"vulnminer scan {project.name} --standards owasp2025,api2023 "
             f"--format json,html --output ./reportes"

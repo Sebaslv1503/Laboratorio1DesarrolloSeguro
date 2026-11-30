@@ -37,9 +37,10 @@ La primera actividad espera evaluación manual y LIME para diez fragmentos; la s
   (API2, API7, API8, API10) con soporte público. API3 se excluyó por F1 cercano al
   azar (0,13 en validación, 0,12 en prueba), no por falta de datos.
 - **Actualizada:** el corpus ya no es casi totalmente Java: 3.379 registros Java,
-  2.750 Python, 705 JavaScript, 262 Configuration y 87 TypeScript. Aun así,
-  TypeScript y Configuration tienen pocos casos de prueba y no se presenta su
-  rendimiento como equivalente.
+  2.756 Python, 1.165 C, 708 JavaScript, 636 Ruby, 510 Go, 389 C++, 26 Rust y
+  otros lenguajes/configuraciones. La política de `docs/VALIDATION_POLICY.md`
+  distingue `validated`, `low support` y `not validated`; TypeScript, Kotlin,
+  Rust, Bash y Swift no alcanzan el umbral.
 - **Abierta:** no se dispone del proyecto desconocido que entregará el docente; la
   validación externa pública es una aproximación, no una garantía sobre ese
   proyecto.

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -143,48 +144,77 @@ def _language_table(assessment: dict) -> str:
     return _table(["Grupo", "Registros", "Accuracy", "F1 macro", "Recall vulnerable"], rows)
 
 
-def _coverage_section(exploration: dict, assessment: dict) -> str:
-    languages = exploration.get("languages", {})
-    by_language = assessment.get("binary_test_by_language", {})
-    language_rows = []
-    for language, records in sorted(languages.items(), key=lambda item: -int(item[1])):
-        metrics = by_language.get(language, {})
-        language_rows.append(
-            [
-                language,
-                _int(records),
-                _int(metrics.get("support", 0)) if metrics else "0",
-                _fmt(metrics.get("f1_macro")) if metrics else "no evaluado",
-            ]
+def _coverage_section(
+    exploration: dict,
+    assessment: dict,
+    language_coverage: pd.DataFrame | None,
+    framework_coverage: pd.DataFrame | None,
+) -> str:
+    if language_coverage is not None and not language_coverage.empty:
+        language_rows = []
+        for _, row in language_coverage.iterrows():
+            language_rows.append(
+                [
+                    row.get("language", "—"),
+                    _int(row.get("records", 0)),
+                    _int(row.get("test", 0)),
+                    _fmt(row.get("test_f1_macro")),
+                    _fmt(row.get("f1_ci95_low")),
+                    _fmt(row.get("f1_ci95_high")),
+                    row.get("validation_status", "—"),
+                ]
+            )
+        framework_rows = []
+        if framework_coverage is not None and not framework_coverage.empty:
+            for _, row in framework_coverage.iterrows():
+                framework_rows.append(
+                    [
+                        row.get("framework", "—"),
+                        _int(row.get("records", 0)),
+                        _int(row.get("test", 0)),
+                        _fmt(row.get("test_f1_macro")),
+                        _fmt(row.get("f1_ci95_low")),
+                        _fmt(row.get("f1_ci95_high")),
+                        row.get("validation_status", "—"),
+                    ]
+                )
+        language_table = _table(
+            ["Lenguaje", "Registros", "Soporte test", "F1 macro", "IC 95% inf.", "IC 95% sup.", "Estado"],
+            language_rows,
         )
-    frameworks = exploration.get("frameworks", {})
-    by_framework = assessment.get("binary_test_by_framework", {})
-    framework_rows = []
-    for framework, records in sorted(frameworks.items(), key=lambda item: -int(item[1])):
-        metrics = by_framework.get(framework, {})
-        framework_rows.append(
-            [
-                framework,
-                _int(records),
-                _int(metrics.get("support", 0)) if metrics else "0",
-                _fmt(metrics.get("f1_macro")) if metrics else "no evaluado",
-            ]
+        framework_table = _table(
+            ["Framework", "Registros", "Soporte test", "F1 macro", "IC 95% inf.", "IC 95% sup.", "Estado"],
+            framework_rows,
         )
+    else:
+        languages = exploration.get("languages", {})
+        by_language = assessment.get("binary_test_by_language", {})
+        language_rows = [
+            [language, _int(records), "—", "—", "—", "—", "no evaluado"]
+            for language, records in sorted(languages.items(), key=lambda item: -int(item[1]))
+        ]
+        language_table = _table(
+            ["Lenguaje", "Registros", "Soporte test", "F1 macro", "IC 95% inf.", "IC 95% sup.", "Estado"],
+            language_rows,
+        )
+        framework_table = "Ejecute `python scripts/coverage_report.py`."
     return "\n".join(
         [
-            "La cobertura de lenguajes y frameworks distingue entre **reconocido** y "
-            "**validado**. Un lenguaje con pocos casos de prueba se escanea y se "
-            "reporta, pero no se presenta como equivalente a Java/Python.",
+            "La cobertura distingue **reconocido**, **con datos** y **validado**. "
+            "El estado sigue la política de `docs/VALIDATION_POLICY.md`: `validated` "
+            "exige soporte de prueba ≥ 30 y un límite inferior del IC bootstrap ≥ 0.50.",
             "",
             "### Lenguajes",
-            _table(["Lenguaje", "Registros", "Soporte test", "F1 macro test"], language_rows),
+            language_table,
             "",
             "### Frameworks",
-            _table(["Framework", "Registros", "Soporte test", "F1 macro test"], framework_rows),
+            framework_table,
             "",
-            "Next.js, los casos de framework controlados y algunos lenguajes nuevos son "
-            "ejemplos sintéticos de entrenamiento: no tienen soporte de prueba independiente. "
-            "La tabla lo muestra como `no evaluado`.",
+            "Los casos controlados de Next.js/FastAPI y los lenguajes con pocos casos "
+            "pueden aparecer como `low support` o `not validated`; es el resultado "
+            "esperado, no un defecto del modelo. El F1 alto de C/C++ procede de las "
+            "plantillas regulares de Juliet y no demuestra generalización a repositorios "
+            "C/C++ reales.",
         ]
     )
 
@@ -293,7 +323,7 @@ def _demo_section(demo: dict) -> str:
     )
 
 
-def _external_section(externals: list[dict]) -> str:
+def _external_section(externals: list[dict], current_model_sha: str = "") -> str:
     if not externals:
         return (
             "Pendiente: ejecutar la validación sobre un proyecto público no usado en "
@@ -318,6 +348,21 @@ def _external_section(externals: list[dict]) -> str:
                 f"{reviewed} revisados",
             ]
         )
+    stale = [
+        item.get("project", "—")
+        for item in externals
+        if current_model_sha
+        and item.get("model_sha256")
+        and item.get("model_sha256") != current_model_sha
+    ]
+    stale_note = (
+        "\n\n**Advertencia:** la validación externa de "
+        + ", ".join(stale)
+        + " no coincide con el hash del modelo actual; ejecute de nuevo "
+        "`scripts/external_validation.py` antes de citarla."
+        if stale
+        else ""
+    )
     return "\n".join(
         [
             _table(
@@ -333,15 +378,17 @@ def _external_section(externals: list[dict]) -> str:
                 ],
                 rows,
             ),
+            stale_note,
             "",
-            "Spring PetClinic es un proyecto Java seguro usado como control: un candidato, "
-            "revisado como falso positivo. crAPI es un proyecto deliberadamente vulnerable; "
-            "se revisó una muestra de 12 de 80 candidatos (6 TP y 6 FP) y el resto queda "
-            "pendiente de revisión. La muestra no permite afirmar precisión global, pero sí "
-            "demuestra que el modelo recupera debilidades reales (TLS sin verificación y JKU "
-            "remoto) y que las señales producen falsos positivos en constantes y endpoints. "
-            "Este snapshot corresponde al modelo anterior a la ampliación multilingüe; "
-            "revalídelo si se reentrena.",
+            f"Se revisaron {sum(int(item.get('true_positives', 0)) + int(item.get('false_positives', 0)) for item in externals)} "
+            f"candidatos: {sum(int(item.get('true_positives', 0)) for item in externals)} TP y "
+            f"{sum(int(item.get('false_positives', 0)) for item in externals)} FP; quedan "
+            f"{sum(int(item.get('uncertain', 0)) for item in externals)} pendientes. "
+            "Spring PetClinic es el control seguro; crAPI es el proyecto deliberadamente "
+            "vulnerable. La muestra no permite afirmar precisión global, pero muestra que el "
+            "modelo recupera debilidades reales (TLS sin verificación y JKU remoto) y que las "
+            "señales producen falsos positivos en constantes y endpoints. El JSON incluye el "
+            "hash del modelo; el informe advierte si no coincide.",
         ]
     )
 
@@ -362,11 +409,22 @@ def _images(reports: Path) -> str:
     return "\n\n".join(blocks) if blocks else "Pendiente: ejecutar `python scripts/plots.py`."
 
 
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
 def build(reports: Path = ROOT / "reports", output: Path = ROOT / "docs/INFORME_TECNICO.md") -> Path:
     assessment = _read_json(reports / "assessment.json")
     exploration = _read_json(reports / "exploration.json")
     quality = _read_json(reports / "dataset_quality.json")
     expansion = _read_json(reports / "expansion_report.json")
+    juliet = _read_json(reports / "juliet_report.json")
+    rust = _read_json(reports / "rust_report.json")
+    framework_public = _read_json(reports / "framework_public_report.json")
     errors = _read_json(reports / "error_analysis.json")
     ablation = _read_json(reports / "ablation.json")
     demo = _read_json(reports / "demo-scan/analysis.json")
@@ -376,6 +434,10 @@ def build(reports: Path = ROOT / "reports", output: Path = ROOT / "docs/INFORME_
         if path.is_file()
     ]
     metrics = _read_csv(reports / "owasp_metrics.csv")
+    language_coverage = _read_csv(reports / "coverage_languages.csv")
+    framework_coverage = _read_csv(reports / "coverage_frameworks.csv")
+    model_path = ROOT / "models/vulnminer.joblib"
+    model_sha = _sha256(model_path) if model_path.is_file() else ""
 
     binary = assessment.get("binary_test", {})
     splits = assessment.get("splits", {})
@@ -384,12 +446,22 @@ def build(reports: Path = ROOT / "reports", output: Path = ROOT / "docs/INFORME_
     not_evaluated_owasp = assessment.get("not_evaluated_owasp", [])
     not_evaluated_api = assessment.get("not_evaluated_api", [])
     excluded = assessment.get("excluded_categories", {})
-    records = expansion.get(
-        "output_records",
-        quality.get("output_records", assessment.get("public_records", "—")),
-    )
+    dataset_frame = pd.read_csv(ROOT / "data/vulnerabilities.csv")
+    records = int(len(dataset_frame))
     removed_initial = int(quality.get("removed_records", 0) or 0)
     removed_expansion = int(expansion.get("cleanup", {}).get("removed_records", 0) or 0)
+    removed_juliet = int(juliet.get("cleanup", {}).get("removed_records", 0) or 0)
+    removed_rust = int(rust.get("cleanup", {}).get("removed_records", 0) or 0)
+    removed_public = int(
+        framework_public.get("cleanup", {}).get("removed_records", 0) or 0
+    )
+    removed_total = (
+        removed_initial
+        + removed_expansion
+        + removed_juliet
+        + removed_rust
+        + removed_public
+    )
     excluded_text = (
         "\n".join(f"- `{code}`: {reason}" for code, reason in excluded.items())
         if excluded
@@ -465,10 +537,12 @@ casos controlados de framework. Se normalizó el código, se agruparon los fragm
 canónica y se excluyeron los grupos con etiqueta o CWE contradictorios. El
 detalle de la limpieza queda en `reports/dataset_quality.json`.
 
-- Registros depurados: **{_int(records)}** ({_int(removed_initial)} filas ambiguas
-  excluidas en la limpieza inicial y {_int(removed_expansion)} en la ampliación).
-- Lenguajes y frameworks: ver `docs/COVERAGE.md`; la ampliación usa Semgrep fijado
-  en `{expansion.get("semgrep_commit", "—")}` y añade {_int(expansion.get("added_records", 0))} filas.
+- Registros depurados: **{_int(records)}**; en total se excluyeron **{_int(removed_total)}
+  filas ambiguas o duplicadas** a lo largo de la limpieza inicial y las ampliaciones.
+- Lenguajes y frameworks: ver `docs/COVERAGE.md` y `docs/VALIDATION_POLICY.md`.
+  Las fuentes ampliadas son Semgrep (incluido Rust), Juliet C/C++ y ejemplos públicos
+  de FastAPI/Next.js; cada una tiene licencia y procedencia en `data/licenses/` y
+  `docs/FUENTES.md`.
 - Duplicados por código: **{_int(quality.get("duplicates_code", 0))}**.
 - Partición persistida en `data/splits.csv`: **{_int(splits.get("counts", {}).get("train", 0))}
   train / {_int(splits.get("counts", {}).get("val", 0))} val /
@@ -537,6 +611,9 @@ La confianza del modelo no se usa como severidad. Todos los hallazgos quedan com
   prueba; el motor Semgrep no se ejecuta.
 - **Docente:** 10 fragmentos únicos, solo entrenamiento.
 - **Configuraciones controladas:** 9 pares de configuración y 6 casos de framework (Next.js/FastAPI), solo entrenamiento.
+- **Juliet Test Suite 1.3:** 1.554 funciones C/C++ etiquetadas por CWE, con licencia CC0.
+- **Rust de Semgrep:** 26 filas etiquetadas; soporte de prueba insuficiente.
+- **Ejemplos públicos FastAPI/Next.js:** 7 filas (SSTI, autorización y versiones vulnerables de Next.js).
 
 Procedencia, lenguaje, CWE, categorías y `split_group` se conservan para
 trazabilidad. La partición no comparte códigos entre train/val/test; el test sigue
@@ -582,7 +659,7 @@ Categorías declaradas `no evaluada`: {", ".join(not_evaluated_api) or "ninguna"
 
 ### 6.5.1 Cobertura de lenguajes y frameworks
 
-{_coverage_section(exploration, assessment)}
+{_coverage_section(exploration, assessment, language_coverage, framework_coverage)}
 
 ### 6.6 Gráficos
 
@@ -602,7 +679,7 @@ Categorías declaradas `no evaluada`: {", ".join(not_evaluated_api) or "ninguna"
 
 ## 9. Validación externa
 
-{_external_section(externals)}
+{_external_section(externals, model_sha)}
 
 ## 10. Limitaciones
 

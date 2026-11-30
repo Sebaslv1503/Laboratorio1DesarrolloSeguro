@@ -109,6 +109,27 @@ def eval_binary(y_true, y_pred) -> dict:
     }
 
 
+def bootstrap_f1_ci(
+    y_true, y_pred, iterations: int = 1000, seed: int = 42
+) -> list[float]:
+    """Intervalo percentil 95% de F1 macro por remuestreo de filas."""
+    true = np.asarray(y_true)
+    predicted = np.asarray(y_pred)
+    if len(true) < 2:
+        return [0.0, 0.0]
+    rng = np.random.default_rng(seed)
+    values: list[float] = []
+    for _ in range(iterations):
+        indices = rng.integers(0, len(true), len(true))
+        values.append(
+            float(f1_score(true[indices], predicted[indices], average="macro", zero_division=0))
+        )
+    return [
+        round(float(np.percentile(values, 2.5)), 4),
+        round(float(np.percentile(values, 97.5)), 4),
+    ]
+
+
 def multi_eval(y_true: np.ndarray, y_pred: np.ndarray, classes: list[str]) -> dict:
     active = np.where(y_true.sum(axis=0) > 0)[0]
     if not len(active):
@@ -469,31 +490,35 @@ def train(
     else:
         vulnerable_prob = (binary_pred == "vulnerable").astype(float)
 
+    all_public_test = public_test.reset_index(drop=True)
     binary_by_lang = {}
-    for lang, grp in public_test.groupby("language"):
+    for lang, grp in all_public_test.groupby("language"):
         idx = grp.index.to_numpy()
-        binary_by_lang[str(lang)] = {
-            "support": int(len(grp)),
-            **eval_binary(grp["label"].astype(str), binary_pred[idx]),
-        }
+        scores = eval_binary(grp["label"].astype(str), binary_pred[idx])
+        scores["f1_macro_ci95"] = bootstrap_f1_ci(
+            grp["label"].astype(str), binary_pred[idx]
+        )
+        binary_by_lang[str(lang)] = {"support": int(len(grp)), **scores}
 
     binary_by_prov = {}
-    for prov, grp in public_test.groupby("provenance"):
+    for prov, grp in all_public_test.groupby("provenance"):
         idx = grp.index.to_numpy()
-        binary_by_prov[str(prov)] = {
-            "support": int(len(grp)),
-            **eval_binary(grp["label"].astype(str), binary_pred[idx]),
-        }
+        scores = eval_binary(grp["label"].astype(str), binary_pred[idx])
+        scores["f1_macro_ci95"] = bootstrap_f1_ci(
+            grp["label"].astype(str), binary_pred[idx]
+        )
+        binary_by_prov[str(prov)] = {"support": int(len(grp)), **scores}
 
     binary_by_framework = {}
-    for framework, grp in public_test.groupby("framework"):
+    for framework, grp in all_public_test.groupby("framework"):
         if not str(framework).strip():
             continue
         idx = grp.index.to_numpy()
-        binary_by_framework[str(framework)] = {
-            "support": int(len(grp)),
-            **eval_binary(grp["label"].astype(str), binary_pred[idx]),
-        }
+        scores = eval_binary(grp["label"].astype(str), binary_pred[idx])
+        scores["f1_macro_ci95"] = bootstrap_f1_ci(
+            grp["label"].astype(str), binary_pred[idx]
+        )
+        binary_by_framework[str(framework)] = {"support": int(len(grp)), **scores}
 
     vuln_train = final_frame[final_frame["label"] == "vulnerable"].reset_index(drop=True)
     y_owasp_train = owasp_mlb.transform(

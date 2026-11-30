@@ -114,6 +114,19 @@ class VULNMINERTests(unittest.TestCase):
             {"C", "C++"},
         )
 
+    def test_validation_policy_statuses_and_intervals(self):
+        coverage = pd.read_csv(ROOT / "reports/coverage_languages.csv")
+        indexed = coverage.set_index("language")
+        for column in ("test_f1_macro", "f1_ci95_low", "f1_ci95_high", "validation_status"):
+            self.assertIn(column, coverage.columns)
+        self.assertEqual(indexed.loc["Java", "validation_status"], "validated")
+        self.assertEqual(indexed.loc["C", "validation_status"], "validated")
+        self.assertEqual(indexed.loc["C++", "validation_status"], "validated")
+        self.assertEqual(indexed.loc["C#", "validation_status"], "low support")
+        self.assertEqual(indexed.loc["Terraform", "validation_status"], "insufficient performance")
+        self.assertEqual(indexed.loc["Rust", "validation_status"], "not validated")
+        self.assertEqual(indexed.loc["TypeScript", "validation_status"], "not validated")
+
     def test_scan_only_changed_files(self):
         report = scan(
             ROOT / "examples/demo-microservices",

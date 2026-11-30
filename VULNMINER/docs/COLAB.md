@@ -2,8 +2,10 @@
 
 El repositorio está preparado para ejecutar todo el pipeline en CPU. No se
 necesita GPU. Una sesión de Colab Pro con 8 GB de RAM es suficiente; el
-entrenamiento completo tarda aproximadamente 9–20 minutos y el resto del
-pipeline unos 5 minutos más.
+entrenamiento completo tarda aproximadamente 7–20 minutos y el resto del
+pipeline unos 5 minutos más. En la prueba comparativa, el runtime high-RAM CPU
+tardó **436 s** frente a **700 s** del equipo local de 8 núcleos; se adoptó el
+modelo generado en Colab.
 
 ## Preparación
 

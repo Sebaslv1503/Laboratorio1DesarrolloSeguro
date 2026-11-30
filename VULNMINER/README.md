@@ -70,11 +70,13 @@ personal.
 
 ## Dataset, entrenamiento y evaluación
 
-El corpus depurado y ampliado tiene **9.312 registros** (5.208 vulnerables,
-4.104 seguros) en **14 lenguajes** y frameworks inferidos; la partición está en
-[`data/splits.csv`](data/splits.csv). Las fuentes, la limpieza y la ampliación
-están en [`docs/FUENTES.md`](docs/FUENTES.md) y
-[`docs/COVERAGE.md`](docs/COVERAGE.md).
+El corpus depurado y ampliado tiene **10.899 registros** (5.749 vulnerables,
+5.150 seguros) en **17 lenguajes** (incluidos C, C++, Rust y Configuration) y
+frameworks inferidos; la partición está en [`data/splits.csv`](data/splits.csv).
+Las fuentes, la limpieza y las ampliaciones están en
+[`docs/FUENTES.md`](docs/FUENTES.md), y el estado de validación en
+[`docs/COVERAGE.md`](docs/COVERAGE.md) y
+[`docs/VALIDATION_POLICY.md`](docs/VALIDATION_POLICY.md).
 
 ```bash
 # Opcional, solo si se reconstruye el dataset desde las fuentes:
@@ -95,19 +97,20 @@ O todo el pipeline:
 bash scripts/run_all.sh
 ```
 
-El entrenamiento completo ejecuta 38 pruebas de validación y tarda
-aproximadamente 9–20 minutos según la CPU. En Google Colab siga
+El entrenamiento completo ejecuta 38 pruebas de validación. En la prueba comparativa
+tardó **436 s en Colab high-RAM CPU** y **700 s en el equipo local de 8 núcleos**;
+se adoptó el modelo de Colab. En Google Colab siga
 [`docs/COLAB.md`](docs/COLAB.md); no se necesita GPU.
 
 ### Resultados de la ejecución de referencia
 
 | Tarea | Resultado en prueba |
 |---|---|
-| Clasificación binaria | Accuracy 0,8492 · F1 macro 0,8467 · recall vulnerable 0,8564 |
-| OWASP Top 10:2025 | 6 categorías evaluadas · F1 micro 0,8896 · F1 macro activo 0,8397 |
-| OWASP API Security 2023 | 4 categorías evaluadas · F1 micro 0,7500 · F1 macro activo 0,6543 |
-| Ablación binaria | +0,3810 de F1 macro frente a la línea base de señales |
-| Ablación sin variables estáticas | −0,0200 de F1 macro frente al modelo completo |
+| Clasificación binaria | Accuracy 0,8827 · F1 macro 0,8816 · recall vulnerable 0,9114 |
+| OWASP Top 10:2025 | 6 categorías evaluadas · F1 micro 0,9128 · F1 macro activo 0,8577 |
+| OWASP API Security 2023 | 4 categorías evaluadas · F1 micro 0,8194 · F1 macro activo 0,7521 |
+| Ablación binaria | +0,4279 de F1 macro frente a la línea base de señales |
+| Ablación sin variables estáticas | −0,0437 de F1 macro frente al modelo completo |
 
 `API3:2023` se declara `no evaluada` porque su F1 fue 0,13 en validación y 0,12 en
 prueba; no se presenta una categoría cercana al azar. Los detalles están en
@@ -117,11 +120,10 @@ prueba; no se presenta una categoría cercana al azar. Los detalles están en
 [`reports/ablation.md`](reports/ablation.md).
 
 La validación externa está en [`docs/VALIDACION_EXTERNA.md`](docs/VALIDACION_EXTERNA.md):
-Spring PetClinic (control seguro) produjo 1 falso positivo; en OWASP crAPI se
-revisó una muestra de 12 de 80 candidatos (6 TP y 6 FP), con 68 pendientes. Es un
-snapshot del modelo anterior a la ampliación; debe revalidarse si se usa el modelo
-actual para afirmar generalización. La herramienta es útil como triaje, no como
-confirmación automática.
+Spring PetClinic (control seguro) produjo 3 falsos positivos; en OWASP crAPI se
+revisó una muestra de 12 de 87 candidatos (6 TP y 6 FP), con 75 pendientes. El JSON
+lleva el hash del modelo. La herramienta es útil como triaje, no como confirmación
+automática.
 
 ## Demostración
 
@@ -156,6 +158,7 @@ VULNMINER/
 - [`docs/COLAB.md`](docs/COLAB.md) — entrenamiento en Colab.
 - [`docs/GITHUB_ACTIONS.md`](docs/GITHUB_ACTIONS.md) — escaneo de PRs y comentario automático.
 - [`docs/COVERAGE.md`](docs/COVERAGE.md) — lenguajes y frameworks reconocidos/validados.
+- [`docs/VALIDATION_POLICY.md`](docs/VALIDATION_POLICY.md) — regla `validated`/`low support`/`not validated`.
 - [`docs/INFORME_TECNICO.md`](docs/INFORME_TECNICO.md) — informe consolidado.
 
 ## Pruebas
@@ -167,7 +170,7 @@ python -m unittest discover -s tests -v
 Cubren catálogos, mínimos del dataset, integridad de la partición, cobertura de
 categorías y lenguajes, evidencia/CWE, descubrimiento de servicios con Compose,
 tecnologías, campos obligatorios del reporte, escaneo de archivos cambiados,
-Markdown de PR y la demostración 5 + 4.
+Markdown de PR, nuevas fuentes C/C++/Rust/FastAPI/Next.js y la demostración 5 + 4.
 
 ## Límites
 

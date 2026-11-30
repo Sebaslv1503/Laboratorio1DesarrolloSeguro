@@ -79,8 +79,11 @@ ejecutar el comando anterior. No se debe afirmar generalización sin este result
 
 | Proyecto | Commit | Archivos | Candidatos | Revisados | TP | FP | Pendientes |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Spring PetClinic Microservices | `e20f0ec1d4d9073ce08001c2abb98b6c53fcfda0` | 137 | 1 | 1 | 0 | 1 | 0 |
-| OWASP crAPI | `b5fc307f3e5f875809b095b771108ef342a33724` | 376 | 80 | 12 | 6 | 6 | 68 |
+| Spring PetClinic Microservices | `388d37d5d3cce226533390f700ccbfde332b4abe` | 175 | 3 | 3 | 0 | 3 | 0 |
+| OWASP crAPI | `b5fc307f3e5f875809b095b771108ef342a33724` | 424 | 87 | 12 | 6 | 6 | 75 |
+
+Modelo evaluado: `sha256 499d2629ab6f8fcb1be43a4710d98c01226939c72a54c61684ce5abf92e20c7e`
+(generado `2026-11-30T22:30:34Z`).
 
 Los repositorios usados son
 [spring-petclinic-microservices](https://github.com/spring-petclinic/spring-petclinic-microservices)
@@ -89,23 +92,23 @@ y [OWASP/crAPI](https://github.com/OWASP/crAPI). Los detalles completos están e
 reportes HTML/JSON de `reports/external_validation/`. Las revisiones manuales
 están en `reports/reviews/`.
 
-> Este snapshot corresponde al modelo versionado en el commit de entrenamiento.
-> Si reentrena, vuelva a ejecutar el escaneo y actualice la revisión; no copie
-> estas cifras a un modelo distinto.
+> Este snapshot está ligado al hash de modelo indicado. Si reentrena, vuelva a
+> ejecutar el escaneo y actualice la revisión; el informe marca la sección como
+> obsoleta cuando el hash no coincide.
 
 ### Spring PetClinic (control seguro)
 
 El proyecto es Java/Spring Boot y no está pensado como aplicación vulnerable. El
-escaneo produjo un único candidato: un `fetch(url)` en el cliente web del API
-gateway, clasificado como A01/API7 por la señal de solicitud saliente. La revisión
-lo marcó como falso positivo: la URL la construye el cliente y no se observa un
-destino controlado por un atacante. El resultado es útil como control de ruido:
-en un proyecto sin vulnerabilidades evidentes, la herramienta no debe inventar
-decenas de hallazgos.
+escaneo produjo tres candidatos: dos referencias de dependencias en Helm/Kubernetes
+(CWE-829, sin categoría OWASP asignada) y un `fetch(url)` en el cliente web del API
+gateway (A01/API7). La revisión marcó los tres como falsos positivos: las
+plantillas no son código explotable en ese contexto y la URL la construye el
+cliente. El resultado es útil como control de ruido: no debe inventar decenas de
+hallazgos en un proyecto sin vulnerabilidades evidentes.
 
 ### OWASP crAPI (proyecto deliberadamente vulnerable)
 
-crAPI es una API intencionalmente vulnerable. El escaneo produjo 80 candidatos. Se
+crAPI es una API intencionalmente vulnerable. El escaneo produjo 87 candidatos. Se
 revisó una muestra de 12, elegida para cubrir las señales más frecuentes:
 
 - **Verdaderos positivos (6):** cinco usos de `httpx` con `verify=False` en el
@@ -116,7 +119,7 @@ revisó una muestra de 12, elegida para cubrir las señales más frecuentes:
   A01/API7). La causa es la coincidencia léxica de `token`, `password`, `fetch` o
   `http` sin contexto de secreto o de flujo de datos.
 
-La muestra no permite calcular la precisión global de los 80 candidatos; los 68
+La muestra no permite calcular la precisión global de los 87 candidatos; los 75
 restantes quedan pendientes. Sí muestra dos lecciones: (1) el modelo recupera
 debilidades reales cuando la evidencia es localizada; (2) las señales estáticas
 siguen produciendo falsos positivos en constantes, endpoints y archivos de

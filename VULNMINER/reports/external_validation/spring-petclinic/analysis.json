@@ -1,17 +1,18 @@
 {
   "tool": "VULNMINER",
   "version": "0.2.0",
-  "generated_at": "2026-11-30T19:56:22.145478+00:00",
-  "project_root": "/home/eluce/Projects/uni/SoftwareSeguro/Proyecto1/Laboratorio1DesarrolloSeguro/VULNMINER/.scratch-ext/repo",
-  "project_name": "repo",
+  "generated_at": "2026-11-30T22:33:23.059954+00:00",
+  "project_root": "/home/eluce/Projects/uni/SoftwareSeguro/Proyecto1/Laboratorio1DesarrolloSeguro/VULNMINER/.scratch-src/spring",
+  "project_name": "spring",
+  "pr": {},
   "standards": [
     "api2023",
     "owasp2025"
   ],
   "summary": {
     "microservices": 10,
-    "files_analyzed": 137,
-    "potential_findings": 1,
+    "files_analyzed": 175,
+    "potential_findings": 3,
     "categories_demonstrated": {
       "owasp_top10_2025": {
         "A01:2025": 1
@@ -152,30 +153,80 @@
   },
   "support_notice": "OWASP Top 10:2025 evaluadas (6/10): A01:2025, A02:2025, A04:2025, A05:2025, A07:2025, A08:2025 | No evaluadas: A03:2025, A06:2025, A09:2025, A10:2025. OWASP API Security 2023 evaluadas (4/10): API10:2023, API2:2023, API7:2023, API8:2023 | No evaluadas: API1:2023, API3:2023, API4:2023, API5:2023, API6:2023, API9:2023.",
   "model_metadata": {
-    "selected_binary_model": "logistic_regression",
+    "selected_binary_model": "linear_svm",
     "selected_binary_hyperparameters": {
-      "C": 4.0
-    },
-    "selected_owasp_model": "ovr_linear_svm",
-    "selected_owasp_hyperparameters": {
       "C": 2.0
+    },
+    "selected_owasp_model": "ovr_logistic_regression",
+    "selected_owasp_hyperparameters": {
+      "C": 4.0
     },
     "selected_api_model": "ovr_logistic_regression",
     "selected_api_hyperparameters": {
-      "C": 1.0
+      "C": 4.0
     },
     "owasp_threshold": 0.45,
-    "api_threshold": 0.4,
+    "api_threshold": 0.45,
     "sklearn_version": "1.9.1",
-    "dataset_sha256": "efd50bdeed8ec06d90dfcf1b7274507bdcd57ede93531cb401d651460d7228e6",
-    "splits_sha256": "d7b161eee19bf1e596c094e36b37effc8574368fa85dbab984b3cfac3262e805",
-    "generated_at": "2026-11-30T19:52:36.488187+00:00",
+    "dataset_sha256": "e610c6e12de775eaeecb0697c42b3a664e519e48107e12d5e5f37937bd5e13b2",
+    "splits_sha256": "fdadf310bc8d2d12d0870b82bbee5c0c684e11db2c4729d1ef05cafba5f0326a",
+    "generated_at": "2026-11-30T22:30:34.908180+00:00",
     "seed": 42,
     "excluded_categories": {
       "API3:2023": "Soporte público suficiente, pero F1 de validación 0.13 y de prueba 0.12: el clasificador no distingue esta categoría con evidencia suficiente. Se excluye del modelo final y se declara no evaluada; requiere datos adicionales o validación contextual."
     }
   },
   "findings": [
+    {
+      "id": "AB86C042147F",
+      "microservice": "(raíz)",
+      "file": "charts/petclinic/templates/grafana-deployment.yaml",
+      "language": "Configuration",
+      "line": 20,
+      "problem": "Referencia de dependencia o artefacto observada",
+      "cwe": "CWE-829",
+      "evidence": {
+        "description": "Referencia de dependencia o artefacto observada",
+        "line_excerpt": "checksum/config: {{ (.Files.Glob \"files/grafana/*\").AsConfig | sha256sum }}",
+        "cwe": "CWE-829"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "confidence": 0.5672,
+      "category_confidence": 0.0,
+      "severity_estimate": "low",
+      "severity_basis": "Sin categoría OWASP asignada; severidad baja usada solo como marcador de revisión manual, no como estimación de impacto.",
+      "recommendations": [
+        "Revisar manualmente el contexto del código y validar la ruta de datos."
+      ],
+      "status": "unclassified_review_required",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "1C040778920D",
+      "microservice": "(raíz)",
+      "file": "charts/petclinic/tests/services_test.yaml",
+      "language": "Configuration",
+      "line": 15,
+      "problem": "Referencia de dependencia o artefacto observada",
+      "cwe": "CWE-829",
+      "evidence": {
+        "description": "Referencia de dependencia o artefacto observada",
+        "line_excerpt": "- equal: { path: \"spec.template.spec.containers[0].image\", value: \"docker.io/springcommunity/spring-petclinic-vets-service:latest\" }",
+        "cwe": "CWE-829"
+      },
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "confidence": 0.9124,
+      "category_confidence": 0.0,
+      "severity_estimate": "low",
+      "severity_basis": "Sin categoría OWASP asignada; severidad baja usada solo como marcador de revisión manual, no como estimación de impacto.",
+      "recommendations": [
+        "Revisar manualmente el contexto del código y validar la ruta de datos."
+      ],
+      "status": "unclassified_review_required",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
     {
       "id": "2115EC36C516",
       "microservice": "spring-petclinic-api-gateway",
@@ -193,18 +244,18 @@
         {
           "code": "A01:2025",
           "name": "Broken Access Control",
-          "confidence": 0.6633043840512781
+          "confidence": 0.9715190017490017
         }
       ],
       "owasp_api_2023": [
         {
           "code": "API7:2023",
           "name": "Server Side Request Forgery",
-          "confidence": 0.9474789306910474
+          "confidence": 0.9860459666034779
         }
       ],
-      "confidence": 0.6398,
-      "category_confidence": 0.9475,
+      "confidence": 0.6899,
+      "category_confidence": 0.986,
       "severity_estimate": "high",
       "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
       "recommendations": [

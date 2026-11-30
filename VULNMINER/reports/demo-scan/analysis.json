@@ -1,7 +1,7 @@
 {
   "tool": "VULNMINER",
   "version": "0.2.0",
-  "generated_at": "2026-11-30T20:42:13.215351+00:00",
+  "generated_at": "2026-11-30T22:31:19.817656+00:00",
   "project_root": "/home/eluce/Projects/uni/SoftwareSeguro/Proyecto1/Laboratorio1DesarrolloSeguro/VULNMINER/examples/demo-microservices",
   "project_name": "demo-microservices",
   "pr": {
@@ -16,14 +16,14 @@
   "summary": {
     "microservices": 5,
     "files_analyzed": 14,
-    "potential_findings": 11,
+    "potential_findings": 12,
     "categories_demonstrated": {
       "owasp_top10_2025": {
-        "A01:2025": 1,
+        "A01:2025": 2,
         "A02:2025": 4,
+        "A05:2025": 2,
         "A04:2025": 2,
         "A08:2025": 1,
-        "A05:2025": 1,
         "A07:2025": 1
       },
       "owasp_api_2023": {
@@ -97,11 +97,11 @@
         "A10:2025"
       ],
       "demonstrated": {
-        "A01:2025": 1,
+        "A01:2025": 2,
         "A02:2025": 4,
+        "A05:2025": 2,
         "A04:2025": 2,
         "A08:2025": 1,
-        "A05:2025": 1,
         "A07:2025": 1
       }
     },
@@ -130,24 +130,24 @@
   },
   "support_notice": "OWASP Top 10:2025 evaluadas (6/10): A01:2025, A02:2025, A04:2025, A05:2025, A07:2025, A08:2025 | No evaluadas: A03:2025, A06:2025, A09:2025, A10:2025. OWASP API Security 2023 evaluadas (4/10): API10:2023, API2:2023, API7:2023, API8:2023 | No evaluadas: API1:2023, API3:2023, API4:2023, API5:2023, API6:2023, API9:2023.",
   "model_metadata": {
-    "selected_binary_model": "logistic_regression",
+    "selected_binary_model": "linear_svm",
     "selected_binary_hyperparameters": {
-      "C": 4.0
+      "C": 2.0
     },
     "selected_owasp_model": "ovr_logistic_regression",
     "selected_owasp_hyperparameters": {
       "C": 4.0
     },
-    "selected_api_model": "ovr_linear_svm",
+    "selected_api_model": "ovr_logistic_regression",
     "selected_api_hyperparameters": {
-      "C": 0.25
+      "C": 4.0
     },
-    "owasp_threshold": 0.5,
-    "api_threshold": 0.4,
+    "owasp_threshold": 0.45,
+    "api_threshold": 0.45,
     "sklearn_version": "1.9.1",
-    "dataset_sha256": "9ede9bf9d577a6ef34620f3d9abfd5a2bcf66e283412380a62d058a9db6551a3",
-    "splits_sha256": "60c358a6bffc826b596367b65605e9398ae8e032732ba8675cf01df570ee2110",
-    "generated_at": "2026-11-30T20:40:30.005212+00:00",
+    "dataset_sha256": "e610c6e12de775eaeecb0697c42b3a664e519e48107e12d5e5f37937bd5e13b2",
+    "splits_sha256": "fdadf310bc8d2d12d0870b82bbee5c0c684e11db2c4729d1ef05cafba5f0326a",
+    "generated_at": "2026-11-30T22:30:34.908180+00:00",
     "seed": 42,
     "excluded_categories": {
       "API3:2023": "Soporte público suficiente, pero F1 de validación 0.13 y de prueba 0.12: el clasificador no distingue esta categoría con evidencia suficiente. Se excluye del modelo final y se declara no evaluada; requiere datos adicionales o validación contextual."
@@ -171,18 +171,18 @@
         {
           "code": "A01:2025",
           "name": "Broken Access Control",
-          "confidence": 0.9575231149037905
+          "confidence": 0.9468488494358414
         }
       ],
       "owasp_api_2023": [
         {
           "code": "API7:2023",
           "name": "Server Side Request Forgery",
-          "confidence": 0.9729317324381492
+          "confidence": 0.9843453655066184
         }
       ],
-      "confidence": 0.8772,
-      "category_confidence": 0.9729,
+      "confidence": 0.7645,
+      "category_confidence": 0.9843,
       "severity_estimate": "high",
       "severity_basis": "Estimación didáctica por categorías API7:2023, A01:2025; no es CVSS ni la probabilidad del modelo.",
       "recommendations": [
@@ -193,28 +193,34 @@
       "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
     },
     {
-      "id": "854CA848FAB5",
+      "id": "B58ECE6475F1",
       "microservice": "api-gateway",
       "file": "api-gateway/src/proxy.js",
       "language": "JavaScript",
       "line": 9,
-      "problem": "Asignación masiva desde propiedades de solicitud observada",
+      "problem": "Posible control de acceso insuficiente sobre un recurso o una función.",
       "cwe": "CWE-915",
       "evidence": {
         "description": "Asignación masiva desde propiedades de solicitud observada",
         "line_excerpt": "Object.assign(user, req.body);",
         "cwe": "CWE-915"
       },
-      "owasp_top10_2025": [],
-      "owasp_api_2023": [],
-      "confidence": 0.554,
-      "category_confidence": 0.0,
-      "severity_estimate": "low",
-      "severity_basis": "Sin categoría OWASP asignada; severidad baja usada solo como marcador de revisión manual, no como estimación de impacto.",
-      "recommendations": [
-        "Revisar manualmente el contexto del código y validar la ruta de datos."
+      "owasp_top10_2025": [
+        {
+          "code": "A01:2025",
+          "name": "Broken Access Control",
+          "confidence": 0.5881261083384954
+        }
       ],
-      "status": "unclassified_review_required",
+      "owasp_api_2023": [],
+      "confidence": 0.6411,
+      "category_confidence": 0.5881,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías A01:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Aplicar autorización en servidor para cada recurso y normalizar rutas antes de usarlas."
+      ],
+      "status": "requires_manual_review",
       "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
     },
     {
@@ -234,23 +240,54 @@
         {
           "code": "A02:2025",
           "name": "Security Misconfiguration",
-          "confidence": 0.7403242937274043
+          "confidence": 0.7630990201899541
         }
       ],
       "owasp_api_2023": [
         {
           "code": "API8:2023",
           "name": "Security Misconfiguration",
-          "confidence": 0.6772370137188591
+          "confidence": 0.5686599731519774
         }
       ],
-      "confidence": 0.6815,
-      "category_confidence": 0.7403,
+      "confidence": 0.8065,
+      "category_confidence": 0.7631,
       "severity_estimate": "medium",
       "severity_basis": "Estimación didáctica por categorías A02:2025, API8:2023; no es CVSS ni la probabilidad del modelo.",
       "recommendations": [
         "Endurecer configuración, limitar orígenes y desactivar opciones de depuración en despliegues.",
         "Aplicar configuración segura y desactivar funcionalidades expuestas innecesarias."
+      ],
+      "status": "requires_manual_review",
+      "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
+    },
+    {
+      "id": "9CCB064244E5",
+      "microservice": "user-service",
+      "file": "user-service/app.py",
+      "language": "Python",
+      "line": 9,
+      "problem": "Posible inyección de datos no confiables en consultas, comandos o plantillas.",
+      "cwe": "CWE-89",
+      "evidence": {
+        "description": "Concatenación de datos no confiables en una operación SQL",
+        "line_excerpt": "query = \"SELECT * FROM users WHERE id = \" + user_id",
+        "cwe": "CWE-89"
+      },
+      "owasp_top10_2025": [
+        {
+          "code": "A05:2025",
+          "name": "Injection",
+          "confidence": 0.9921213928321865
+        }
+      ],
+      "owasp_api_2023": [],
+      "confidence": 0.6037,
+      "category_confidence": 0.9921,
+      "severity_estimate": "high",
+      "severity_basis": "Estimación didáctica por categorías A05:2025; no es CVSS ni la probabilidad del modelo.",
+      "recommendations": [
+        "Validar entradas y preferir consultas parametrizadas, codificación de salida y APIs seguras."
       ],
       "status": "requires_manual_review",
       "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
@@ -272,12 +309,12 @@
         {
           "code": "A04:2025",
           "name": "Cryptographic Failures",
-          "confidence": 0.9965765279930252
+          "confidence": 0.9975151957883159
         }
       ],
       "owasp_api_2023": [],
-      "confidence": 0.9614,
-      "category_confidence": 0.9966,
+      "confidence": 0.9266,
+      "category_confidence": 0.9975,
       "severity_estimate": "high",
       "severity_basis": "Estimación didáctica por categorías A04:2025; no es CVSS ni la probabilidad del modelo.",
       "recommendations": [
@@ -303,12 +340,12 @@
         {
           "code": "A08:2025",
           "name": "Software or Data Integrity Failures",
-          "confidence": 0.9899167690659871
+          "confidence": 0.9944989677024554
         }
       ],
       "owasp_api_2023": [],
-      "confidence": 0.8565,
-      "category_confidence": 0.9899,
+      "confidence": 0.8101,
+      "category_confidence": 0.9945,
       "severity_estimate": "medium",
       "severity_basis": "Estimación didáctica por categorías A08:2025; no es CVSS ni la probabilidad del modelo.",
       "recommendations": [
@@ -334,18 +371,18 @@
         {
           "code": "A02:2025",
           "name": "Security Misconfiguration",
-          "confidence": 0.7232140071089272
+          "confidence": 0.8300370008215309
         }
       ],
       "owasp_api_2023": [
         {
           "code": "API8:2023",
           "name": "Security Misconfiguration",
-          "confidence": 0.6971865944457747
+          "confidence": 0.7880035474880772
         }
       ],
-      "confidence": 0.8794,
-      "category_confidence": 0.7232,
+      "confidence": 0.8909,
+      "category_confidence": 0.83,
       "severity_estimate": "medium",
       "severity_basis": "Estimación didáctica por categorías A02:2025, API8:2023; no es CVSS ni la probabilidad del modelo.",
       "recommendations": [
@@ -372,12 +409,12 @@
         {
           "code": "A05:2025",
           "name": "Injection",
-          "confidence": 0.998304677146406
+          "confidence": 0.9975446810314385
         }
       ],
       "owasp_api_2023": [],
-      "confidence": 0.7031,
-      "category_confidence": 0.9983,
+      "confidence": 0.614,
+      "category_confidence": 0.9975,
       "severity_estimate": "high",
       "severity_basis": "Estimación didáctica por categorías A05:2025; no es CVSS ni la probabilidad del modelo.",
       "recommendations": [
@@ -403,18 +440,18 @@
         {
           "code": "A02:2025",
           "name": "Security Misconfiguration",
-          "confidence": 0.9752269995741447
+          "confidence": 0.9758484625047678
         }
       ],
       "owasp_api_2023": [
         {
           "code": "API8:2023",
           "name": "Security Misconfiguration",
-          "confidence": 0.7295204552038991
+          "confidence": 0.9123234869372063
         }
       ],
-      "confidence": 0.707,
-      "category_confidence": 0.9752,
+      "confidence": 0.7824,
+      "category_confidence": 0.9758,
       "severity_estimate": "medium",
       "severity_basis": "Estimación didáctica por categorías A02:2025, API8:2023; no es CVSS ni la probabilidad del modelo.",
       "recommendations": [
@@ -441,18 +478,18 @@
         {
           "code": "A02:2025",
           "name": "Security Misconfiguration",
-          "confidence": 0.9495305343885959
+          "confidence": 0.9461455568976098
         }
       ],
       "owasp_api_2023": [
         {
           "code": "API8:2023",
           "name": "Security Misconfiguration",
-          "confidence": 0.7401478695033202
+          "confidence": 0.9256958939368313
         }
       ],
-      "confidence": 0.8903,
-      "category_confidence": 0.9495,
+      "confidence": 0.8522,
+      "category_confidence": 0.9461,
       "severity_estimate": "medium",
       "severity_basis": "Estimación didáctica por categorías A02:2025, API8:2023; no es CVSS ni la probabilidad del modelo.",
       "recommendations": [
@@ -463,12 +500,12 @@
       "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
     },
     {
-      "id": "0CC61E3883BA",
+      "id": "0D500E4C7F63",
       "microservice": "auth-service",
       "file": "auth-service/src/auth.js",
       "language": "JavaScript",
       "line": 5,
-      "problem": "Posible autenticación incorrecta o verificación débil de tokens. Posible fallo de autenticación o de verificación de identidad.",
+      "problem": "Posible fallo de autenticación o de verificación de identidad. Posible autenticación incorrecta o verificación débil de tokens.",
       "cwe": "CWE-798",
       "evidence": {
         "description": "Credencial, secreto o clave potencialmente embebida en el código",
@@ -479,23 +516,23 @@
         {
           "code": "A07:2025",
           "name": "Authentication Failures",
-          "confidence": 0.9999297695910838
+          "confidence": 0.9998896703191247
         }
       ],
       "owasp_api_2023": [
         {
           "code": "API2:2023",
           "name": "Broken Authentication",
-          "confidence": 0.999960333161523
+          "confidence": 0.9998553986194465
         }
       ],
-      "confidence": 0.983,
-      "category_confidence": 1.0,
+      "confidence": 0.8342,
+      "category_confidence": 0.9999,
       "severity_estimate": "high",
-      "severity_basis": "Estimación didáctica por categorías API2:2023, A07:2025; no es CVSS ni la probabilidad del modelo.",
+      "severity_basis": "Estimación didáctica por categorías A07:2025, API2:2023; no es CVSS ni la probabilidad del modelo.",
       "recommendations": [
-        "Aplicar controles de autenticación robustos y verificar tokens y credenciales.",
-        "Usar autenticación estándar, verificación robusta de identidad y gestión segura de sesión."
+        "Usar autenticación estándar, verificación robusta de identidad y gestión segura de sesión.",
+        "Aplicar controles de autenticación robustos y verificar tokens y credenciales."
       ],
       "status": "requires_manual_review",
       "classification_basis": "Modelo supervisado sobre ventana de contexto; evidencia estática y consistencia CWE-OWASP."
@@ -517,18 +554,18 @@
         {
           "code": "A04:2025",
           "name": "Cryptographic Failures",
-          "confidence": 0.7914984180634774
+          "confidence": 0.7617628998228894
         }
       ],
       "owasp_api_2023": [
         {
           "code": "API10:2023",
           "name": "Unsafe Consumption of APIs",
-          "confidence": 0.9371086703421417
+          "confidence": 0.9609276079442908
         }
       ],
-      "confidence": 0.8671,
-      "category_confidence": 0.9371,
+      "confidence": 0.7841,
+      "category_confidence": 0.9609,
       "severity_estimate": "high",
       "severity_basis": "Estimación didáctica por categorías API10:2023, A04:2025; no es CVSS ni la probabilidad del modelo.",
       "recommendations": [
