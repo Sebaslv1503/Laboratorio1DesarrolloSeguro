@@ -98,6 +98,22 @@ class VULNMINERTests(unittest.TestCase):
         self.assertEqual(language(Path("main.rs")), "Rust")
         self.assertEqual(language(Path("main.tf")), "Terraform")
 
+    def test_new_sources_cover_c_cpp_rust_and_public_frameworks(self):
+        data = pd.read_csv(ROOT / "data/vulnerabilities.csv")
+        sources = set(data["provenance"])
+        self.assertIn("Juliet Test Suite 1.3", sources)
+        self.assertIn("Public framework examples", sources)
+        languages = set(data["language"])
+        for expected in ("C", "C++", "Rust"):
+            self.assertIn(expected, languages)
+        self.assertGreaterEqual((data["language"] == "C").sum(), 100)
+        self.assertGreaterEqual((data["language"] == "C++").sum(), 100)
+        self.assertGreaterEqual((data["language"] == "Rust").sum(), 10)
+        self.assertEqual(
+            set(data.loc[data["provenance"] == "Juliet Test Suite 1.3", "language"]),
+            {"C", "C++"},
+        )
+
     def test_scan_only_changed_files(self):
         report = scan(
             ROOT / "examples/demo-microservices",

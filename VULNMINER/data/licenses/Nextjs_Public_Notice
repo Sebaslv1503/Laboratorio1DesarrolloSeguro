@@ -1,0 +1,10 @@
+Next.js is distributed under the MIT License (Copyright Vercel, Inc.).
+
+This repository includes only short package.json version strings derived from
+public Next.js security advisories; it does not redistribute Next.js source
+code.
+
+- CVE-2025-29927 / GHSA-f82v-jwr5-mffw:
+  https://github.com/advisories/GHSA-f82v-jwr5-mffw
+- CVE-2024-34351 / GHSA-7gfc-8cq8-5j4h:
+  https://github.com/advisories/GHSA-7gfc-8cq8-5j4h

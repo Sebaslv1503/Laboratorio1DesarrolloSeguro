@@ -401,7 +401,10 @@ def extract_semgrep_rules(semgrep_root: Path) -> list[dict]:
     if not semgrep_root.is_dir():
         raise FileNotFoundError(f"No existe el directorio semgrep-rules: {semgrep_root}")
     rows = []
-    for yml in sorted(semgrep_root.rglob("*.yaml")):
+    rule_files = sorted(
+        list(semgrep_root.rglob("*.yaml")) + list(semgrep_root.rglob("*.yml"))
+    )
+    for yml in rule_files:
         rule_text = yml.read_text(encoding="utf-8", errors="replace")
         raw_cwes = [int(m) for m in re.findall(r"CWE-(\d+)", rule_text)]
         mapped_cwes = []

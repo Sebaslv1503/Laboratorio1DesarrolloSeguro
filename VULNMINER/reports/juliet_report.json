@@ -1,0 +1,276 @@
+{
+  "dataset": "/home/eluce/Projects/uni/SoftwareSeguro/Proyecto1/Laboratorio1DesarrolloSeguro/VULNMINER/data/vulnerabilities.csv",
+  "output": "/home/eluce/Projects/uni/SoftwareSeguro/Proyecto1/Laboratorio1DesarrolloSeguro/VULNMINER/data/vulnerabilities.csv",
+  "juliet_c": ".scratch-src/juliet-c",
+  "juliet_cpp": ".scratch-src/juliet-cpp",
+  "input_records": 9312,
+  "added_records": 1598,
+  "added_by_language": {
+    "C": 1191,
+    "C++": 407
+  },
+  "added_by_cwe": {
+    "416": 30,
+    "134": 29,
+    "457": 26,
+    "191": 24,
+    "369": 24,
+    "400": 24,
+    "256": 23,
+    "401": 22,
+    "789": 22,
+    "190": 21,
+    "415": 21,
+    "122": 19,
+    "176": 19,
+    "319": 19,
+    "390": 19,
+    "606": 19,
+    "675": 19,
+    "126": 18,
+    "259": 18,
+    "321": 18,
+    "404": 18,
+    "591": 18,
+    "194": 17,
+    "195": 17,
+    "197": 17,
+    "364": 17,
+    "366": 17,
+    "479": 17,
+    "480": 17,
+    "617": 17,
+    "758": 17,
+    "690": 16,
+    "114": 15,
+    "123": 15,
+    "124": 15,
+    "127": 15,
+    "15": 15,
+    "426": 15,
+    "427": 15,
+    "464": 15,
+    "476": 15,
+    "590": 15,
+    "665": 15,
+    "680": 15,
+    "761": 15,
+    "773": 15,
+    "775": 15,
+    "78": 15,
+    "843": 15,
+    "90": 15,
+    "121": 14,
+    "563": 14,
+    "588": 14,
+    "468": 13,
+    "562": 13,
+    "672": 12,
+    "188": 11,
+    "196": 11,
+    "222": 11,
+    "223": 11,
+    "226": 11,
+    "242": 11,
+    "244": 11,
+    "247": 11,
+    "252": 11,
+    "253": 11,
+    "272": 11,
+    "273": 11,
+    "325": 11,
+    "338": 11,
+    "367": 11,
+    "377": 11,
+    "459": 11,
+    "469": 11,
+    "475": 11,
+    "478": 11,
+    "481": 11,
+    "482": 11,
+    "483": 11,
+    "484": 11,
+    "511": 11,
+    "526": 11,
+    "534": 11,
+    "535": 11,
+    "546": 11,
+    "587": 11,
+    "605": 11,
+    "615": 11,
+    "620": 11,
+    "666": 11,
+    "667": 11,
+    "685": 11,
+    "688": 11,
+    "780": 11,
+    "785": 11,
+    "832": 11,
+    "398": 10,
+    "835": 10,
+    "284": 9,
+    "327": 9,
+    "328": 9,
+    "391": 9,
+    "467": 9,
+    "570": 9,
+    "571": 9,
+    "674": 9,
+    "681": 9,
+    "510": 8,
+    "561": 8,
+    "23": 8,
+    "36": 8,
+    "676": 8,
+    "506": 7,
+    "762": 7,
+    "396": 6,
+    "397": 6,
+    "500": 2
+  },
+  "output_records": 10866,
+  "labels": {
+    "vulnerable": 5725,
+    "safe": 5141
+  },
+  "languages": {
+    "Java": 3379,
+    "Python": 2753,
+    "C": 1165,
+    "JavaScript": 708,
+    "Ruby": 636,
+    "Go": 510,
+    "C++": 389,
+    "PHP": 290,
+    "Terraform": 280,
+    "Configuration": 262,
+    "C#": 202,
+    "Scala": 120,
+    "TypeScript": 87,
+    "Kotlin": 47,
+    "Bash": 32,
+    "Swift": 6
+  },
+  "cleanup": {
+    "input_records": 10910,
+    "output_records": 10866,
+    "removed_records": 44,
+    "duplicate_groups": 28,
+    "duplicate_rows_removed": 41,
+    "merged_duplicate_rows": 38,
+    "label_conflict_groups": 0,
+    "cwe_conflict_groups": 3,
+    "ambiguous_groups": 3,
+    "unique_codes": 10866,
+    "labels": {
+      "vulnerable": 5725,
+      "safe": 5141
+    },
+    "languages": {
+      "Java": 3379,
+      "Python": 2753,
+      "C": 1165,
+      "JavaScript": 708,
+      "Ruby": 636,
+      "Go": 510,
+      "C++": 389,
+      "PHP": 290,
+      "Terraform": 280,
+      "Configuration": 262,
+      "C#": 202,
+      "Scala": 120,
+      "TypeScript": 87,
+      "Kotlin": 47,
+      "Bash": 32,
+      "Swift": 6
+    },
+    "provenance": {
+      "Semgrep Community Rules": 5321,
+      "OWASP Benchmark Java 1.2": 2736,
+      "Juliet Test Suite 1.3": 1554,
+      "OWASP Benchmark Python 0.1": 1230,
+      "synthetic-controlled": 15,
+      "Dataset profesor (muestra deduplicada)": 10
+    },
+    "dropped": [
+      {
+        "record_ids": [
+          "f4aae8a130a275a8",
+          "aae14f694ee98acb"
+        ],
+        "reason": "CWE contradictorio",
+        "labels": [
+          "vulnerable"
+        ],
+        "cwes": [
+          "124",
+          "127"
+        ],
+        "provenance": [
+          "Juliet Test Suite 1.3"
+        ],
+        "source_ids": [
+          "juliet:C++:testcases/CWE124_Buffer_Underwrite/s03/CWE124_Buffer_Underwrite__new_wchar_t_cpy_63a.cpp:bad",
+          "juliet:C++:testcases/CWE127_Buffer_Underread/s03/CWE127_Buffer_Underread__new_wchar_t_cpy_63a.cpp:bad"
+        ]
+      },
+      {
+        "record_ids": [
+          "495d546a41153838",
+          "aa32b59d60d811f3"
+        ],
+        "reason": "CWE contradictorio",
+        "labels": [
+          "safe"
+        ],
+        "cwes": [
+          "124",
+          "127"
+        ],
+        "provenance": [
+          "Juliet Test Suite 1.3"
+        ],
+        "source_ids": [
+          "juliet:C++:testcases/CWE124_Buffer_Underwrite/s03/CWE124_Buffer_Underwrite__new_wchar_t_cpy_63a.cpp:goodG2B",
+          "juliet:C++:testcases/CWE127_Buffer_Underread/s03/CWE127_Buffer_Underread__new_wchar_t_cpy_63a.cpp:goodG2B"
+        ]
+      },
+      {
+        "record_ids": [
+          "4b253320123a2487",
+          "298a1e730c9b7271"
+        ],
+        "reason": "CWE contradictorio",
+        "labels": [
+          "vulnerable"
+        ],
+        "cwes": [
+          "23",
+          "36"
+        ],
+        "provenance": [
+          "Juliet Test Suite 1.3"
+        ],
+        "source_ids": [
+          "juliet:C++:testcases/CWE23_Relative_Path_Traversal/s03/CWE23_Relative_Path_Traversal__wchar_t_console_open_42.cpp:badSource",
+          "juliet:C++:testcases/CWE36_Absolute_Path_Traversal/s03/CWE36_Absolute_Path_Traversal__wchar_t_console_open_42.cpp:badSource"
+        ]
+      }
+    ]
+  },
+  "splits": {
+    "total": 10866,
+    "counts": {
+      "train": 7675,
+      "val": 1658,
+      "test": 1533
+    },
+    "proportions": {
+      "train": 0.7063,
+      "val": 0.1526,
+      "test": 0.1411
+    },
+    "codes_in_multiple_splits": 0,
+    "train_only_records": 25
+  }
+}

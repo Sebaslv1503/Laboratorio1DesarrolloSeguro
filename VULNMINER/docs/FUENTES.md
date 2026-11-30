@@ -39,38 +39,50 @@ El conjunto de datos (`data/vulnerabilities.csv`) integra múltiples repositorio
 - 9 pares controlados (5 vulnerables, 4 seguros) de archivos `application.yml`, `application.properties` y `docker-compose.yml` con `synthetic=true`.
 - Se usan únicamente en entrenamiento y quedan **excluidos del conjunto de prueba independiente**.
 
-## Distribución actual (verificada en `reports/expansion_report.json` y `data/splits.csv`)
+## Distribución actual (verificada en los reportes de expansión y `data/splits.csv`)
 
-- **Total depurado:** 9.312 registros (`5.208` vulnerables, `4.104` seguros; `0` códigos duplicados).
-- **Limpieza inicial:** 19 grupos (38 filas) del corpus original se excluyeron por etiquetas o CWE contradictorios; el detalle queda en `reports/dataset_quality.json`.
-- **Ampliación multilingüe:** `scripts/expand_dataset.py` añadió 2.307 filas del corpus público de Semgrep fijado en `a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2` y 6 casos controlados de framework; la depuración posterior descartó 178 filas ambiguas o duplicadas. El detalle queda en `reports/expansion_report.json`.
+- **Total depurado:** 10.899 registros (`5.749` vulnerables, `5.150` seguros; `0` códigos duplicados).
+- **Limpieza inicial:** 19 grupos (38 filas) del corpus original se excluyeron por etiquetas o CWE contradictorios (`reports/dataset_quality.json`).
+- **Ampliaciones:** 2.307 filas del corpus Semgrep, 1.554 funciones de Juliet C/C++, 26 filas Rust y 7 casos públicos de FastAPI/Next.js. La depuración descartó 178 + 44 filas ambiguas o duplicadas (`reports/expansion_report.json`, `reports/juliet_report.json`, `reports/rust_report.json`, `reports/framework_public_report.json`).
 - **Por fuente:**
-  - `Semgrep Community Rules`: 5.321
+  - `Semgrep Community Rules`: 5.347 (incluye Rust)
   - `OWASP Benchmark Java 1.2`: 2.736
+  - `Juliet Test Suite 1.3`: 1.554
   - `OWASP Benchmark Python 0.1`: 1.230
-  - `Dataset profesor (muestra deduplicada)`: 10
   - `synthetic-controlled`: 15 (9 configuraciones + 6 casos Next.js/FastAPI)
+  - `Dataset profesor (muestra deduplicada)`: 10
+  - `Public framework examples`: 7
 - **Por lenguaje:**
-  - `Java`: 3.379 · `Python`: 2.753 · `JavaScript`: 708 · `Ruby`: 636 · `Go`: 510 · `PHP`: 290 · `Terraform`: 280 · `Configuration`: 262 · `C#`: 202 · `Scala`: 120 · `TypeScript`: 87 · `Kotlin`: 47 · `Bash`: 32 · `Swift`: 6
+  - `Java`: 3.379 · `Python`: 2.756 · `C`: 1.165 · `JavaScript`: 708 · `Ruby`: 636 · `Go`: 510 · `C++`: 389 · `PHP`: 290 · `Terraform`: 280 · `Configuration`: 266 · `C#`: 202 · `Scala`: 120 · `TypeScript`: 87 · `Kotlin`: 47 · `Bash`: 32 · `Rust`: 26 · `Swift`: 6
 
-Los frameworks inferidos de la ruta de la regla incluyen Flask (246), Django (261), Express (218), Spring Boot (134), Rails (343), Laravel (42), Next.js (3 controlados), FastAPI (7), NestJS y Angular, entre otros. La cobertura se detalla en `docs/COVERAGE.md`.
+Los frameworks se infieren de la ruta de la regla o del manifiesto: Flask, Django, Express, Spring Boot, Rails, Laravel, Next.js, FastAPI, NestJS, Angular, etc. La cobertura y su estado de validación se detallan en `docs/COVERAGE.md` y `docs/VALIDATION_POLICY.md`.
 
 ## Procedimiento de muestreo y partición
 
-1. Los registros se normalizan por código canónico (saltos de línea, espacios finales y líneas en blanco) y se agrupan por ese código. Los grupos con más de una fila se fusionan si coinciden etiqueta y CWE; si no, se excluyen y quedan registrados en el reporte de calidad correspondiente.
-2. Los registros públicos (`OWASP Benchmark Java 1.2`, `OWASP Benchmark Python 0.1` y `Semgrep Community Rules`) se dividen en **70% entrenamiento (6.561 públicos + 25 filas docente/sintéticas = 6.586 en el manifiesto) / 15% validación (1.420) / 15% prueba (1.306)** mediante partición estratificada por `(fuente, lenguaje, categoría)` y **agrupada por `split_group`** (`random_state=42`). La asignación se persiste en `data/splits.csv` (`record_id,split`); la partición no comparte códigos entre conjuntos.
-3. Las 10 muestras del docente y los 15 casos controlados (9 de configuración y 6 de framework) se agregan exclusivamente a entrenamiento; la validación y la prueba contienen únicamente datos públicos no vistos.
-4. Solo se entrenan y evalúan categorías con soporte público suficiente (`>= 15` en entrenamiento público y `>= 3` en prueba pública) y con capacidad de discriminación demostrada: **6 categorías de OWASP Top 10:2025** (`A01, A02, A04, A05, A07, A08`) y **4 de OWASP API Security Top 10:2023** (`API2, API7, API8, API10`). `API3:2023` tiene soporte pero se excluye por F1 cercano al azar; las otras 10 categorías se declaran **`no evaluada`**. La partición sigue siendo agrupada por archivo/regla, no por proyecto de origen; la validación externa es obligatoria para afirmar generalización.
+1. Los registros se normalizan por código canónico, se agrupan y se fusionan si coinciden etiqueta y CWE; los grupos contradictorios se excluyen y quedan registrados.
+2. Los registros públicos se dividen en **70% entrenamiento (7.675 públicos + 25 filas docente/sintéticas = 7.700 en el manifiesto) / 15% validación (1.665) / 15% prueba (1.534)** mediante partición estratificada por `(fuente, lenguaje, categoría)` y **agrupada por `split_group`** (`random_state=42`). La asignación se persiste en `data/splits.csv`; no comparte códigos entre conjuntos.
+3. Las 10 muestras del docente y los 15 casos controlados se agregan exclusivamente a entrenamiento; la validación y la prueba contienen únicamente datos públicos no vistos.
+4. Solo se entrenan y evalúan categorías con soporte suficiente y capacidad de discriminación demostrada: **6 categorías de OWASP Top 10:2025** (`A01, A02, A04, A05, A07, A08`) y **4 de OWASP API Security Top 10:2023** (`API2, API7, API8, API10`). `API3:2023` se excluye por F1 cercano al azar; las demás se declaran **`no evaluada`**. La partición es por archivo/regla, no por proyecto de origen.
 
-## Ampliación multilingüe
+## 6. Juliet Test Suite 1.3 (C/C++)
 
-```bash
-python scripts/expand_dataset.py \
-  --semgrep-root /ruta/semgrep-rules \
-  --semgrep-commit a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
-```
+- **Repositorios:** [`arichardson/juliet-test-suite-c`](https://github.com/arichardson/juliet-test-suite-c) y [`snyk-schmidtty/juliet-test-suite-cpp`](https://github.com/snyk-schmidtty/juliet-test-suite-cpp), importados del NIST SARD.
+- **Licencia:** dominio público / CC0 1.0 (`data/licenses/Juliet_CC0_LICENSE`).
+- **Extracción:** `scripts/add_juliet.py` selecciona hasta 3 archivos por CWE y hasta 4 funciones `bad`/`good` por archivo; el CWE sale del directorio y la etiqueta del nombre de la función. Cada archivo es un `split_group`.
+- **Aporte:** 1.554 funciones (C 1.165, C++ 389). Muchas corresponden a seguridad de memoria (CWE-119/120/121/122/416/476/787); esas filas entrenan el clasificador binario pero no tienen categoría OWASP porque el mapeo no es defendible. Las que sí están mapeadas (CWE-78/79/89/114/134/256/259/319/321/327/328/338/400/770) aportan categorías.
 
-El script conserva las filas existentes, infiere `framework` desde la ruta de la regla, añade los lenguajes nuevos, deduplica y regenera `data/splits.csv`. Los lenguajes nuevos tienen soporte desigual: Ruby, Go y Terraform aportan cientos de filas; Kotlin, Bash y Swift aportan decenas o menos. Se reconocen en el scanner, pero no se presenta su calidad como equivalente a Java/Python.
+## 7. Rust desde Semgrep
+
+- **Fuente:** reglas y tests Rust de `semgrep/semgrep-rules` en el commit fijado.
+- **Aporte:** 26 filas (20 vulnerables, 6 seguras); CWE-295, CWE-328, CWE-807, CWE-242, CWE-921.
+- **Límite:** soporte de prueba insuficiente; el lenguaje se reconoce, pero no se presenta como validado.
+
+## 8. Ejemplos públicos FastAPI y Next.js
+
+- **FastAPI:** [TheWation/PythonSSTI](https://github.com/TheWation/PythonSSTI) (SSTI, CWE-1336) y [MattUebel/vulnerability-example](https://github.com/MattUebel/vulnerability-example) (CWE-863). Licencias en `data/licenses/FastAPI_*_LICENSE`.
+- **Next.js:** versiones vulnerables/seguras de `next` para CVE-2025-29927 y CVE-2024-34351, contrastadas con avisos públicos. No se redistribuye código de Next.js; véase `data/licenses/Nextjs_Public_Notice`.
+- **Aporte:** 10 filas FastAPI y 7 Next.js, incluyendo casos controlados de entrenamiento.
+- **Límite:** soporte de prueba muy bajo; se marcan `low support` o `not validated`.
 
 ## Limitaciones de las fuentes
 

@@ -141,3 +141,32 @@ HIGH_SEVERITY_CATEGORIES = frozenset(
         "API7:2023",
     }
 )
+
+# Correspondencias adicionales usadas por el corpus Juliet (C/C++).
+OWASP_CWE.update(
+    {
+        114: ("A05:2025",),
+        134: ("A05:2025",),
+        256: ("A04:2025", "A07:2025"),
+        259: ("A07:2025",),
+        319: ("A04:2025",),
+        321: ("A04:2025",),
+        325: ("A04:2025",),
+        338: ("A04:2025",),
+        400: ("A10:2025",),
+        770: ("A10:2025",),
+    }
+)
+API_CWE.update(
+    {
+        256: ("API2:2023",),
+        259: ("API2:2023",),
+        321: ("API2:2023",),
+        400: ("API4:2023",),
+        770: ("API4:2023",),
+    }
+)
+
+# Correspondencias adicionales usadas por el corpus Rust de Semgrep.
+OWASP_CWE.update({242: ("A05:2025",), 807: ("A05:2025",), 921: ("A04:2025",)})
+OWASP_CWE.update({1395: ("A03:2025",)})
