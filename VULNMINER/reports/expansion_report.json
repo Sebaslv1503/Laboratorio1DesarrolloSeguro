@@ -1,0 +1,714 @@
+{
+  "dataset": "/tmp/original_vulns.csv",
+  "output": "data/vulnerabilities.csv",
+  "semgrep_root": ".scratch-src/semgrep",
+  "semgrep_commit": "a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2",
+  "requested_languages": [
+    "Bash",
+    "C",
+    "C#",
+    "C++",
+    "Go",
+    "Kotlin",
+    "PHP",
+    "Ruby",
+    "Rust",
+    "Scala",
+    "Swift",
+    "Terraform"
+  ],
+  "input_records": 7183,
+  "extracted_semgrep_records": 6247,
+  "added_records": 2307,
+  "added_by_language": {
+    "Ruby": 682,
+    "Go": 546,
+    "Terraform": 356,
+    "PHP": 307,
+    "C#": 202,
+    "Scala": 122,
+    "Kotlin": 47,
+    "Bash": 33,
+    "Swift": 6,
+    "JavaScript": 3,
+    "Python": 3
+  },
+  "added_by_framework": {
+    "Go": 546,
+    "Rails": 370,
+    "Terraform": 356,
+    "Ruby": 312,
+    "PHP": 248,
+    "C#": 202,
+    "Scala": 122,
+    "Laravel": 59,
+    "Kotlin": 47,
+    "Bash": 33,
+    "Swift": 6,
+    "Next.js": 3,
+    "FastAPI": 3
+  },
+  "output_records": 9312,
+  "labels": {
+    "vulnerable": 5208,
+    "safe": 4104
+  },
+  "languages": {
+    "Java": 3379,
+    "Python": 2753,
+    "JavaScript": 708,
+    "Ruby": 636,
+    "Go": 510,
+    "PHP": 290,
+    "Terraform": 280,
+    "Configuration": 262,
+    "C#": 202,
+    "Scala": 120,
+    "TypeScript": 87,
+    "Kotlin": 47,
+    "Bash": 32,
+    "Swift": 6
+  },
+  "frameworks": {
+    "Java Servlet": 2736,
+    "Python Web": 1230,
+    "Python": 927,
+    "JavaScript": 520,
+    "Java": 516,
+    "Go": 510,
+    "Rails": 343,
+    "Ruby": 293,
+    "Terraform": 280,
+    "Django": 261,
+    "Configuration": 255,
+    "PHP": 248,
+    "Flask": 246,
+    "Express": 218,
+    "C#": 202,
+    "Spring Boot": 134,
+    "Scala": 120,
+    "Pyramid": 77,
+    "Kotlin": 47,
+    "Laravel": 42,
+    "TypeScript": 41,
+    "Bash": 32,
+    "": 10,
+    "Angular": 8,
+    "FastAPI": 7,
+    "Swift": 6,
+    "Next.js": 3
+  },
+  "cleanup": {
+    "input_records": 9490,
+    "output_records": 9312,
+    "removed_records": 178,
+    "duplicate_groups": 109,
+    "duplicate_rows_removed": 155,
+    "merged_duplicate_rows": 97,
+    "label_conflict_groups": 15,
+    "cwe_conflict_groups": 10,
+    "ambiguous_groups": 23,
+    "unique_codes": 9312,
+    "labels": {
+      "vulnerable": 5208,
+      "safe": 4104
+    },
+    "languages": {
+      "Java": 3379,
+      "Python": 2753,
+      "JavaScript": 708,
+      "Ruby": 636,
+      "Go": 510,
+      "PHP": 290,
+      "Terraform": 280,
+      "Configuration": 262,
+      "C#": 202,
+      "Scala": 120,
+      "TypeScript": 87,
+      "Kotlin": 47,
+      "Bash": 32,
+      "Swift": 6
+    },
+    "provenance": {
+      "Semgrep Community Rules": 5321,
+      "OWASP Benchmark Java 1.2": 2736,
+      "OWASP Benchmark Python 0.1": 1230,
+      "synthetic-controlled": 15,
+      "Dataset profesor (muestra deduplicada)": 10
+    },
+    "dropped": [
+      {
+        "record_ids": [
+          "7fc03d889efc15b1",
+          "723c24e8f90a9ffc"
+        ],
+        "reason": "etiquetas contradictorias",
+        "labels": [
+          "safe",
+          "vulnerable"
+        ],
+        "cwes": [
+          "89"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:go/aws-lambda/security/database-sqli.go:L48",
+          "semgrep:go/aws-lambda/security/database-sqli.go:L95"
+        ]
+      },
+      {
+        "record_ids": [
+          "9daf47adc070fc88",
+          "3cb24fcde9cbd103"
+        ],
+        "reason": "CWE contradictorio",
+        "labels": [
+          "vulnerable"
+        ],
+        "cwes": [
+          "1004",
+          "614"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:go/gorilla/security/audit/session-cookie-missing-httponly.go:L69",
+          "semgrep:go/gorilla/security/audit/session-cookie-missing-secure.go:L69"
+        ]
+      },
+      {
+        "record_ids": [
+          "9e2a76cc6e478b3a",
+          "9e2a76cc6e478b3a",
+          "5dd2a3280c3e5af8",
+          "b1855919a7be27ff"
+        ],
+        "reason": "etiquetas contradictorias",
+        "labels": [
+          "safe",
+          "vulnerable"
+        ],
+        "cwes": [
+          "319",
+          "327"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:go/lang/security/audit/crypto/missing-ssl-minversion.fixed.go:L37",
+          "semgrep:go/lang/security/audit/crypto/missing-ssl-minversion.go:L39",
+          "semgrep:go/lang/security/audit/crypto/ssl.go:L38",
+          "semgrep:problem-based-packs/insecure-transport/go-stdlib/disallow-old-tls-versions.go:L86"
+        ]
+      },
+      {
+        "record_ids": [
+          "b6bd9b465cf4fde3",
+          "3e9a2bedc0a7613e"
+        ],
+        "reason": "etiquetas contradictorias",
+        "labels": [
+          "safe",
+          "vulnerable"
+        ],
+        "cwes": [
+          "94"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:go/lang/security/audit/dangerous-syscall-exec.go:L18",
+          "semgrep:go/lang/security/audit/dangerous-syscall-exec.go:L75"
+        ]
+      },
+      {
+        "record_ids": [
+          "cdc62af7f5f62083",
+          "b925b54632f1459e"
+        ],
+        "reason": "CWE contradictorio",
+        "labels": [
+          "vulnerable"
+        ],
+        "cwes": [
+          "1004",
+          "614"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:go/lang/security/audit/net/cookie-missing-httponly.go:L34",
+          "semgrep:go/lang/security/audit/net/cookie-missing-secure.go:L34"
+        ]
+      },
+      {
+        "record_ids": [
+          "34a546bbe36185f2",
+          "a93965b417502710"
+        ],
+        "reason": "CWE contradictorio",
+        "labels": [
+          "safe"
+        ],
+        "cwes": [
+          "1004",
+          "614"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:go/lang/security/audit/net/cookie-missing-httponly.go:L43",
+          "semgrep:go/lang/security/audit/net/cookie-missing-secure.go:L43"
+        ]
+      },
+      {
+        "record_ids": [
+          "c6988f915877ed74",
+          "766e6e7160d74c0d"
+        ],
+        "reason": "CWE contradictorio",
+        "labels": [
+          "vulnerable"
+        ],
+        "cwes": [
+          "1004",
+          "614"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:go/lang/security/audit/net/cookie-missing-httponly.go:L60",
+          "semgrep:go/lang/security/audit/net/cookie-missing-secure.go:L60"
+        ]
+      },
+      {
+        "record_ids": [
+          "88d78551086d0b11",
+          "5a6fdd43b75f5da0"
+        ],
+        "reason": "etiquetas contradictorias",
+        "labels": [
+          "safe",
+          "vulnerable"
+        ],
+        "cwes": [
+          "79"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:go/lang/security/audit/xss/no-direct-write-to-responsewriter.go:L42",
+          "semgrep:go/lang/security/injection/raw-html-format.go:L42"
+        ]
+      },
+      {
+        "record_ids": [
+          "95e36dbe80f7a862",
+          "93be154d4085bb71",
+          "95e36dbe80f7a862",
+          "93be154d4085bb71",
+          "dc8408f4e693f2f7",
+          "1959593c6100abef",
+          "1959593c6100abef",
+          "dc8408f4e693f2f7",
+          "e4df6e0d2872e431",
+          "e4df6e0d2872e431",
+          "577238339e0e9fa2",
+          "577238339e0e9fa2",
+          "577238339e0e9fa2",
+          "d45c4edf0240225c",
+          "ff94bec35cabd576",
+          "d45c4edf0240225c",
+          "ff94bec35cabd576"
+        ],
+        "reason": "etiquetas contradictorias",
+        "labels": [
+          "safe",
+          "vulnerable"
+        ],
+        "cwes": [
+          "1004",
+          "1275",
+          "200",
+          "614"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:php/laravel/security/laravel-cookie-http-only.session.php:L125",
+          "semgrep:php/laravel/security/laravel-cookie-http-only.session.php:L322",
+          "semgrep:php/laravel/security/laravel-cookie-http-only.session.php:L519",
+          "semgrep:php/laravel/security/laravel-cookie-http-only.session.php:L715",
+          "semgrep:php/laravel/security/laravel-cookie-null-domain.session.php:L125",
+          "semgrep:php/laravel/security/laravel-cookie-null-domain.session.php:L323",
+          "semgrep:php/laravel/security/laravel-cookie-null-domain.session.php:L520",
+          "semgrep:php/laravel/security/laravel-cookie-null-domain.session.php:L714",
+          "semgrep:php/laravel/security/laravel-cookie-same-site.session.php:L125",
+          "semgrep:php/laravel/security/laravel-cookie-same-site.session.php:L322",
+          "semgrep:php/laravel/security/laravel-cookie-same-site.session.php:L516",
+          "semgrep:php/laravel/security/laravel-cookie-same-site.session.php:L712",
+          "semgrep:php/laravel/security/laravel-cookie-same-site.session.php:L909",
+          "semgrep:php/laravel/security/laravel-cookie-secure-set.session.php:L125",
+          "semgrep:php/laravel/security/laravel-cookie-secure-set.session.php:L322",
+          "semgrep:php/laravel/security/laravel-cookie-secure-set.session.php:L519",
+          "semgrep:php/laravel/security/laravel-cookie-secure-set.session.php:L716"
+        ]
+      },
+      {
+        "record_ids": [
+          "7d7a2b30d7f71c08",
+          "b80536a2f06ff7d2",
+          "b80536a2f06ff7d2"
+        ],
+        "reason": "etiquetas contradictorias",
+        "labels": [
+          "safe",
+          "vulnerable"
+        ],
+        "cwes": [
+          "79"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:ruby/rails/security/audit/xss/avoid-render-inline.rb:L17",
+          "semgrep:ruby/rails/security/injection/raw-html-format.rb:L16",
+          "semgrep:ruby/rails/security/injection/tainted-url-host.rb:L17"
+        ]
+      },
+      {
+        "record_ids": [
+          "1d2cfc16607c5542",
+          "1e8b31e11a834125"
+        ],
+        "reason": "etiquetas contradictorias",
+        "labels": [
+          "safe",
+          "vulnerable"
+        ],
+        "cwes": [
+          "79"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:ruby/rails/security/audit/xss/avoid-render-inline.rb:L38",
+          "semgrep:ruby/rails/security/audit/xss/avoid-render-text.rb:L37"
+        ]
+      },
+      {
+        "record_ids": [
+          "d56d94d6463573e5",
+          "5b528d05748f2315"
+        ],
+        "reason": "etiquetas contradictorias",
+        "labels": [
+          "safe",
+          "vulnerable"
+        ],
+        "cwes": [
+          "79"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:ruby/rails/security/audit/xss/avoid-render-inline.rb:L44",
+          "semgrep:ruby/rails/security/audit/xss/avoid-render-text.rb:L43"
+        ]
+      },
+      {
+        "record_ids": [
+          "4c77b4e58dc50cf9",
+          "815674e73f16b116",
+          "815674e73f16b116",
+          "815674e73f16b116",
+          "815674e73f16b116"
+        ],
+        "reason": "etiquetas contradictorias",
+        "labels": [
+          "safe",
+          "vulnerable"
+        ],
+        "cwes": [
+          "326"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:terraform/gcp/security/gcp-sql-database-require-ssl.tf:L1",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-postgres-mysql.fixed.tf:L1",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-postgres-mysql.tf:L1",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-sqlserver.fixed.tf:L1",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-sqlserver.tf:L1"
+        ]
+      },
+      {
+        "record_ids": [
+          "be2f31f799f527ff",
+          "be2f31f799f527ff",
+          "f772c3243ecb20a8",
+          "be2f31f799f527ff",
+          "be2f31f799f527ff",
+          "be2f31f799f527ff",
+          "be2f31f799f527ff",
+          "be2f31f799f527ff",
+          "be2f31f799f527ff"
+        ],
+        "reason": "etiquetas contradictorias",
+        "labels": [
+          "safe",
+          "vulnerable"
+        ],
+        "cwes": [
+          "326"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-postgres-mysql.fixed.tf:L29",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-postgres-mysql.fixed.tf:L42",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-postgres-mysql.fixed.tf:L55",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-postgres-mysql.tf:L29",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-postgres-mysql.tf:L42",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-sqlserver.fixed.tf:L29",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-sqlserver.fixed.tf:L42",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-sqlserver.tf:L29",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-sqlserver.tf:L42"
+        ]
+      },
+      {
+        "record_ids": [
+          "1bb57d96eb488ca6",
+          "1bb57d96eb488ca6",
+          "81cfabc823d01702"
+        ],
+        "reason": "etiquetas contradictorias",
+        "labels": [
+          "safe",
+          "vulnerable"
+        ],
+        "cwes": [
+          "326"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-postgres-mysql.fixed.tf:L107",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-postgres-mysql.tf:L107",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-sqlserver.tf:L107"
+        ]
+      },
+      {
+        "record_ids": [
+          "1d6039a281812707",
+          "bc6a30d009092cc6",
+          "bc6a30d009092cc6"
+        ],
+        "reason": "etiquetas contradictorias",
+        "labels": [
+          "safe",
+          "vulnerable"
+        ],
+        "cwes": [
+          "326"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-postgres-mysql.tf:L55",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-sqlserver.fixed.tf:L55",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-sqlserver.tf:L55"
+        ]
+      },
+      {
+        "record_ids": [
+          "978b0fcec71b9435",
+          "8fd73fd46416c325",
+          "8fd73fd46416c325"
+        ],
+        "reason": "etiquetas contradictorias",
+        "labels": [
+          "safe",
+          "vulnerable"
+        ],
+        "cwes": [
+          "326"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-postgres-mysql.tf:L68",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-sqlserver.fixed.tf:L68",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-sqlserver.tf:L68"
+        ]
+      },
+      {
+        "record_ids": [
+          "00b7c8595cf75e4b",
+          "867e22b4ee5163d1",
+          "867e22b4ee5163d1"
+        ],
+        "reason": "etiquetas contradictorias",
+        "labels": [
+          "safe",
+          "vulnerable"
+        ],
+        "cwes": [
+          "326"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-postgres-mysql.tf:L81",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-sqlserver.fixed.tf:L81",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-sqlserver.tf:L81"
+        ]
+      },
+      {
+        "record_ids": [
+          "9fd55ce48919394d",
+          "6826a3b72f5d8092",
+          "6826a3b72f5d8092"
+        ],
+        "reason": "etiquetas contradictorias",
+        "labels": [
+          "safe",
+          "vulnerable"
+        ],
+        "cwes": [
+          "326"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-postgres-mysql.tf:L94",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-sqlserver.fixed.tf:L94",
+          "semgrep:terraform/gcp/security/gcp-sql-database-ssl-insecure-value-sqlserver.tf:L94"
+        ]
+      },
+      {
+        "record_ids": [
+          "f225ae825e522279",
+          "f3872f14ad544afb",
+          "f3872f14ad544afb",
+          "f225ae825e522279"
+        ],
+        "reason": "CWE contradictorio",
+        "labels": [
+          "safe"
+        ],
+        "cwes": [
+          "200",
+          "269"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:terraform/lang/security/iam/no-iam-admin-privileges.tf:L11",
+          "semgrep:terraform/lang/security/iam/no-iam-creds-exposure.tf:L11",
+          "semgrep:terraform/lang/security/iam/no-iam-resource-exposure.tf:L11",
+          "semgrep:terraform/lang/security/iam/no-iam-star-actions.tf:L11"
+        ]
+      },
+      {
+        "record_ids": [
+          "4393e5dc155ccc52",
+          "23ffcd080d7eb9a1"
+        ],
+        "reason": "CWE contradictorio",
+        "labels": [
+          "safe"
+        ],
+        "cwes": [
+          "250",
+          "269"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:terraform/lang/security/iam/no-iam-priv-esc-funcs.tf:L11",
+          "semgrep:terraform/lang/security/iam/no-iam-priv-esc-roles.tf:L11"
+        ]
+      },
+      {
+        "record_ids": [
+          "b9c12f715f5c586e",
+          "30ca25ea4649d54e"
+        ],
+        "reason": "CWE contradictorio",
+        "labels": [
+          "safe"
+        ],
+        "cwes": [
+          "250",
+          "269"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:terraform/lang/security/iam/no-iam-priv-esc-funcs.tf:L32",
+          "semgrep:terraform/lang/security/iam/no-iam-priv-esc-other-users.tf:L53"
+        ]
+      },
+      {
+        "record_ids": [
+          "00227e787cad2fd8",
+          "31a01b86efd2668d"
+        ],
+        "reason": "CWE contradictorio",
+        "labels": [
+          "safe"
+        ],
+        "cwes": [
+          "250",
+          "269"
+        ],
+        "provenance": [
+          "Semgrep Community Rules"
+        ],
+        "source_ids": [
+          "semgrep:terraform/lang/security/iam/no-iam-priv-esc-funcs.tf:L45",
+          "semgrep:terraform/lang/security/iam/no-iam-star-actions.tf:L24"
+        ]
+      }
+    ]
+  },
+  "splits": {
+    "total": 9312,
+    "counts": {
+      "train": 6586,
+      "val": 1420,
+      "test": 1306
+    },
+    "proportions": {
+      "train": 0.7073,
+      "val": 0.1525,
+      "test": 0.1402
+    },
+    "codes_in_multiple_splits": 0,
+    "train_only_records": 25
+  }
+}

@@ -24,11 +24,51 @@ SEMGREP_EXTENSIONS = {
     ".ts": "TypeScript",
     ".tsx": "TypeScript",
     ".java": "Java",
+    ".go": "Go",
+    ".rb": "Ruby",
+    ".php": "PHP",
+    ".cs": "C#",
+    ".kt": "Kotlin",
+    ".kts": "Kotlin",
+    ".rs": "Rust",
+    ".swift": "Swift",
+    ".scala": "Scala",
+    ".sh": "Bash",
+    ".bash": "Bash",
+    ".tf": "Terraform",
+    ".c": "C",
+    ".h": "C",
+    ".cc": "C++",
+    ".cpp": "C++",
+    ".hpp": "C++",
     ".dockerfile": "Configuration",
     ".properties": "Configuration",
     ".xml": "Configuration",
     ".json": "Configuration",
 }
+
+FRAMEWORK_HINTS = (
+    ("python/fastapi", "FastAPI"),
+    ("python/flask", "Flask"),
+    ("python/django", "Django"),
+    ("python/pyramid", "Pyramid"),
+    ("javascript/next", "Next.js"),
+    ("typescript/nest", "NestJS"),
+    ("javascript/express", "Express"),
+    ("javascript/react", "React"),
+    ("typescript/angular", "Angular"),
+    ("java/spring", "Spring Boot"),
+    ("go/", "Go"),
+    ("ruby/rails", "Rails"),
+    ("php/laravel", "Laravel"),
+    ("csharp/aspnet", "ASP.NET"),
+    ("kotlin/", "Kotlin"),
+    ("rust/", "Rust"),
+    ("swift/", "Swift"),
+    ("scala/", "Scala"),
+    ("bash/", "Bash"),
+    ("terraform/", "Terraform"),
+)
 
 CONTROLLED_CONFIG_CASES = [
     (
@@ -87,6 +127,83 @@ CONTROLLED_CONFIG_CASES = [
     ),
 ]
 
+
+CONTROLLED_FRAMEWORK_CASES = [
+    (
+        "Next.js",
+        "JavaScript",
+        True,
+        [89],
+        "export default async function handler(req, res) {\n"
+        "  const sql = `SELECT * FROM users WHERE id = ${req.query.id}`;\n"
+        "  const rows = await db.query(sql);\n"
+        "  res.status(200).json(rows);\n"
+        "}\n",
+    ),
+    (
+        "Next.js",
+        "JavaScript",
+        False,
+        [89],
+        "export default async function handler(req, res) {\n"
+        "  const rows = await db.query(\n"
+        "    'SELECT * FROM users WHERE id = ?',\n"
+        "    [req.query.id]\n"
+        "  );\n"
+        "  res.status(200).json(rows);\n"
+        "}\n",
+    ),
+    (
+        "Next.js",
+        "JavaScript",
+        True,
+        [79],
+        "export default function Page({ searchParams }) {\n"
+        "  return <div dangerouslySetInnerHTML={{ __html: searchParams.q }} />;\n"
+        "}\n",
+    ),
+    (
+        "FastAPI",
+        "Python",
+        True,
+        [89],
+        "from fastapi import FastAPI\n"
+        "from db import connection\n\n"
+        "app = FastAPI()\n\n"
+        "@app.get('/items')\n"
+        "def items(name: str):\n"
+        "    cursor = connection.cursor()\n"
+        "    cursor.execute(\"SELECT * FROM items WHERE name = '\" + name + \"'\")\n"
+        "    return cursor.fetchall()\n",
+    ),
+    (
+        "FastAPI",
+        "Python",
+        False,
+        [89],
+        "from fastapi import FastAPI\n"
+        "from db import connection\n\n"
+        "app = FastAPI()\n\n"
+        "@app.get('/items')\n"
+        "def items(name: str):\n"
+        "    cursor = connection.cursor()\n"
+        "    cursor.execute('SELECT * FROM items WHERE name = %s', (name,))\n"
+        "    return cursor.fetchall()\n",
+    ),
+    (
+        "FastAPI",
+        "Python",
+        True,
+        [295],
+        "import requests\n"
+        "from fastapi import FastAPI\n\n"
+        "app = FastAPI()\n\n"
+        "@app.get('/fetch')\n"
+        "def fetch(url: str):\n"
+        "    return requests.get(url, verify=False).text\n",
+    ),
+]
+
 RULEID_RE = re.compile(r"(?:#|//|<!--|--)\s*ruleid\s*:", re.I)
 OK_RE = re.compile(r"(?:#|//|<!--|--)\s*ok\s*:", re.I)
 ANY_MARKER_RE = re.compile(r"(?:#|//|<!--|--)\s*(?:todo)?(?:ruleid|ok)\s*:", re.I)
@@ -120,6 +237,15 @@ def clean_benchmark_python(source: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", source).strip()
 
 
+def framework_from_path(path: str, language: str) -> str:
+    parts = [part for part in str(path).lower().split("/") if part]
+    for hint, label in FRAMEWORK_HINTS:
+        hint_parts = [part for part in hint.strip("/").split("/") if part]
+        if parts[: len(hint_parts)] == hint_parts:
+            return label
+    return language
+
+
 def make_row(
     code: str,
     language: str,
@@ -129,6 +255,7 @@ def make_row(
     source_id: str,
     group: str,
     synthetic: bool,
+    framework: str = "",
 ) -> dict:
     code = code.strip()
     primary_cwe = cwes[0] if cwes else None
@@ -149,6 +276,7 @@ def make_row(
         "record_id": digest,
         "code": code,
         "language": language,
+        "framework": framework,
         "label": "vulnerable" if vulnerable else "safe",
         "cwe": primary_cwe or "",
         "owasp_categories": ";".join(sorted(ow)),
@@ -188,6 +316,7 @@ def extract_benchmark_java(benchmark_root: Path) -> list[dict]:
                     test,
                     f"BenchmarkJava:{test}",
                     False,
+                    "Java Servlet",
                 )
             )
     return rows
@@ -223,6 +352,7 @@ def extract_benchmark_python(benchmark_root: Path) -> list[dict]:
                     test,
                     f"BenchmarkPython:{test}",
                     False,
+                    "Python Web",
                 )
             )
     return rows
@@ -333,6 +463,7 @@ def extract_semgrep_rules(semgrep_root: Path) -> list[dict]:
                         f"semgrep:{rel_test}:L{line_idx + 1}",
                         split_group,
                         False,
+                        framework_from_path(rel_test, lang),
                     )
                 )
     return rows
@@ -367,6 +498,12 @@ def load_preserved_rows(existing_csv: Path) -> list[dict]:
                 source_id,
                 group,
                 False,
+                str(item.get("framework", ""))
+                or (
+                    "Java Servlet"
+                    if provenance == "OWASP Benchmark Java 1.2"
+                    else ""
+                ),
             )
         )
     return rows
@@ -412,6 +549,23 @@ def build(
     if semgrep_root:
         rows.extend(extract_semgrep_rules(semgrep_root))
 
+    for index, (framework, language_name, vulnerable, cwes, code) in enumerate(
+        CONTROLLED_FRAMEWORK_CASES
+    ):
+        rows.append(
+            make_row(
+                code,
+                language_name,
+                vulnerable,
+                cwes,
+                "synthetic-controlled",
+                f"controlled:framework:{framework}:{index}",
+                f"controlled:framework:{framework}:{index}",
+                True,
+                framework,
+            )
+        )
+
     for idx, (cwe, vulnerable, lang, code) in enumerate(CONTROLLED_CONFIG_CASES):
         rows.append(
             make_row(
@@ -423,6 +577,7 @@ def build(
                 f"controlled:config:{cwe}:{idx}",
                 f"controlled:config:{idx}",
                 True,
+                "Configuration",
             )
         )
 

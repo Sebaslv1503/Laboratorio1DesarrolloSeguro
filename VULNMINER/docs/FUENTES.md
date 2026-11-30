@@ -39,32 +39,42 @@ El conjunto de datos (`data/vulnerabilities.csv`) integra múltiples repositorio
 - 9 pares controlados (5 vulnerables, 4 seguros) de archivos `application.yml`, `application.properties` y `docker-compose.yml` con `synthetic=true`.
 - Se usan únicamente en entrenamiento y quedan **excluidos del conjunto de prueba independiente**.
 
-## Distribución actual (verificada en `reports/dataset_quality.json` y `data/splits.csv`)
+## Distribución actual (verificada en `reports/expansion_report.json` y `data/splits.csv`)
 
-- **Total depurado:** 7.183 registros (`3.904` vulnerables, `3.279` seguros; `0` códigos duplicados).
-- **Depuración:** 19 grupos (38 filas) se excluyeron por etiquetas contradictorias o CWE contradictorio; el detalle queda en `reports/dataset_quality.json`. Al fusionar por código canónico no quedan duplicados exactos.
+- **Total depurado:** 9.312 registros (`5.208` vulnerables, `4.104` seguros; `0` códigos duplicados).
+- **Limpieza inicial:** 19 grupos (38 filas) del corpus original se excluyeron por etiquetas o CWE contradictorios; el detalle queda en `reports/dataset_quality.json`.
+- **Ampliación multilingüe:** `scripts/expand_dataset.py` añadió 2.307 filas del corpus público de Semgrep fijado en `a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2` y 6 casos controlados de framework; la depuración posterior descartó 178 filas ambiguas o duplicadas. El detalle queda en `reports/expansion_report.json`.
 - **Por fuente:**
-  - `Semgrep Community Rules`: 3.198
+  - `Semgrep Community Rules`: 5.321
   - `OWASP Benchmark Java 1.2`: 2.736
   - `OWASP Benchmark Python 0.1`: 1.230
   - `Dataset profesor (muestra deduplicada)`: 10
-  - `synthetic-controlled`: 9
+  - `synthetic-controlled`: 15 (9 configuraciones + 6 casos Next.js/FastAPI)
 - **Por lenguaje:**
-  - `Java`: 3.379
-  - `Python`: 2.750
-  - `JavaScript`: 705
-  - `Configuration`: 262
-  - `TypeScript`: 87
+  - `Java`: 3.379 · `Python`: 2.753 · `JavaScript`: 708 · `Ruby`: 636 · `Go`: 510 · `PHP`: 290 · `Terraform`: 280 · `Configuration`: 262 · `C#`: 202 · `Scala`: 120 · `TypeScript`: 87 · `Kotlin`: 47 · `Bash`: 32 · `Swift`: 6
+
+Los frameworks inferidos de la ruta de la regla incluyen Flask (246), Django (261), Express (218), Spring Boot (134), Rails (343), Laravel (42), Next.js (3 controlados), FastAPI (7), NestJS y Angular, entre otros. La cobertura se detalla en `docs/COVERAGE.md`.
 
 ## Procedimiento de muestreo y partición
 
-1. Los registros se normalizan por código canónico (saltos de línea, espacios finales y líneas en blanco) y se agrupan por ese código. Los grupos con más de una fila se fusionan si coinciden etiqueta y CWE; si no, se excluyen y quedan registrados en `reports/dataset_quality.json`.
-2. Los registros públicos (`OWASP Benchmark Java 1.2`, `OWASP Benchmark Python 0.1` y `Semgrep Community Rules`) se dividen en **70% entrenamiento (5.032 públicos + 19 filas docente/sintéticas = 5.051 en el manifiesto) / 15% validación (1.091) / 15% prueba (1.041)** mediante partición estratificada por `(fuente, lenguaje, categoría)` y **agrupada por `split_group`** (`random_state=42`). La asignación se persiste en `data/splits.csv` (`record_id,split`) para que sea auditable sin reejecutar el entrenamiento; la partición no comparte códigos entre conjuntos.
-3. Las 10 muestras del docente y los 9 casos controlados de configuración se agregan exclusivamente a entrenamiento; la validación y la prueba contienen únicamente datos públicos no vistos.
+1. Los registros se normalizan por código canónico (saltos de línea, espacios finales y líneas en blanco) y se agrupan por ese código. Los grupos con más de una fila se fusionan si coinciden etiqueta y CWE; si no, se excluyen y quedan registrados en el reporte de calidad correspondiente.
+2. Los registros públicos (`OWASP Benchmark Java 1.2`, `OWASP Benchmark Python 0.1` y `Semgrep Community Rules`) se dividen en **70% entrenamiento (6.561 públicos + 25 filas docente/sintéticas = 6.586 en el manifiesto) / 15% validación (1.420) / 15% prueba (1.306)** mediante partición estratificada por `(fuente, lenguaje, categoría)` y **agrupada por `split_group`** (`random_state=42`). La asignación se persiste en `data/splits.csv` (`record_id,split`); la partición no comparte códigos entre conjuntos.
+3. Las 10 muestras del docente y los 15 casos controlados (9 de configuración y 6 de framework) se agregan exclusivamente a entrenamiento; la validación y la prueba contienen únicamente datos públicos no vistos.
 4. Solo se entrenan y evalúan categorías con soporte público suficiente (`>= 15` en entrenamiento público y `>= 3` en prueba pública) y con capacidad de discriminación demostrada: **6 categorías de OWASP Top 10:2025** (`A01, A02, A04, A05, A07, A08`) y **4 de OWASP API Security Top 10:2023** (`API2, API7, API8, API10`). `API3:2023` tiene soporte pero se excluye por F1 cercano al azar; las otras 10 categorías se declaran **`no evaluada`**. La partición sigue siendo agrupada por archivo/regla, no por proyecto de origen; la validación externa es obligatoria para afirmar generalización.
+
+## Ampliación multilingüe
+
+```bash
+python scripts/expand_dataset.py \
+  --semgrep-root /ruta/semgrep-rules \
+  --semgrep-commit a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
+```
+
+El script conserva las filas existentes, infiere `framework` desde la ruta de la regla, añade los lenguajes nuevos, deduplica y regenera `data/splits.csv`. Los lenguajes nuevos tienen soporte desigual: Ruby, Go y Terraform aportan cientos de filas; Kotlin, Bash y Swift aportan decenas o menos. Se reconocen en el scanner, pero no se presenta su calidad como equivalente a Java/Python.
 
 ## Limitaciones de las fuentes
 
 - Los benchmarks OWASP y los archivos de prueba de `semgrep-rules` consisten en casos curados más cortos y regulares que repositorios productivos completos; por ello la evaluación sobre proyectos de microservicios externos sigue siendo indispensable.
-- TypeScript (87 registros en total, 3 en prueba) y Configuration (262 en total, 30 en prueba) tienen menor volumen que Java/Python.
+- TypeScript (87 registros), Configuration (262), Kotlin (47), Bash (32) y Swift (6) tienen poco volumen; sus métricas de prueba no deben generalizarse.
+- Los frameworks Next.js y FastAPI incluyen casos controlados de entrenamiento sin contraparte de prueba independiente; la cobertura de framework no equivale a validación.
 - Categorías dependientes de autorización por objeto/función (`API1`, `API5`), lógica de negocio (`A06`, `API6`), inventario (`API9`), cadena de suministro (`A03`), logging (`A09`), condiciones excepcionales (`A10`) o límites de consumo (`API4`) quedan declaradas como `no evaluada` al no contar con soporte público suficiente en prueba.

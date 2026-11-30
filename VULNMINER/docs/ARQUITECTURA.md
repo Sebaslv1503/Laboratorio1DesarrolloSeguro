@@ -39,10 +39,12 @@ flowchart LR
 
 1. `iter_files` recorre el proyecto y omite `.git`, entornos virtuales,
    `node_modules`, artefactos de build, el directorio de salida y archivos de más
-   de 1 MB.
+   de 1 MB. En modo PR acepta `--files` o `--changed-only` y analiza únicamente los
+   archivos modificados (`git diff --diff-filter=ACMRT`).
 2. `resolve_service` busca el manifiesto de servicio más cercano
    (`package.json`, `pom.xml`, `pyproject.toml`, `requirements.txt`, `go.mod`,
-   `Gemfile`, `composer.json`, `build.gradle`).
+   `Gemfile`, `composer.json`, `build.gradle`, `Cargo.toml`, `Package.swift`,
+   `build.sbt` o un `*.csproj`).
 3. `docker-compose.yml` se parsea para mapear cada contexto de `build` al nombre
    del servicio Compose.
 4. Los `pom.xml` con `<modules>` y los `package.json` con `workspaces` se tratan
@@ -93,8 +95,27 @@ es CVSS ni se deriva automáticamente de la probabilidad del modelo.
 - `analysis.html`: tarjetas de resumen, tecnologías por servicio, tabla de
   cobertura OWASP (evaluada/no evaluada y hallazgos), secciones por servicio y
   columnas de problema, CWE, severidad, estado, evidencia y recomendación.
+- `analysis.md`: resumen listo para un comentario de PR, con la frase
+  «La solicitud/PR de @autor ha sido analizada» y el detalle de fragmentos.
 - Consola: resumen, servicios, tecnologías, categorías demostradas y detalle de
   cada hallazgo.
+
+## Cobertura de lenguajes y frameworks
+
+El scanner reconoce Java, Python, JavaScript, TypeScript, Go, Ruby, PHP, C#,
+Kotlin, Rust, Swift, Scala, Bash, Terraform, C/C++ y archivos de configuración.
+El dataset ampliado tiene datos públicos de Java, Python, JavaScript, TypeScript,
+Ruby, Go, PHP, Terraform, C#, Scala, Kotlin, Bash y Swift; Rust y C/C++ se
+reconocen pero no tienen filas etiquetadas. Los frameworks se infieren de la ruta
+de la regla Semgrep (Flask, Django, Express, Spring Boot, Rails, Laravel, Next.js,
+FastAPI, NestJS, Angular, etc.) y de los manifiestos del proyecto analizado.
+
+La tabla `reports/coverage_languages.csv` y `reports/coverage_frameworks.csv`
+distingue **reconocido** de **validado**. Los lenguajes con pocos casos de prueba
+(por ejemplo Kotlin, Bash, Swift) y los frameworks con casos controlados (Next.js,
+FastAPI) no se presentan como calidad equivalente a Java/Python. El corpus sigue
+siendo de fragmentos, no de servicios completos; el escaneo de repositorios
+completos se valida por separado.
 
 ## Reproducibilidad
 

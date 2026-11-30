@@ -1,0 +1,9 @@
+services:
+  nextjs-web:
+    build: ./nextjs-web
+  flask-service:
+    build: ./flask-service
+  spring-service:
+    build: ./spring-service
+  fastapi-service:
+    build: ./fastapi-service

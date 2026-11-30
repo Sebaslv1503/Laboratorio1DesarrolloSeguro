@@ -143,6 +143,52 @@ def _language_table(assessment: dict) -> str:
     return _table(["Grupo", "Registros", "Accuracy", "F1 macro", "Recall vulnerable"], rows)
 
 
+def _coverage_section(exploration: dict, assessment: dict) -> str:
+    languages = exploration.get("languages", {})
+    by_language = assessment.get("binary_test_by_language", {})
+    language_rows = []
+    for language, records in sorted(languages.items(), key=lambda item: -int(item[1])):
+        metrics = by_language.get(language, {})
+        language_rows.append(
+            [
+                language,
+                _int(records),
+                _int(metrics.get("support", 0)) if metrics else "0",
+                _fmt(metrics.get("f1_macro")) if metrics else "no evaluado",
+            ]
+        )
+    frameworks = exploration.get("frameworks", {})
+    by_framework = assessment.get("binary_test_by_framework", {})
+    framework_rows = []
+    for framework, records in sorted(frameworks.items(), key=lambda item: -int(item[1])):
+        metrics = by_framework.get(framework, {})
+        framework_rows.append(
+            [
+                framework,
+                _int(records),
+                _int(metrics.get("support", 0)) if metrics else "0",
+                _fmt(metrics.get("f1_macro")) if metrics else "no evaluado",
+            ]
+        )
+    return "\n".join(
+        [
+            "La cobertura de lenguajes y frameworks distingue entre **reconocido** y "
+            "**validado**. Un lenguaje con pocos casos de prueba se escanea y se "
+            "reporta, pero no se presenta como equivalente a Java/Python.",
+            "",
+            "### Lenguajes",
+            _table(["Lenguaje", "Registros", "Soporte test", "F1 macro test"], language_rows),
+            "",
+            "### Frameworks",
+            _table(["Framework", "Registros", "Soporte test", "F1 macro test"], framework_rows[:24]),
+            "",
+            "Next.js, los casos de framework controlados y algunos lenguajes nuevos son "
+            "ejemplos sintéticos de entrenamiento: no tienen soporte de prueba independiente. "
+            "La tabla lo muestra como `no evaluado`.",
+        ]
+    )
+
+
 def _errors_section(errors: dict) -> str:
     if not errors:
         return "Pendiente: ejecutar `python scripts/analyze_errors.py`."
@@ -293,7 +339,9 @@ def _external_section(externals: list[dict]) -> str:
             "se revisó una muestra de 12 de 80 candidatos (6 TP y 6 FP) y el resto queda "
             "pendiente de revisión. La muestra no permite afirmar precisión global, pero sí "
             "demuestra que el modelo recupera debilidades reales (TLS sin verificación y JKU "
-            "remoto) y que las señales producen falsos positivos en constantes y endpoints.",
+            "remoto) y que las señales producen falsos positivos en constantes y endpoints. "
+            "Este snapshot corresponde al modelo anterior a la ampliación multilingüe; "
+            "revalídelo si se reentrena.",
         ]
     )
 
@@ -318,6 +366,7 @@ def build(reports: Path = ROOT / "reports", output: Path = ROOT / "docs/INFORME_
     assessment = _read_json(reports / "assessment.json")
     exploration = _read_json(reports / "exploration.json")
     quality = _read_json(reports / "dataset_quality.json")
+    expansion = _read_json(reports / "expansion_report.json")
     errors = _read_json(reports / "error_analysis.json")
     ablation = _read_json(reports / "ablation.json")
     demo = _read_json(reports / "demo-scan/analysis.json")
@@ -411,8 +460,10 @@ configuración. Se normalizó el código, se agruparon los fragmentos por forma
 canónica y se excluyeron los grupos con etiqueta o CWE contradictorios. El
 detalle de la limpieza queda en `reports/dataset_quality.json`.
 
-- Registros depurados: **{_int(quality.get("output_records", records))}**
-  ({_int(quality.get("removed_records", 0))} filas ambiguas excluidas).
+- Registros depurados: **{_int(records)}** ({_int(removed_initial)} filas ambiguas
+  excluidas en la limpieza inicial y {_int(removed_expansion)} en la ampliación).
+- Lenguajes y frameworks: ver `docs/COVERAGE.md`; la ampliación usa Semgrep fijado
+  en `{expansion.get("semgrep_commit", "—")}` y añade {_int(expansion.get("added_records", 0))} filas.
 - Duplicados por código: **{_int(quality.get("duplicates_code", 0))}**.
 - Partición persistida en `data/splits.csv`: **{_int(splits.get("counts", {}).get("train", 0))}
   train / {_int(splits.get("counts", {}).get("val", 0))} val /
@@ -523,6 +574,10 @@ Categorías declaradas `no evaluada`: {", ".join(not_evaluated_api) or "ninguna"
 ### 6.5 Rendimiento por lenguaje y procedencia
 
 {_language_table(assessment)}
+
+### 6.5.1 Cobertura de lenguajes y frameworks
+
+{_coverage_section(exploration, assessment)}
 
 ### 6.6 Gráficos
 

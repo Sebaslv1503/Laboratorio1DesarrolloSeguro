@@ -11,3 +11,6 @@ reportes/
 
 # Reportes de PR generados por GitHub Actions
 reports/pr/
+
+# Fuentes externas usadas para ampliar el corpus
+.scratch-src/

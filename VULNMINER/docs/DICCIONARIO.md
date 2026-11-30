@@ -4,7 +4,8 @@
 |---|---|---|
 | `record_id` | texto | Identificador SHA-256 truncado derivado del código normalizado, CWE principal y etiqueta. |
 | `code` | texto | Fragmento de código fuente o archivo de configuración limpio (sin comentarios de anotación). |
-| `language` | texto | Lenguaje o tipo de archivo: `Java`, `Python`, `JavaScript`, `TypeScript` o `Configuration`. |
+| `language` | texto | Lenguaje o tipo de archivo: `Java`, `Python`, `JavaScript`, `TypeScript`, `Go`, `Ruby`, `PHP`, `C#`, `Kotlin`, `Scala`, `Bash`, `Terraform`, `Swift` o `Configuration`. |
+| `framework` | texto | Framework inferido de la ruta de la regla Semgrep (Flask, Django, Express, Spring Boot, Rails, Laravel, Next.js, FastAPI, NestJS, Angular, etc.); vacío si no se puede determinar. |
 | `label` | categoría | `vulnerable` o `safe`, según la fuente original. |
 | `cwe` | entero/texto | Identificador CWE principal asociado al caso. |
 | `owasp_categories` | lista separada por `;` | Categorías OWASP Top 10:2025 derivadas de la tabla documentada CWE–OWASP (`docs/CWE_OWASP.md`). Vacío para `safe`. |

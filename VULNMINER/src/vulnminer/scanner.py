@@ -31,12 +31,15 @@ from .features import SIGNALS
 SOURCE_EXTENSIONS = {
     ".py", ".java", ".js", ".ts", ".jsx", ".tsx", ".mjs", ".cjs", ".yml",
     ".yaml", ".properties", ".toml", ".json", ".xml", ".env", ".conf",
-    ".ini", ".config",
+    ".ini", ".config", ".go", ".rb", ".php", ".cs", ".kt", ".kts", ".rs",
+    ".swift", ".scala", ".sh", ".bash", ".tf", ".c", ".h", ".cc", ".cpp",
+    ".hpp", ".csproj", ".sln", ".gradle", ".sbt",
 }
 CONFIG_NAMES = {
     "dockerfile", "docker-compose.yml", "docker-compose.yaml", "compose.yml",
     "compose.yaml", "requirements.txt", "package-lock.json", "pom.xml",
-    "build.gradle", "build.gradle.kts",
+    "build.gradle", "build.gradle.kts", "go.mod", "gemfile", "composer.json",
+    "cargo.toml", "package.swift", "build.sbt",
 }
 IGNORE_NAMES = {
     ".git", ".venv", "venv", "node_modules", "__pycache__", ".pytest_cache",
@@ -46,6 +49,7 @@ IGNORE_NAMES = {
 SERVICE_MARKERS = {
     "package.json", "pom.xml", "pyproject.toml", "requirements.txt", "go.mod",
     "gemfile", "composer.json", "build.gradle", "build.gradle.kts",
+    "cargo.toml", "package.swift", "build.sbt",
 }
 COMPOSE_NAMES = (
     "docker-compose.yml", "docker-compose.yaml", "compose.yml", "compose.yaml"
@@ -122,6 +126,9 @@ TECHNOLOGY_HINTS = {
     "go.mod": "Go",
     "composer.json": "PHP",
     "gemfile": "Ruby",
+    "cargo.toml": "Rust",
+    "package.swift": "Swift",
+    "build.sbt": "Scala",
 }
 DOCKER_LANGUAGES = {
     "node": "Node.js",
@@ -147,6 +154,27 @@ def language(path: Path) -> str:
         ".cjs": "JavaScript",
         ".ts": "TypeScript",
         ".tsx": "TypeScript",
+        ".go": "Go",
+        ".rb": "Ruby",
+        ".php": "PHP",
+        ".cs": "C#",
+        ".kt": "Kotlin",
+        ".kts": "Kotlin",
+        ".rs": "Rust",
+        ".swift": "Swift",
+        ".scala": "Scala",
+        ".sh": "Bash",
+        ".bash": "Bash",
+        ".tf": "Terraform",
+        ".c": "C",
+        ".h": "C",
+        ".cc": "C++",
+        ".cpp": "C++",
+        ".hpp": "C++",
+        ".csproj": "C#",
+        ".sln": "C#",
+        ".gradle": "Java",
+        ".sbt": "Scala",
     }.get(path.suffix.lower(), "Configuration")
 
 
@@ -209,7 +237,8 @@ def _directory_names(directory: Path) -> set[str]:
 
 
 def _has_service_manifest(directory: Path) -> bool:
-    return bool(_directory_names(directory) & SERVICE_MARKERS)
+    names = _directory_names(directory)
+    return bool(names & SERVICE_MARKERS) or any(name.endswith(".csproj") for name in names)
 
 
 def _is_aggregator(directory: Path) -> bool:
@@ -352,9 +381,11 @@ def detection_technologies(directory: Path) -> list[str]:
             for hint, label in TECHNOLOGY_HINTS.items():
                 if hint in text:
                     technologies.add(label)
-    for filename in ("go.mod", "composer.json", "Gemfile"):
+    for filename in ("go.mod", "composer.json", "Gemfile", "Cargo.toml", "Package.swift", "build.sbt"):
         if (directory / filename).is_file():
-            technologies.add(TECHNOLOGY_HINTS[filename.lower()])
+            technologies.add(TECHNOLOGY_HINTS.get(filename.lower(), filename.split(".")[0]))
+    if any(directory.glob("*.csproj")):
+        technologies.add("C#/.NET")
     dockerfile = directory / "Dockerfile"
     if dockerfile.is_file():
         text = dockerfile.read_text(encoding="utf-8", errors="replace")

@@ -72,6 +72,8 @@ def _descriptive_rows(data: pd.DataFrame) -> list[dict[str, object]]:
         add("label", str(label), data[data["label"] == label])
     for language in sorted(data["language"].unique()):
         add("language", str(language), data[data["language"] == language])
+    for framework in sorted(value for value in data["framework"].unique() if value):
+        add("framework", str(framework), data[data["framework"] == framework])
     for code, name in OWASP_2025.items():
         subset = data[
             data["label"].eq("vulnerable")
@@ -214,6 +216,23 @@ def _save_length_chart(data: pd.DataFrame, target: Path) -> None:
     plt.close(figure)
 
 
+def _save_framework_chart(frameworks: dict[str, int], target: Path) -> None:
+    items = sorted(frameworks.items(), key=lambda item: item[1], reverse=True)[:18]
+    if not items:
+        return
+    figure, axis = plt.subplots(figsize=(9.0, 5.2))
+    names = [name for name, _ in items][::-1]
+    values = [value for _, value in items][::-1]
+    axis.barh(names, values, color="#0891b2")
+    axis.set_xlabel("Registros")
+    axis.set_title("Cobertura por framework (top 18)")
+    for position, value in enumerate(values):
+        axis.text(value + max(values) * 0.01, position, str(value), va="center", fontsize=7)
+    figure.tight_layout()
+    figure.savefig(target, dpi=150)
+    plt.close(figure)
+
+
 def _save_split_chart(merged: pd.DataFrame, target: Path) -> None:
     table = merged.groupby(["split", "label"]).size().unstack(fill_value=0)
     table = table.reindex(["train", "val", "test"]).fillna(0)
@@ -248,6 +267,11 @@ def explore(
     public_api = _counts(public_vulnerable["api_categories"])
     all_owasp = _counts(data.loc[data["label"] == "vulnerable", "owasp_categories"])
     all_api = _counts(data.loc[data["label"] == "vulnerable", "api_categories"])
+    framework_counts = {
+        str(key): int(value)
+        for key, value in data["framework"].value_counts().items()
+        if str(key)
+    }
     signal_flags = pattern_features(data["code"].astype(str).tolist())
     signal_counts = {
         name: int(sum(1 for flags in signal_flags if flags.get(name, 0.0)))
@@ -313,6 +337,7 @@ def explore(
         "labels": {str(k): int(v) for k, v in labels.items()},
         "provenance": {str(k): int(v) for k, v in data["provenance"].value_counts().items()},
         "languages": {str(k): int(v) for k, v in data["language"].value_counts().items()},
+        "frameworks": framework_counts,
         "public_owasp": public_owasp,
         "public_api": public_api,
         "all_owasp": all_owasp,
@@ -332,6 +357,7 @@ def explore(
 
     _save_label_chart(data, reports / "distribucion_etiquetas.png")
     _save_language_chart(data, reports / "distribucion_lenguajes.png")
+    _save_framework_chart(framework_counts, reports / "distribucion_frameworks.png")
     _save_owasp_chart(public_owasp, reports / "distribucion_owasp.png")
     _save_signal_chart(signal_counts, reports / "frecuencia_senales.png")
     _save_imbalance_chart(public_owasp, public_api, reports / "desbalance_categorias.png")
@@ -344,6 +370,13 @@ def explore(
             .rename("records")
             .reset_index()
             .to_csv(reports / "split_distribution.csv", index=False, encoding="utf-8")
+        )
+        (
+            merged.groupby(["framework", "language", "split", "label"])
+            .size()
+            .rename("records")
+            .reset_index()
+            .to_csv(reports / "framework_distribution.csv", index=False, encoding="utf-8")
         )
 
     (reports / "exploration.json").write_text(

@@ -11,6 +11,7 @@ SCHEMA = [
     "record_id",
     "code",
     "language",
+    "framework",
     "label",
     "cwe",
     "owasp_categories",
@@ -34,7 +35,10 @@ def canonical_code(value: object) -> str:
 
 
 def load_dataset(path: Path) -> pd.DataFrame:
-    return pd.read_csv(path).fillna("")
+    data = pd.read_csv(path).fillna("")
+    if "framework" not in data.columns:
+        data["framework"] = ""
+    return data
 
 
 def _unique_tags(values) -> str:
@@ -98,6 +102,8 @@ def clean_dataset(data: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, object]]:
         kept_rows.append(row)
 
     cleaned = pd.DataFrame(kept_rows, columns=columns).reset_index(drop=True)
+    if "framework" in cleaned.columns:
+        cleaned["framework"] = cleaned["framework"].astype(object).fillna("").astype(str)
     assert not cleaned["code"].duplicated().any(), "quedaron códigos duplicados"
     assert cleaned["record_id"].is_unique, "quedaron record_id duplicados"
 

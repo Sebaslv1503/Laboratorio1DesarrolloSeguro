@@ -15,6 +15,7 @@ from vulnminer.scanner import (
     _consistent_categories,
     detection_technologies,
     evidence_for,
+    language,
     resolve_service,
     scan,
     write_reports,
@@ -77,6 +78,25 @@ class VULNMINERTests(unittest.TestCase):
                 for item in report["findings"]
             )
         )
+
+    def test_framework_column_and_language_extension_coverage(self):
+        data = pd.read_csv(ROOT / "data/vulnerabilities.csv")
+        self.assertIn("framework", data.columns)
+        self.assertGreaterEqual(data["language"].nunique(), 10)
+        for expected in ("Go", "Ruby", "PHP", "C#", "Kotlin", "Scala", "Bash", "Terraform"):
+            self.assertIn(expected, set(data["language"]))
+        for expected in ("Flask", "Express", "Spring Boot", "Next.js"):
+            self.assertIn(expected, set(data["framework"]))
+        self.assertGreater((data["framework"] == "Next.js").sum(), 0)
+
+    def test_language_mapping_for_new_extensions(self):
+        self.assertEqual(language(Path("main.go")), "Go")
+        self.assertEqual(language(Path("app.rb")), "Ruby")
+        self.assertEqual(language(Path("index.php")), "PHP")
+        self.assertEqual(language(Path("Program.cs")), "C#")
+        self.assertEqual(language(Path("Main.kt")), "Kotlin")
+        self.assertEqual(language(Path("main.rs")), "Rust")
+        self.assertEqual(language(Path("main.tf")), "Terraform")
 
     def test_scan_only_changed_files(self):
         report = scan(

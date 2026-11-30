@@ -485,6 +485,16 @@ def train(
             **eval_binary(grp["label"].astype(str), binary_pred[idx]),
         }
 
+    binary_by_framework = {}
+    for framework, grp in public_test.groupby("framework"):
+        if not str(framework).strip():
+            continue
+        idx = grp.index.to_numpy()
+        binary_by_framework[str(framework)] = {
+            "support": int(len(grp)),
+            **eval_binary(grp["label"].astype(str), binary_pred[idx]),
+        }
+
     vuln_train = final_frame[final_frame["label"] == "vulnerable"].reset_index(drop=True)
     y_owasp_train = owasp_mlb.transform(
         [[t for t in tags(x) if t in evaluated_owasp] for x in vuln_train["owasp_categories"]]
@@ -543,6 +553,16 @@ def train(
         },
         "public_by_language": {
             str(k): int(v) for k, v in public["language"].value_counts().items()
+        },
+        "public_by_framework": {
+            str(k): int(v)
+            for k, v in public["framework"].value_counts().items()
+            if str(k)
+        },
+        "test_by_framework": {
+            str(k): int(v)
+            for k, v in public_test["framework"].value_counts().items()
+            if str(k)
         },
         "synthetic_training_records": int(len(synthetic)),
         "teacher_training_records": int(len(teacher)),
@@ -605,6 +625,7 @@ def train(
         "binary_test": eval_binary(public_test["label"].astype(str), binary_pred),
         "binary_test_by_language": binary_by_lang,
         "binary_test_by_provenance": binary_by_prov,
+        "binary_test_by_framework": binary_by_framework,
         "owasp_multilabel_test": owasp_eval,
         "api_multilabel_test": api_eval,
         "category_threshold": owasp_thr,
@@ -716,7 +737,7 @@ def train(
     )
 
     errors = public_test[
-        ["source_id", "provenance", "language", "code", "label", "cwe"]
+        ["source_id", "provenance", "language", "framework", "code", "label", "cwe"]
     ].copy()
     errors["prediction"] = binary_pred
     errors["probability_vulnerable"] = vulnerable_prob

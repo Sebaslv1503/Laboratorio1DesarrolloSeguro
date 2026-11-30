@@ -20,12 +20,12 @@ SIGNALS = {
     "weak_crypto": r"(?i)\b(md5|sha-?1|des|rc4|ecb)\b",
     "safe_crypto": r"(?i)\b(argon2|bcrypt|scrypt|sha-?256|sha-?512|aes/gcm)\b",
     "unsafe_deserialization": r"(?i)(pickle\.loads|ObjectInputStream|yaml\.load\s*\(|readObject\s*\()",
-    "debug_enabled": r"(?i)(debug\s*=\s*true|DEBUG\s*:\s*true|exposure\.include\s*=\s*\*|allowallorigins|origin\s*:\s*['\"]\*['\"]|privileged\s*:\s*true|user\s+root\b)",
+    "debug_enabled": r"(?i)(debug\s*=\s*true|DEBUG\s*:\s*true|exposure\.include\s*=\s*\*|include\s*:\s*['\"]\*['\"]|management\.endpoints|include-stacktrace|allow_credentials\s*:\s*true|allowallorigins|origin\s*:\s*['\"]\*['\"]|privileged\s*:\s*true|user\s+root\b)",
     "external_request": r"(?i)(requests\.(get|post|request)|fetch\s*\(|openConnection\s*\(|axios\.(get|post)|urllib\.request)",
     "insecure_tls": r"(?i)(verify\s*=\s*false|rejectunauthorized\s*:\s*false|insecure_skip_verify|trustallcerts)",
     "hardcoded_secret": r"(?i)(password|secret|api_?key|jwt_?secret|token)\s*[:=]\s*['\"][^'\"]{6,}['\"]",
-    "owner_check": r"(?i)(owner_?id|findByOwner|current_user\.id|principal\.getName|authorize|isAuthorized)",
-    "auth_check": r"(?i)(authenticate|verifyToken|jwt\.verify|hasRole|isAuthenticated|@PreAuthorize)",
+    "owner_check": r"(?i)(owner_?id|findByOwner|current_user\.id|request\.user\.id|req\.user\.id|@CurrentUser|principal\.getName|authorize|isAuthorized)",
+    "auth_check": r"(?i)(authenticate|verifyToken|jwt\.verify|hasRole|isAuthenticated|@PreAuthorize|@UseGuards|AuthGuard|CanActivate|permission_classes|login_required|\[Authorize\])",
     "resource_limit": r"(?i)(rate.?limit|max.?content.?length|timeout\s*=|maxRequestSize|throttle)",
     "mass_assignment": r"(?i)(Object\.assign\s*\([^,]+,\s*(req|request)\.|\.update\s*\(\s*(req|request)\.(body|json))",
     "exception_suppressed": r"(?i)(except\s*:\s*pass|catch\s*\([^)]*\)\s*\{\s*\}|catch\s*\([^)]*\)\s*\{\s*return\s+null)",
@@ -38,7 +38,11 @@ _COMPILED_SIGNALS = [
     for name, pattern in SIGNALS.items()
 ]
 _HTTP_ENDPOINT_RE = re.compile(
-    r"(@app\.(get|post|put|delete)|@(get|post|put|delete)mapping|router\.(get|post|put|delete)|app\.(get|post|put|delete))",
+    r"(@app\.(get|post|put|delete|patch|route)|@(get|post|put|delete|patch)mapping|"
+    r"@requestmapping|@controller|@restcontroller|@(get|post|put|delete|patch)\s*\(|"
+    r"router\.(get|post|put|delete|patch)|@router\.(get|post|put|delete|patch)|"
+    r"@blueprint\.route|app\.(get|post|put|delete|patch)|pages/api/|app/api/|"
+    r"export\s+(async\s+)?function\s+(get|post|put|delete))",
     re.ASCII,
 )
 
