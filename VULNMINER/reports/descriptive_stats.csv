@@ -1,0 +1,29 @@
+scope,value,records,safe,vulnerable,mean_chars,median_chars,mean_lines,median_lines,mean_tokens,median_tokens
+global,todos,7183,3279,3904,1509.74,1021.0,42.41,41.0,137.64,114.0
+label,safe,3279,3279,0,1675.22,1158.0,47.49,46.0,152.88,131.0
+label,vulnerable,3904,0,3904,1370.76,451.0,38.14,11.0,124.83,47.0
+language,Configuration,262,81,181,184.16,183.0,7.3,8.0,20.93,20.0
+language,Java,3379,1545,1834,2659.97,2542.0,68.38,70.0,230.27,232.0
+language,JavaScript,705,284,421,196.25,183.0,7.47,8.0,22.87,22.0
+language,Python,2750,1330,1420,601.96,357.0,23.94,10.0,68.09,40.0
+language,TypeScript,87,39,48,165.74,153.0,6.2,6.0,19.66,17.0
+owasp,A01:2025 Broken Access Control,506,0,506,1011.13,326.0,31.22,11.0,92.13,37.0
+owasp,A02:2025 Security Misconfiguration,217,0,217,754.4,222.0,23.68,9.0,76.27,27.0
+owasp,A03:2025 Software Supply Chain Failures,15,0,15,171.73,137.0,5.93,4.0,21.87,18.0
+owasp,A04:2025 Cryptographic Failures,960,0,960,2485.57,1524.5,64.27,59.5,219.32,176.0
+owasp,A05:2025 Injection,1909,0,1909,1070.96,394.0,30.71,11.0,99.76,41.0
+owasp,A06:2025 Insecure Design,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+owasp,A07:2025 Authentication Failures,94,0,94,244.65,239.0,8.68,9.0,25.99,24.5
+owasp,A08:2025 Software or Data Integrity Failures,196,0,196,1119.46,868.5,34.11,39.0,103.81,93.5
+owasp,A09:2025 Security Logging and Alerting Failures,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+owasp,A10:2025 Mishandling of Exceptional Conditions,1,0,1,75.0,75.0,7.0,7.0,6.0,6.0
+api,API1:2023 Broken Object Level Authorization,3,0,3,183.33,230.0,5.67,5.0,22.0,24.0
+api,API2:2023 Broken Authentication,94,0,94,244.65,239.0,8.68,9.0,25.99,24.5
+api,API3:2023 Broken Object Property Level Authorization,38,0,38,256.45,281.0,8.42,9.0,29.47,32.0
+api,API4:2023 Unrestricted Resource Consumption,19,0,19,115.47,127.0,5.42,5.0,15.16,16.0
+api,API5:2023 Broken Function Level Authorization,3,0,3,183.33,230.0,5.67,5.0,22.0,24.0
+api,API6:2023 Unrestricted Access to Sensitive Business Flows,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+api,API7:2023 Server Side Request Forgery,99,0,99,240.05,258.0,7.28,8.0,27.25,28.0
+api,API8:2023 Security Misconfiguration,217,0,217,752.89,220.0,23.76,9.0,75.94,27.0
+api,API9:2023 Improper Inventory Management,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+api,API10:2023 Unsafe Consumption of APIs,47,0,47,221.83,212.0,6.43,7.0,22.09,22.0

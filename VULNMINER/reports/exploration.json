@@ -1,41 +1,44 @@
 {
-  "records": 7221,
-  "public_records": 7202,
+  "records": 7183,
+  "public_records": 7164,
   "teacher_records": 10,
-  "non_synthetic_records": 7212,
   "synthetic_records": 9,
   "duplicates_exact": 0,
+  "duplicates_code": 0,
+  "label_conflict_groups": 0,
+  "cwe_conflict_groups": 0,
   "missing_code": 0,
+  "missing_cwe": 0,
   "labels": {
-    "vulnerable": 3915,
-    "safe": 3306
+    "vulnerable": 3904,
+    "safe": 3279
   },
   "provenance": {
-    "Semgrep Community Rules": 3236,
+    "Semgrep Community Rules": 3198,
     "OWASP Benchmark Java 1.2": 2736,
     "OWASP Benchmark Python 0.1": 1230,
     "Dataset profesor (muestra deduplicada)": 10,
     "synthetic-controlled": 9
   },
   "languages": {
-    "Java": 3395,
-    "Python": 2762,
-    "JavaScript": 709,
-    "Configuration": 268,
+    "Java": 3379,
+    "Python": 2750,
+    "JavaScript": 705,
+    "Configuration": 262,
     "TypeScript": 87
   },
   "public_owasp": {
-    "A05:2025": 1905,
-    "A04:2025": 962,
-    "A01:2025": 508,
-    "A02:2025": 214,
+    "A05:2025": 1899,
+    "A04:2025": 960,
+    "A01:2025": 506,
+    "A02:2025": 213,
     "A08:2025": 196,
     "A07:2025": 93,
     "A03:2025": 15,
     "A10:2025": 1
   },
   "public_api": {
-    "API8:2023": 216,
+    "API8:2023": 213,
     "API7:2023": 99,
     "API2:2023": 93,
     "API10:2023": 47,
@@ -44,57 +47,583 @@
     "API1:2023": 3,
     "API5:2023": 3
   },
-  "cwe": {
-    "89": 985,
-    "79": 917,
-    "330": 824,
-    "78": 654,
-    "22": 508,
-    "328": 406,
-    "327": 392,
-    "643": 224,
-    "319": 204,
-    "94": 181,
-    "501": 168,
-    "614": 157,
-    "918": 149,
-    "502": 136,
-    "611": 134,
-    "95": 122,
-    "90": 101,
-    "250": 100,
-    "601": 99,
-    "326": 89,
-    "798": 75,
-    "295": 46,
-    "352": 44,
-    "915": 44,
-    "943": 39,
-    "276": 34,
-    "116": 32,
-    "287": 31,
-    "1004": 31,
-    "732": 30,
-    "522": 29,
-    "1333": 27,
-    "345": 22,
-    "96": 22,
-    "489": 21,
-    "200": 20,
-    "1275": 17,
-    "269": 16,
-    "1357": 15,
-    "1336": 14,
-    "521": 12,
-    "942": 10,
-    "91": 9,
-    "829": 7,
-    "400": 6,
-    "23": 5,
-    "113": 4,
-    "16": 3,
-    "862": 2,
-    "863": 2,
-    "770": 2
+  "all_owasp": {
+    "A05:2025": 1909,
+    "A04:2025": 960,
+    "A01:2025": 506,
+    "A02:2025": 217,
+    "A08:2025": 196,
+    "A07:2025": 94,
+    "A03:2025": 15,
+    "A10:2025": 1
+  },
+  "all_api": {
+    "API8:2023": 217,
+    "API7:2023": 99,
+    "API2:2023": 94,
+    "API10:2023": 47,
+    "API3:2023": 38,
+    "API4:2023": 19,
+    "API1:2023": 3,
+    "API5:2023": 3
+  },
+  "signals": {
+    "sql_sink": 297,
+    "sql_parameterized": 124,
+    "html_sink": 18,
+    "safe_text_sink": 175,
+    "shell_sink": 59,
+    "shell_safe": 97,
+    "path_sink": 412,
+    "path_guard": 57,
+    "weak_crypto": 372,
+    "safe_crypto": 206,
+    "unsafe_deserialization": 64,
+    "debug_enabled": 12,
+    "external_request": 102,
+    "insecure_tls": 4,
+    "hardcoded_secret": 61,
+    "owner_check": 11,
+    "auth_check": 34,
+    "resource_limit": 26,
+    "mass_assignment": 1,
+    "exception_suppressed": 141,
+    "dependency_source": 8,
+    "security_logging": 3,
+    "has_http_endpoint": 108
+  },
+  "imbalance": {
+    "counts": {
+      "vulnerable": 3904,
+      "safe": 3279
+    },
+    "proportions": {
+      "vulnerable": 0.5435,
+      "safe": 0.4565
+    },
+    "owasp_public_support": {
+      "A05:2025": 1899,
+      "A04:2025": 960,
+      "A01:2025": 506,
+      "A02:2025": 213,
+      "A08:2025": 196,
+      "A07:2025": 93,
+      "A03:2025": 15,
+      "A10:2025": 1
+    },
+    "api_public_support": {
+      "API8:2023": 213,
+      "API7:2023": 99,
+      "API2:2023": 93,
+      "API10:2023": 47,
+      "API3:2023": 38,
+      "API4:2023": 19,
+      "API1:2023": 3,
+      "API5:2023": 3
+    }
+  },
+  "quality": {
+    "duplicates_exact": 0,
+    "duplicates_code": 0,
+    "label_conflict_groups": 0,
+    "cwe_conflict_groups": 0,
+    "missing_code": 0,
+    "missing_cwe": 0,
+    "cleanup": {
+      "input_records": 7221,
+      "output_records": 7183,
+      "removed_records": 38,
+      "duplicate_groups": 19,
+      "duplicate_rows_removed": 19,
+      "merged_duplicate_rows": 0,
+      "label_conflict_groups": 11,
+      "cwe_conflict_groups": 8,
+      "ambiguous_groups": 19,
+      "unique_codes": 7183,
+      "labels": {
+        "vulnerable": 3904,
+        "safe": 3279
+      },
+      "languages": {
+        "Java": 3379,
+        "Python": 2750,
+        "JavaScript": 705,
+        "Configuration": 262,
+        "TypeScript": 87
+      },
+      "provenance": {
+        "Semgrep Community Rules": 3198,
+        "OWASP Benchmark Java 1.2": 2736,
+        "OWASP Benchmark Python 0.1": 1230,
+        "Dataset profesor (muestra deduplicada)": 10,
+        "synthetic-controlled": 9
+      },
+      "dropped": [
+        {
+          "record_ids": [
+            "dfd1b398fc52c6bf",
+            "580cfe9a6ce41e0f"
+          ],
+          "reason": "CWE contradictorio",
+          "labels": [
+            "safe"
+          ],
+          "cwes": [
+            "327",
+            "798"
+          ],
+          "provenance": [
+            "Semgrep Community Rules"
+          ],
+          "source_ids": [
+            "semgrep:java/java-jwt/security/jwt-hardcode.java:L26",
+            "semgrep:java/java-jwt/security/jwt-none-alg.java:L35"
+          ]
+        },
+        {
+          "record_ids": [
+            "7728c25e85b025a8",
+            "3b2a0a801279e592"
+          ],
+          "reason": "CWE contradictorio",
+          "labels": [
+            "safe"
+          ],
+          "cwes": [
+            "326",
+            "327"
+          ],
+          "provenance": [
+            "Semgrep Community Rules"
+          ],
+          "source_ids": [
+            "semgrep:java/lang/security/audit/cbc-padding-oracle.fixed.java:L26",
+            "semgrep:java/lang/security/audit/crypto/des-is-deprecated.fixed.java:L33"
+          ]
+        },
+        {
+          "record_ids": [
+            "93cb5054535c2d1a",
+            "5ad017f371112953"
+          ],
+          "reason": "CWE contradictorio",
+          "labels": [
+            "safe"
+          ],
+          "cwes": [
+            "1004",
+            "614"
+          ],
+          "provenance": [
+            "Semgrep Community Rules"
+          ],
+          "source_ids": [
+            "semgrep:java/lang/security/audit/cookie-missing-httponly.java:L70",
+            "semgrep:java/lang/security/audit/cookie-missing-secure-flag.java:L69"
+          ]
+        },
+        {
+          "record_ids": [
+            "8a94dbf024267065",
+            "abc7cd544a3b33de"
+          ],
+          "reason": "etiquetas contradictorias",
+          "labels": [
+            "safe",
+            "vulnerable"
+          ],
+          "cwes": [
+            "328"
+          ],
+          "provenance": [
+            "Semgrep Community Rules"
+          ],
+          "source_ids": [
+            "semgrep:java/lang/security/audit/crypto/use-of-md5-digest-utils.fixed.java:L6",
+            "semgrep:java/lang/security/audit/crypto/use-of-md5.java:L6"
+          ]
+        },
+        {
+          "record_ids": [
+            "e83e15a5a79896ab",
+            "78985319f7d558ee"
+          ],
+          "reason": "etiquetas contradictorias",
+          "labels": [
+            "safe",
+            "vulnerable"
+          ],
+          "cwes": [
+            "89"
+          ],
+          "provenance": [
+            "Semgrep Community Rules"
+          ],
+          "source_ids": [
+            "semgrep:java/lang/security/audit/sqli/jpa-sqli.java:L45",
+            "semgrep:java/lang/security/audit/sqli/jpa-sqli.java:L56"
+          ]
+        },
+        {
+          "record_ids": [
+            "26a0e09c32f12305",
+            "3178a9d3f88ec462"
+          ],
+          "reason": "etiquetas contradictorias",
+          "labels": [
+            "safe",
+            "vulnerable"
+          ],
+          "cwes": [
+            "89"
+          ],
+          "provenance": [
+            "Semgrep Community Rules"
+          ],
+          "source_ids": [
+            "semgrep:java/lang/security/audit/sqli/tainted-sql-from-http-request.java:L57",
+            "semgrep:java/lang/security/audit/sqli/tainted-sql-from-http-request.java:L277"
+          ]
+        },
+        {
+          "record_ids": [
+            "0db8f133b145e372",
+            "d06f39404e9d64ce"
+          ],
+          "reason": "etiquetas contradictorias",
+          "labels": [
+            "safe",
+            "vulnerable"
+          ],
+          "cwes": [
+            "90"
+          ],
+          "provenance": [
+            "Semgrep Community Rules"
+          ],
+          "source_ids": [
+            "semgrep:java/lang/security/audit/tainted-ldapi-from-http-request.java:L167",
+            "semgrep:java/lang/security/audit/tainted-ldapi-from-http-request.java:L337"
+          ]
+        },
+        {
+          "record_ids": [
+            "83811d86b3320765",
+            "c0e8e008080c5233"
+          ],
+          "reason": "etiquetas contradictorias",
+          "labels": [
+            "safe",
+            "vulnerable"
+          ],
+          "cwes": [
+            "79"
+          ],
+          "provenance": [
+            "Semgrep Community Rules"
+          ],
+          "source_ids": [
+            "semgrep:java/spring/security/injection/tainted-html-string.java:L267",
+            "semgrep:java/spring/security/injection/tainted-html-string.java:L297"
+          ]
+        },
+        {
+          "record_ids": [
+            "a8ea2a22f277ea00",
+            "28bff3ff194caa93"
+          ],
+          "reason": "CWE contradictorio",
+          "labels": [
+            "safe"
+          ],
+          "cwes": [
+            "79",
+            "89"
+          ],
+          "provenance": [
+            "Semgrep Community Rules"
+          ],
+          "source_ids": [
+            "semgrep:javascript/express/security/injection/raw-html-format.js:L43",
+            "semgrep:javascript/express/security/injection/tainted-sql-string.js:L64"
+          ]
+        },
+        {
+          "record_ids": [
+            "9981e1704c086b55",
+            "50ee3e18eaf4c6b8"
+          ],
+          "reason": "CWE contradictorio",
+          "labels": [
+            "safe"
+          ],
+          "cwes": [
+            "79",
+            "89"
+          ],
+          "provenance": [
+            "Semgrep Community Rules"
+          ],
+          "source_ids": [
+            "semgrep:javascript/express/security/injection/raw-html-format.js:L48",
+            "semgrep:javascript/express/security/injection/tainted-sql-string.js:L69"
+          ]
+        },
+        {
+          "record_ids": [
+            "b00b83bd53888869",
+            "cdafc656d87680f1"
+          ],
+          "reason": "etiquetas contradictorias",
+          "labels": [
+            "safe",
+            "vulnerable"
+          ],
+          "cwes": [
+            "326"
+          ],
+          "provenance": [
+            "Semgrep Community Rules"
+          ],
+          "source_ids": [
+            "semgrep:python/cryptography/security/insufficient-dsa-key-size.fixed.py:L8",
+            "semgrep:python/cryptography/security/insufficient-dsa-key-size.fixed.py:L16"
+          ]
+        },
+        {
+          "record_ids": [
+            "d329526cb84f586b",
+            "dc703a6a9436872d"
+          ],
+          "reason": "CWE contradictorio",
+          "labels": [
+            "safe"
+          ],
+          "cwes": [
+            "79",
+            "918"
+          ],
+          "provenance": [
+            "Semgrep Community Rules"
+          ],
+          "source_ids": [
+            "semgrep:python/flask/security/injection/raw-html-concat.py:L16",
+            "semgrep:python/flask/security/injection/tainted-url-host.py:L24"
+          ]
+        },
+        {
+          "record_ids": [
+            "148f85500c45191e",
+            "c111944e41027051"
+          ],
+          "reason": "etiquetas contradictorias",
+          "labels": [
+            "safe",
+            "vulnerable"
+          ],
+          "cwes": [
+            "116"
+          ],
+          "provenance": [
+            "Semgrep Community Rules"
+          ],
+          "source_ids": [
+            "semgrep:python/jinja2/security/audit/autoescape-disabled-false.py:L15",
+            "semgrep:python/jinja2/security/audit/missing-autoescape-disabled.fixed.py:L15"
+          ]
+        },
+        {
+          "record_ids": [
+            "df5b38e8b5e5ea44",
+            "9786bdb0eac9ad8e"
+          ],
+          "reason": "etiquetas contradictorias",
+          "labels": [
+            "safe",
+            "vulnerable"
+          ],
+          "cwes": [
+            "116"
+          ],
+          "provenance": [
+            "Semgrep Community Rules"
+          ],
+          "source_ids": [
+            "semgrep:python/jinja2/security/audit/autoescape-disabled-false.py:L39",
+            "semgrep:python/jinja2/security/audit/missing-autoescape-disabled.fixed.py:L45"
+          ]
+        },
+        {
+          "record_ids": [
+            "5a48e91be766fc33",
+            "664b7c8b5a9032f1"
+          ],
+          "reason": "CWE contradictorio",
+          "labels": [
+            "safe"
+          ],
+          "cwes": [
+            "1004",
+            "614"
+          ],
+          "provenance": [
+            "Semgrep Community Rules"
+          ],
+          "source_ids": [
+            "semgrep:python/pyramid/audit/set-cookie-httponly-unsafe-default.py:L29",
+            "semgrep:python/pyramid/audit/set-cookie-secure-unsafe-default.py:L30"
+          ]
+        },
+        {
+          "record_ids": [
+            "26de36f9685cae64",
+            "55bea72c625c06a5"
+          ],
+          "reason": "CWE contradictorio",
+          "labels": [
+            "safe"
+          ],
+          "cwes": [
+            "1004",
+            "614"
+          ],
+          "provenance": [
+            "Semgrep Community Rules"
+          ],
+          "source_ids": [
+            "semgrep:python/pyramid/audit/set-cookie-httponly-unsafe-default.py:L47",
+            "semgrep:python/pyramid/audit/set-cookie-secure-unsafe-default.py:L48"
+          ]
+        },
+        {
+          "record_ids": [
+            "be676621643f06cb",
+            "d0ec704d7a86b5e4"
+          ],
+          "reason": "etiquetas contradictorias",
+          "labels": [
+            "safe",
+            "vulnerable"
+          ],
+          "cwes": [
+            "732"
+          ],
+          "provenance": [
+            "Semgrep Community Rules"
+          ],
+          "source_ids": [
+            "semgrep:yaml/kubernetes/security/allow-privilege-escalation-no-securitycontext.test.yaml:L5",
+            "semgrep:yaml/kubernetes/security/allow-privilege-escalation-true.fixed.test.yaml:L5"
+          ]
+        },
+        {
+          "record_ids": [
+            "8448956e7a76d272",
+            "7db73d05cd1b913c"
+          ],
+          "reason": "etiquetas contradictorias",
+          "labels": [
+            "safe",
+            "vulnerable"
+          ],
+          "cwes": [
+            "732"
+          ],
+          "provenance": [
+            "Semgrep Community Rules"
+          ],
+          "source_ids": [
+            "semgrep:yaml/kubernetes/security/allow-privilege-escalation-no-securitycontext.test.yaml:L8",
+            "semgrep:yaml/kubernetes/security/allow-privilege-escalation.test.yaml:L10"
+          ]
+        },
+        {
+          "record_ids": [
+            "dab0952676a4f911",
+            "8d9127f4ecc8f326"
+          ],
+          "reason": "etiquetas contradictorias",
+          "labels": [
+            "safe",
+            "vulnerable"
+          ],
+          "cwes": [
+            "250"
+          ],
+          "provenance": [
+            "Semgrep Community Rules"
+          ],
+          "source_ids": [
+            "semgrep:yaml/kubernetes/security/run-as-non-root-unsafe-value.fixed.test.yaml:L21",
+            "semgrep:yaml/kubernetes/security/run-as-non-root-unsafe-value.fixed.test.yaml:L36"
+          ]
+        }
+      ],
+      "splits": {
+        "total": 7183,
+        "counts": {
+          "train": 5051,
+          "val": 1091,
+          "test": 1041
+        },
+        "proportions": {
+          "train": 0.7032,
+          "val": 0.1519,
+          "test": 0.1449
+        },
+        "codes_in_multiple_splits": 0,
+        "train_only_records": 19
+      }
+    }
+  },
+  "splits": {
+    "counts": {
+      "train": 5051,
+      "val": 1091,
+      "test": 1041
+    },
+    "by_label": {
+      "test|safe": 474,
+      "test|vulnerable": 567,
+      "train|safe": 2307,
+      "train|vulnerable": 2744,
+      "val|safe": 498,
+      "val|vulnerable": 593
+    },
+    "by_language": {
+      "test|Configuration": 30,
+      "test|Java": 497,
+      "test|JavaScript": 105,
+      "test|Python": 406,
+      "test|TypeScript": 3,
+      "train|Configuration": 187,
+      "train|Java": 2376,
+      "train|JavaScript": 490,
+      "train|Python": 1925,
+      "train|TypeScript": 73,
+      "val|Configuration": 45,
+      "val|Java": 506,
+      "val|JavaScript": 110,
+      "val|Python": 419,
+      "val|TypeScript": 11
+    }
+  },
+  "code_length": {
+    "safe": {
+      "mean_chars": 1675.22,
+      "median_chars": 1158.0,
+      "mean_lines": 47.49,
+      "median_lines": 46.0,
+      "mean_tokens": 152.88,
+      "median_tokens": 131.0
+    },
+    "vulnerable": {
+      "mean_chars": 1370.76,
+      "median_chars": 451.0,
+      "mean_lines": 38.14,
+      "median_lines": 11.0,
+      "mean_tokens": 124.83,
+      "median_tokens": 47.0
+    }
   }
 }
