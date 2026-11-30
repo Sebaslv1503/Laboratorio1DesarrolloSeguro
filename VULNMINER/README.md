@@ -1,48 +1,154 @@
 # VULNMINER
 
-Primera versión académica de una CLI que analiza código y configuraciones de proyectos pequeños de microservicios. Clasifica candidatos con modelos supervisados (TF-IDF de palabras y caracteres, señales de código aprendidas y regresión logística) y añade evidencia por línea mediante señales estáticas complementarias. No usa LLM.
+Herramienta CLI académica que analiza proyectos de microservicios desde su
+directorio raíz, identifica patrones asociados con posibles vulnerabilidades en
+código y configuraciones, y clasifica los hallazgos según **OWASP Top 10:2025** y
+**OWASP API Security Top 10:2023**. El componente central es un modelo de minería
+de datos entrenado con la metodología **SEMMA**; no usa LLMs ni depende de un motor
+SAST externo como mecanismo de clasificación.
 
-## Entorno e instalación
+Los hallazgos son **candidatos**: todos quedan en revisión manual, la confianza no
+se interpreta como severidad y no se calcula CVSS.
 
-Desde esta carpeta, active el `.venv` existente en la carpeta padre y ejecute:
+## Instalación
 
-```powershell
-..\.venv\Scripts\Activate.ps1
+Requiere Python 3.10 o superior.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 python -m pip install -e .
 ```
 
-La CLI carga `models/vulnminer.joblib`; no entrena durante el escaneo. Para reproducir SEMMA desde `data/vulnerabilities.csv`:
+`pip install -e .` permite que `vulnminer` cargue `models/vulnminer.joblib` desde el
+repositorio. Si el modelo está en otra ruta:
 
-```powershell
-python scripts/explore.py
-python scripts/train.py
-```
-
-La preparación completa del dataset necesita una copia local de [OWASP BenchmarkJava](https://github.com/OWASP-Benchmark/BenchmarkJava) y, opcionalmente, el CSV del docente:
-
-```powershell
-python scripts/build_dataset.py --benchmark-root C:\ruta\BenchmarkJava --teacher-csv ..\referencia-profesor\code_vulnerabilities.csv
+```bash
+export VULNMINER_MODEL=/ruta/vulnminer.joblib   # PowerShell: $env:VULNMINER_MODEL="..."
 ```
 
 ## Escaneo
 
-```powershell
-vulnminer scan . --standards owasp2025,api2023 --format json,html --output .\reportes
-python -m vulnminer scan . --standards owasp2025,api2023 --format json,html --output .\reportes
+Desde la raíz del proyecto que se desea analizar:
+
+```bash
+vulnminer scan . \
+  --standards owasp2025,api2023 \
+  --format json,html \
+  --output ./reportes
 ```
 
-Soporta Java, Python, JavaScript y TypeScript, además de Dockerfile, YAML, TOML, JSON, XML, `.properties`, `.env` y archivos comunes de dependencias. Los reportes incluyen servicio, archivo, línea, evidencia, CWE orientativo, categorías, confianza, estimación de severidad separada de la confianza y recomendación.
+También funciona con `python -m vulnminer scan . ...` si el paquete está instalado.
+La CLI no reentrena: carga el bundle serializado.
 
-## Resultados de la evaluación incluida
+El reporte JSON contiene los 13 campos obligatorios de cada hallazgo
+(identificador, servicio, archivo, línea, problema, evidencia, categorías OWASP,
+CWE, confianza, severidad y justificación, recomendación y estado). El HTML agrega
+vistas por servicio, tabla de cobertura OWASP y categorías demostradas. Las
+categorías sin soporte o con capacidad de detección insuficiente se declaran
+`no evaluada`.
 
-`reports/assessment.json` registra la comparación de Regresión Logística y Complement Naive Bayes sobre un 20% reservado del OWASP Benchmark Java 1.2. La división separa archivos, pero proviene del mismo proyecto/benchmark y no demuestra generalización a repositorios externos. Los ejemplos sintéticos se usan solo para entrenar etiquetas sin datos públicos suficientes; no entran en la prueba independiente. Los mapeos CWE-OWASP son aproximaciones educativas y requieren revisión.
+## Dataset, entrenamiento y evaluación
 
-## Límites conocidos
+El corpus depurado tiene **7.183 registros** (3.904 vulnerables, 3.279 seguros) y
+la partición reproducible está en [`data/splits.csv`](data/splits.csv). Las fuentes
+y la política de limpieza están en [`docs/FUENTES.md`](docs/FUENTES.md).
 
-- El Benchmark usado contiene Java; el CSV docente aporta solo diez fragmentos únicos vulnerables de SQLi/XSS. Los datos sintéticos amplían etiquetas y lenguajes de forma transparente.
-- OWASP Top 10:2025 tiene evidencia pública en cinco categorías (A01, A02, A04, A05, A08). OWASP API Security 2023 tiene evidencia pública en API8 solamente. El resto de etiquetas se entrenó con casos controlados sintéticos; no debe leerse como cobertura validada.
-- Acceso a objetos, lógica de negocio, inventario y falta de controles suelen necesitar contexto de ejecución o revisión humana. Los hallazgos son potenciales, nunca confirmaciones.
-- La confianza no es severidad. No se calcula CVSS.
-- El clasificador mira el contenido textual de archivos completos; no resuelve flujos de datos ni contexto entre servicios. No es sustituto de auditoría, pruebas dinámicas ni revisión experta.
+```bash
+python scripts/clean_dataset.py
+python scripts/explore.py
+python scripts/train.py
+python scripts/analyze_errors.py
+python scripts/ablation.py --train-no-signals
+python scripts/plots.py
+python scripts/build_report.py
+python -m unittest discover -s tests -v
+```
 
-Consulte [docs/SEMMA.md](docs/SEMMA.md), [docs/FUENTES.md](docs/FUENTES.md), [docs/DICCIONARIO.md](docs/DICCIONARIO.md), [docs/CWE_OWASP.md](docs/CWE_OWASP.md) y [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
+O todo el pipeline:
+
+```bash
+bash scripts/run_all.sh
+```
+
+El entrenamiento completo ejecuta 38 pruebas de validación y tarda
+aproximadamente 9–20 minutos según la CPU. En Google Colab siga
+[`docs/COLAB.md`](docs/COLAB.md); no se necesita GPU.
+
+### Resultados de la ejecución de referencia
+
+| Tarea | Resultado en prueba |
+|---|---|
+| Clasificación binaria | Accuracy 0,8665 · F1 macro 0,8657 · recall vulnerable 0,8660 |
+| OWASP Top 10:2025 | 6 categorías evaluadas · F1 micro 0,9106 · F1 macro activo 0,8441 |
+| OWASP API Security 2023 | 4 categorías evaluadas · F1 micro 0,7258 · F1 macro activo 0,6786 |
+| Ablación binaria | +0,4170 de F1 macro frente a la línea base de señales |
+| Ablación sin variables estáticas | −0,0308 de F1 macro frente al modelo completo |
+
+`API3:2023` se declara `no evaluada` porque su F1 fue 0,13 en validación y 0,12 en
+prueba; no se presenta una categoría cercana al azar. Los detalles están en
+[`reports/assessment.json`](reports/assessment.json),
+[`reports/owasp_metrics.csv`](reports/owasp_metrics.csv),
+[`reports/error_analysis.md`](reports/error_analysis.md) y
+[`reports/ablation.md`](reports/ablation.md).
+
+La validación externa está en [`docs/VALIDACION_EXTERNA.md`](docs/VALIDACION_EXTERNA.md):
+Spring PetClinic (control seguro) produjo 1 falso positivo; en OWASP crAPI se
+revisó una muestra de 12 de 80 candidatos (6 TP y 6 FP), con 68 pendientes. La
+herramienta es útil como triaje, no como confirmación automática.
+
+## Demostración
+
+El fixture [`examples/demo-microservices`](examples/demo-microservices/README.md)
+tiene cinco servicios (Node/Express, Python/FastAPI y Java/Spring Boot) y demuestra
+6 categorías de OWASP Top 10:2025 y 4 de API Security 2023. El guion está en
+[`docs/DEMO.md`](docs/DEMO.md).
+
+## Estructura
+
+```text
+VULNMINER/
+  data/                 dataset, particiones y licencias
+  models/               modelo serializado
+  scripts/              sample, explore, train, assess, ablación, reporte
+  src/vulnminer/        CLI, scanner, features, catálogo, particiones
+  reports/              métricas, gráficos, análisis y reportes de demo
+  notebooks/            recorrido SEMMA ejecutado
+  tests/                pruebas de integridad y funcionales
+  docs/                 SEMMA, fuentes, diccionario, CWE-OWASP, demo, Colab, informe
+```
+
+## Documentación
+
+- [`docs/SEMMA.md`](docs/SEMMA.md) — fases, hiperparámetros y resultados.
+- [`docs/FUENTES.md`](docs/FUENTES.md) — fuentes, limpieza y partición.
+- [`docs/DICCIONARIO.md`](docs/DICCIONARIO.md) — diccionario del dataset y particiones.
+- [`docs/CWE_OWASP.md`](docs/CWE_OWASP.md) — correspondencias y política de categorías.
+- [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md) — arquitectura y flujo de análisis.
+- [`docs/DEMO.md`](docs/DEMO.md) — guion de la demostración funcional.
+- [`docs/VALIDACION_EXTERNA.md`](docs/VALIDACION_EXTERNA.md) — validación y errores.
+- [`docs/COLAB.md`](docs/COLAB.md) — entrenamiento en Colab.
+- [`docs/INFORME_TECNICO.md`](docs/INFORME_TECNICO.md) — informe consolidado.
+
+## Pruebas
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Cubren catálogos, mínimos del dataset, integridad de la partición, cobertura de
+categorías, evidencia/CWE, descubrimiento de servicios con Compose, tecnologías,
+campos obligatorios del reporte y la demostración 5 + 4.
+
+## Límites
+
+- Análisis textual por ventanas; no resuelve flujo de datos entre archivos o
+  servicios.
+- Autorización por objeto/función, lógica de negocio, inventario y monitoreo
+  requieren revisión contextual o dinámica.
+- TypeScript y Configuration tienen menos soporte de prueba que Java/Python.
+- La prueba comparte proyectos de origen con el entrenamiento; la generalización
+  se apoya en la validación externa.
+- La severidad es una estimación didáctica por categoría; no es CVSS.
+- El modelo se serializa con la versión de scikit-learn usada al entrenar. Si se
+  mueve entre entornos, reentrene o fije la misma versión.

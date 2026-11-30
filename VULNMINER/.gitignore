@@ -4,3 +4,7 @@ __pycache__/
 .test_tmp/
 *.egg-info/
 reportes/
+
+# Scratch externo y estado de entrenamiento
+.scratch-ext/
+.train_status

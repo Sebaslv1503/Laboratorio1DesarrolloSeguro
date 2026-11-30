@@ -28,10 +28,27 @@ El CSV tiene 1.000 filas y cuatro columnas: fragmento, tipo, ubicación y tokens
 
 La primera actividad espera evaluación manual y LIME para diez fragmentos; la segunda explora un clasificador OWASP 2021 sintético y LIME/SHAP. Esos objetivos didácticos se mantienen en el análisis crítico de limitaciones, pero el alcance del PDF oficial de este proyecto es una CLI SEMMA para versiones 2025/2023; por eso el entregable se centra en datos trazables, entrenamiento reproducible, análisis de microservicios y reportes.
 
-## Brechas aún abiertas
+## Brechas cerradas y brechas abiertas
 
-- No está disponible el proyecto desconocido que entregará el docente; la demostración local es un fixture sintético y no una validación externa independiente.
-- El entrenamiento público casi no cubre API Security: solo API8 tiene casos públicos en el test. El resto se entrenó con controles sintéticos y no se afirma cobertura de precisión validada.
-- El entrenamiento es casi totalmente Java. Python/JavaScript/TypeScript se reconocen en la CLI, pero requieren más datos etiquetados independientes para afirmar soporte de calidad comparable.
-- Las relaciones CWE-OWASP son contextuales; la tabla usada es orientación curada y debe revisarse con el docente antes de presentarse como mapeo definitivo.
-- Categorías de diseño, negocio, inventario, autorización y monitoreo necesitan contexto, pruebas dinámicas y revisión humana; análisis textual aislado no las confirma.
+- **Cerrada:** la demostración ya no es solo un fixture sintético. Se ejecutó la
+  CLI sobre Spring PetClinic (control seguro) y OWASP crAPI (proyecto vulnerable);
+  los resultados y la revisión manual están en `docs/VALIDACION_EXTERNA.md`.
+- **Cerrada parcialmente:** API Security tiene 4 categorías evaluadas
+  (API2, API7, API8, API10) con soporte público. API3 se excluyó por F1 cercano al
+  azar (0,13 en validación, 0,12 en prueba), no por falta de datos.
+- **Actualizada:** el corpus ya no es casi totalmente Java: 3.379 registros Java,
+  2.750 Python, 705 JavaScript, 262 Configuration y 87 TypeScript. Aun así,
+  TypeScript y Configuration tienen pocos casos de prueba y no se presenta su
+  rendimiento como equivalente.
+- **Abierta:** no se dispone del proyecto desconocido que entregará el docente; la
+  validación externa pública es una aproximación, no una garantía sobre ese
+  proyecto.
+- **Abierta:** las relaciones CWE-OWASP son contextuales; la tabla usada es una
+  orientación curada que debe revisarse con el docente antes de presentarla como
+  mapeo definitivo.
+- **Abierta:** categorías de diseño, negocio, inventario, autorización y monitoreo
+  necesitan contexto, pruebas dinámicas y revisión humana; el análisis textual
+  aislado no las confirma.
+- **Mitigada:** la contribución del modelo frente a reglas está medida en
+  `reports/ablation.md`; el modelo supera la línea base, pero las señales siguen
+  produciendo falsos positivos en constantes y endpoints.
