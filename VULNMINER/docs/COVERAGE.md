@@ -83,8 +83,10 @@ FastAPI. El escaneo de referencia detecta los cuatro servicios y sus tecnología
 | `fastapi-service` | FastAPI, Python |
 
 Es un fixture de reconocimiento y validación cualitativa, no un conjunto de
-entrenamiento. El corpus sigue siendo de fragmentos; el microservicio completo se
-evalúa aparte con el manifiesto de validación de servicios.
+entrenamiento. El corpus y las métricas son de **fragmentos/archivos**; en este
+alcance **no se evalúa el microservicio completo** ni existe un manifiesto de
+validación por servicio. La identificación de servicios es una heurística de
+inventario y atribución de hallazgos, no una predicción del modelo.
 
 ## Reproducir las ampliaciones
 
