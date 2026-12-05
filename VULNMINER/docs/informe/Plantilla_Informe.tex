@@ -1,0 +1,148 @@
+\documentclass[12pt,a4paper]{article}
+
+% ---------------------------------------------------------------- Idioma
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\fi
+\IfFileExists{spanish.ldf}{%
+  \usepackage[spanish,es-tabla,es-nodecimaldot]{babel}%
+}{%
+  \AtBeginDocument{%
+    \renewcommand{\contentsname}{Índice general}%
+    \renewcommand{\tablename}{Tabla}%
+    \renewcommand{\figurename}{Figura}%
+    \renewcommand{\listtablename}{Índice de tablas}%
+    \renewcommand{\listfigurename}{Índice de figuras}%
+    \renewcommand{\refname}{Referencias}%
+    \renewcommand{\appendixname}{Anexo}%
+  }%
+}
+
+% --------------------------------------------------------------- Márgenes
+\usepackage{geometry}
+\geometry{left=2.54cm,right=2.54cm,top=2.54cm,bottom=2.54cm}
+
+% --------------------------------------------------------------- Espaciado
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{0.3cm}
+
+% --------------------------------------------------------------- Gráficos
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+
+% --------------------------------------------------------------- Colores
+\usepackage{xcolor}
+\definecolor{grisGuia}{gray}{0.45}
+
+% ---------------------------------------------------------------- Enlaces
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+
+% -------------------------------------------------------------- Metadatos
+% Complete estos valores; el resto del documento se arma solo.
+\newcommand{\tituloDocumento}{Laboratorio 1 — Minería de datos}   % encabezado izquierdo, p. ej. Actividad 2: ...
+\newcommand{\versionDocumento}{VULNMINER v1.0}  % encabezado derecho, p. ej. TurnoSalud v1.0
+\newcommand{\portadaActividad}{Laboratorio 1}  % línea grande de la portada
+\newcommand{\portadaSubtitulo}{Minería de datos aplicada a la clasificación de vulnerabilidades en arquitecturas de microservicios}  % línea bajo el título de la portada
+\newcommand{\tituloInforme}{VULNMINER: clasificación de vulnerabilidades en microservicios mediante SEMMA y OWASP}     % fila «Título» de la tabla de portada
+\newcommand{\autor}{Carlos Caiza y Sebastián Lasso}
+\newcommand{\carrera}{Carrera de Ingeniería en Software}
+\newcommand{\asignatura}{Desarrollo de Software Seguro}
+\newcommand{\docente}{Prof. Geovanny Cudco}
+\newcommand{\fechaEntrega}{1 de diciembre de 2026}
+
+% ------------------------------------------------------ Encabezado y pie
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{\tituloDocumento}}
+\fancyhead[R]{\small\textit{\versionDocumento}}
+\fancyfoot[C]{\small Página \thepage\ de \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ----------------------------------------- Ajustes de estos informes
+% Diagrama de arquitectura
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+% Logotipo y enlaces largos
+\graphicspath{{./}{../}}
+\usepackage{xurl}
+% Columnas de tabla alineadas a la izquierda
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{3em}
+\captionsetup{justification=raggedright,singlelinecheck=false}
+
+
+% ------------------------------------------------------ Ajustes de compilación
+\usepackage{calc}
+\usepackage{etoolbox}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{DejaVu Serif}
+  \setsansfont{DejaVu Sans}
+  \setmonofont{DejaVu Sans Mono}
+\fi
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newcounter{none}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{2}
+\AtBeginEnvironment{longtable}{\scriptsize\setlength{\tabcolsep}{2pt}}
+
+\setlength{\headheight}{15pt}
+\hypersetup{pdftitle={VULNMINER: informe técnico},pdfauthor={Carlos Caiza y Sebastián Lasso}}
+\begin{document}
+
+% --- PORTADA ---
+\begin{center}
+    \includegraphics[width=4cm]{Logo_ESPE.png} \\
+    \vspace{1cm}
+    {\Large \textbf{UNIVERSIDAD DE LAS FUERZAS ARMADAS ESPE}}\\
+    {\large \textbf{MATRIZ SANGOLQUÍ}}\\
+    \vspace{0.5cm}
+    {\large \textbf{DEPARTAMENTO DE CIENCIAS DE LA COMPUTACIÓN}}\\
+    \vspace{0.3cm}
+    {\large \textbf{CARRERA DE INGENIERÍA EN SOFTWARE}}\\
+    \vspace{1cm}
+    {\LARGE \textbf{\portadaActividad\mbox{}}}\\
+    \vspace{0.4cm}
+    {\large \portadaSubtitulo\mbox{}}\\
+    \vspace{1.5cm}
+\end{center}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|L{5cm}|L{10cm}|}
+        \hline
+        \textbf{Título:} & \tituloInforme \\ \hline
+        \textbf{Autor:} & \autor \\ \hline
+        \textbf{Carrera:} & \carrera \\ \hline
+        \textbf{Asignatura:} & \asignatura \\ \hline
+        \textbf{Docente:} & \docente \\ \hline
+        \textbf{Fecha de entrega:} & \fechaEntrega \\ \hline
+    \end{tabular}
+\end{table}
+
+\newpage
+
+% --- CONTENIDO ---
+\tableofcontents
+\newpage
+\input{contenido.tex}
+
+\end{document}

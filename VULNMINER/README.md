@@ -159,6 +159,7 @@ VULNMINER/
 - [`docs/GITHUB_ACTIONS.md`](docs/GITHUB_ACTIONS.md) — escaneo de PRs y comentario automático.
 - [`docs/COVERAGE.md`](docs/COVERAGE.md) — lenguajes y frameworks reconocidos/validados.
 - [`docs/VALIDATION_POLICY.md`](docs/VALIDATION_POLICY.md) — regla `validated`/`low support`/`not validated`.
+- [`docs/INFORME_TECNICO.pdf`](docs/INFORME_TECNICO.pdf) — informe técnico compilado (PDF).
 - [`docs/INFORME_TECNICO.md`](docs/INFORME_TECNICO.md) — informe consolidado.
 
 ## Pruebas

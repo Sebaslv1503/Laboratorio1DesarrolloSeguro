@@ -129,9 +129,9 @@
     "debug_enabled": 19,
     "external_request": 105,
     "insecure_tls": 6,
-    "hardcoded_secret": 215,
+    "hardcoded_secret": 239,
     "owner_check": 14,
-    "auth_check": 39,
+    "auth_check": 32,
     "resource_limit": 32,
     "mass_assignment": 1,
     "exception_suppressed": 141,
@@ -691,19 +691,19 @@
   },
   "code_length": {
     "safe": {
-      "mean_chars": 1218.46,
+      "mean_chars": 1218.21,
       "median_chars": 451.5,
       "mean_lines": 35.63,
       "median_lines": 15.5,
-      "mean_tokens": 111.12,
+      "mean_tokens": 111.09,
       "median_tokens": 47.0
     },
     "vulnerable": {
-      "mean_chars": 1057.23,
-      "median_chars": 305.0,
-      "mean_lines": 30.15,
+      "mean_chars": 1056.07,
+      "median_chars": 304.0,
+      "mean_lines": 30.14,
       "median_lines": 10.0,
-      "mean_tokens": 96.19,
+      "mean_tokens": 96.13,
       "median_tokens": 33.0
     }
   }

@@ -1,0 +1,11 @@
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+page*.png
+Plantilla_Informe.pdf
+contenido.md
+contenido.tex

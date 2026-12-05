@@ -32,7 +32,7 @@ def _confusion_matrix(assessment: dict, target: Path) -> None:
         axis.text(column, row, str(int(value)), ha="center", va="center", fontsize=14)
     figure.colorbar(image, ax=axis, fraction=0.046, pad=0.04)
     figure.tight_layout()
-    figure.savefig(target, dpi=150)
+    figure.savefig(target, dpi=150, bbox_inches="tight")
     plt.close(figure)
 
 
