@@ -30,18 +30,23 @@ def default_model_path() -> Path:
     return candidates[1]
 
 
-def changed_files(base_ref: str) -> list[str]:
-    """Archivos modificados entre base_ref y HEAD, relativos a la raíz del proyecto."""
+def changed_files(base_ref: str, project_root: Path | None = None) -> list[str]:
+    """Archivos modificados entre base_ref y HEAD, relativos a project_root."""
+    root = (project_root or Path.cwd()).resolve()
+    cwd = root.parent if root.is_file() else root
     try:
         result = subprocess.run(
             [
                 "git",
+                "-c",
+                "core.quotepath=false",
                 "diff",
+                "--relative",
                 "--name-only",
                 "--diff-filter=ACMRT",
                 f"{base_ref}...HEAD",
             ],
-            cwd=Path.cwd(),
+            cwd=cwd,
             capture_output=True,
             text=True,
             check=True,
@@ -167,7 +172,7 @@ def main() -> int:
     if args.files is not None or args.changed_only:
         selected = list(args.files or [])
         if args.changed_only:
-            selected.extend(changed_files(args.base_ref))
+            selected.extend(changed_files(args.base_ref, args.path))
         only_files = list(dict.fromkeys(selected))
 
     pr_metadata = {

@@ -1,8 +1,12 @@
+import io
 import json
+import subprocess
 import tempfile
+from contextlib import redirect_stdout
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -10,6 +14,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import pandas as pd
 
 from vulnminer.catalog import API_2023, API_CWE, OWASP_2025
+from vulnminer.cli import changed_files, main as cli_main
 from vulnminer.scanner import (
     _compose_mapping,
     _consistent_categories,
@@ -250,6 +255,74 @@ class VULNMINERTests(unittest.TestCase):
         items = [{"code": "API7:2023"}, {"code": "API2:2023"}]
         filtered = _consistent_categories(items, 798, API_CWE, "api")
         self.assertEqual([item["code"] for item in filtered], ["API2:2023"])
+
+    def test_changed_files_uses_target_root_and_relative_subdir(self):
+        def run_git(repo: Path, *args: str) -> None:
+            subprocess.run(
+                ["git", *args],
+                cwd=repo,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = Path(temporary) / "target-repo"
+            service_dir = repo / "service-a"
+            other_dir = repo / "service-b"
+            service_dir.mkdir(parents=True)
+            other_dir.mkdir(parents=True)
+
+            run_git(repo, "init", "-b", "main")
+            run_git(repo, "config", "user.name", "Test User")
+            run_git(repo, "config", "user.email", "test@example.com")
+
+            (service_dir / "safe.py").write_text("def ok():\n    return 1\n", encoding="utf-8")
+            (other_dir / "other.py").write_text("def other():\n    return 2\n", encoding="utf-8")
+            run_git(repo, "add", ".")
+            run_git(repo, "commit", "-m", "initial")
+
+            run_git(repo, "checkout", "-b", "feature")
+            demo_snippet = (
+                ROOT / "examples/demo-microservices/api-gateway/src/proxy.js"
+            ).read_text(encoding="utf-8")
+            (service_dir / "proxy.js").write_text(demo_snippet, encoding="utf-8")
+            (other_dir / "other.py").write_text("def other():\n    return 3\n", encoding="utf-8")
+            run_git(repo, "add", ".")
+            run_git(repo, "commit", "-m", "add changes")
+
+            self.assertEqual(
+                set(changed_files("main", repo)),
+                {"service-a/proxy.js", "service-b/other.py"},
+            )
+            self.assertEqual(changed_files("main", service_dir), ["proxy.js"])
+
+            output_dir = Path(temporary) / "reports"
+            argv = [
+                "vulnminer",
+                "scan",
+                str(service_dir),
+                "--changed-only",
+                "--base-ref",
+                "main",
+                "--model",
+                str(ROOT / "models/vulnminer.joblib"),
+                "--format",
+                "json",
+                "--output",
+                str(output_dir),
+                "--fail-on-findings",
+            ]
+            with patch.object(sys, "argv", argv), redirect_stdout(io.StringIO()):
+                exit_code = cli_main()
+
+            self.assertEqual(exit_code, 2)
+            payload = json.loads((output_dir / "analysis.json").read_text(encoding="utf-8"))
+            self.assertEqual(payload["summary"]["files_analyzed"], 1)
+            self.assertEqual(
+                {item["file"] for item in payload["findings"]},
+                {"proxy.js"},
+            )
 
 
 if __name__ == "__main__":

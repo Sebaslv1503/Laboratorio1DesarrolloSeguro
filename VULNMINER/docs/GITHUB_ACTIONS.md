@@ -43,8 +43,8 @@ vulnminer scan . \
   --pr-title "Mi cambio"
 ```
 
-`--changed-only` usa `git diff --name-only --diff-filter=ACMRT <base>...HEAD`.
-Debe ejecutarse desde la raíz del repositorio analizado. Si solo quiere comprobar
+`--changed-only` usa `git diff --relative --name-only --diff-filter=ACMRT <base>...HEAD`
+en el directorio objetivo indicado a `vulnminer scan`. Si solo quiere comprobar
 archivos concretos, use `--files ruta/a.py ruta/b.ts`.
 
 ## Seguridad y límites
